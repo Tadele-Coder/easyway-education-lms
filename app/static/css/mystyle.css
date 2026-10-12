@@ -1,0 +1,478 @@
+/* =========================================================
+   EASY WAY EDUCATION CENTER
+   GLOBAL WEBSITE STYLES
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL VARIABLES
+   ========================================================= */
+
+:root {
+    --easyway-primary: #159a96;
+    --easyway-primary-dark: #117d7a;
+    --easyway-secondary: #0f4c5c;
+    --easyway-dark: #17324d;
+    --easyway-text: #344054;
+    --easyway-muted: #667085;
+    --easyway-light: #f7f9fc;
+    --easyway-border: #e7ecf2;
+    --easyway-white: #ffffff;
+}
+
+
+/* =========================================================
+   2. GLOBAL
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: var(--easyway-text);
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.text-primary {
+    color: var(--easyway-primary) !important;
+}
+
+
+/* =========================================================
+   3. BUTTONS
+   ========================================================= */
+
+.btn-primary {
+    background-color: var(--easyway-primary);
+    border-color: var(--easyway-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--easyway-primary-dark);
+    border-color: var(--easyway-primary-dark);
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    color: var(--easyway-primary);
+    border-color: var(--easyway-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--easyway-primary);
+    border-color: var(--easyway-primary);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   4. TOP CONTACT BAR
+   ========================================================= */
+
+.easyway-topbar {
+    background: var(--easyway-primary-dark);
+    color: #ffffff;
+    min-height: 40px;
+    font-size: 0.86rem;
+}
+
+.easyway-topbar-content {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.easyway-topbar a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.easyway-topbar a:hover {
+    color: #e7fffd;
+}
+
+.easyway-topbar-left,
+.easyway-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.easyway-topbar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.easyway-topbar i {
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   5. NAVBAR
+   ========================================================= */
+
+.easyway-navbar {
+    min-height: 70px;
+    padding: 4px 0;
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--easyway-border);
+}
+
+.easyway-navbar > .container {
+    max-width: 1320px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+
+/* Brand */
+
+.easyway-brand {
+    width: 220px;
+    min-width: 220px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.easyway-logo {
+    width: 100%;
+    max-width: 215px;
+    height: 58px;
+    object-fit: contain;
+}
+
+
+/* Navigation */
+
+.easyway-navbar .navbar-nav {
+    align-items: center;
+}
+
+.easyway-navbar .nav-link {
+    color: var(--easyway-dark);
+    font-size: 0.94rem;
+    font-weight: 500;
+    padding: 9px 10px !important;
+    white-space: nowrap;
+}
+
+.easyway-navbar .nav-link:hover,
+.easyway-navbar .nav-link:focus,
+.easyway-navbar .nav-link.active {
+    color: var(--easyway-primary);
+}
+
+
+/* Search */
+
+.easyway-search {
+    width: 330px;
+    min-width: 290px;
+}
+
+.easyway-search .form-control {
+    border: 1px solid var(--easyway-border);
+    border-radius: 8px;
+    min-height: 40px;
+    font-size: 0.9rem;
+}
+
+.easyway-search .form-control:focus {
+    border-color: var(--easyway-primary);
+    box-shadow: 0 0 0 0.15rem rgba(21, 154, 150, 0.12);
+}
+
+
+/* Login / Register */
+
+.easyway-login {
+    color: var(--easyway-dark);
+    font-weight: 500;
+}
+
+.easyway-login:hover {
+    color: var(--easyway-primary);
+}
+
+.easyway-register {
+    background: var(--easyway-primary);
+    color: #ffffff !important;
+    border-radius: 7px;
+    padding: 8px 16px !important;
+}
+
+.easyway-register:hover {
+    background: var(--easyway-primary-dark);
+}
+
+
+/* =========================================================
+   6. DROPDOWN MENUS
+   ========================================================= */
+
+.easyway-navbar .dropdown-menu {
+    border: 1px solid var(--easyway-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(23, 50, 77, 0.10);
+    padding: 7px;
+    margin-top: 5px;
+}
+
+.easyway-navbar .dropdown-item {
+    color: var(--easyway-text);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+.easyway-navbar .dropdown-item:hover,
+.easyway-navbar .dropdown-item:focus {
+    background: #eefaf9;
+    color: var(--easyway-primary-dark);
+}
+
+
+/* Nested Courses submenu */
+
+.easyway-navbar .dropdown-submenu {
+    position: relative;
+}
+
+.easyway-navbar .dropdown-submenu > .dropdown-menu {
+    top: -7px;
+    left: 100%;
+    margin-left: 4px;
+}
+
+
+/* Desktop submenu */
+
+@media (min-width: 992px) {
+
+    .easyway-navbar .dropdown-submenu:hover > .dropdown-menu {
+        display: block;
+    }
+
+}
+
+
+/* =========================================================
+   7. NAVBAR RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1399px) {
+
+    .easyway-navbar > .container {
+        max-width: 1200px;
+    }
+
+    .easyway-brand {
+        width: 205px;
+        min-width: 205px;
+    }
+
+    .easyway-search {
+        width: 270px;
+        min-width: 240px;
+    }
+
+    .easyway-navbar .nav-link {
+        font-size: 0.9rem;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+}
+
+
+@media (max-width: 1199px) {
+
+    .easyway-navbar .navbar-nav {
+        align-items: stretch;
+    }
+
+    .easyway-search {
+        width: 100%;
+        min-width: 0;
+        margin: 10px 0;
+    }
+
+    .easyway-navbar .nav-link {
+        padding: 10px 5px !important;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 991px) {
+
+    .easyway-navbar {
+        padding: 5px 0;
+    }
+
+    .easyway-brand {
+        width: 200px;
+        min-width: 200px;
+        height: 55px;
+    }
+
+    .easyway-logo {
+        max-width: 195px;
+        height: 53px;
+    }
+
+    .easyway-navbar .navbar-collapse {
+        padding-top: 8px;
+    }
+
+    .easyway-navbar .navbar-nav {
+        align-items: stretch;
+    }
+
+    .easyway-navbar .nav-link {
+        padding: 9px 5px !important;
+    }
+
+    .easyway-navbar .dropdown-menu {
+        border: 0;
+        box-shadow: none;
+        padding-left: 12px;
+    }
+
+    .easyway-navbar .dropdown-submenu > .dropdown-menu {
+        position: static;
+        margin-left: 0;
+        padding-left: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   8. FOOTER
+   ========================================================= */
+
+.easyway-footer {
+    background: #17324d;
+    color: #ffffff;
+    padding: 55px 0 25px;
+}
+
+.easyway-footer h5,
+.easyway-footer h6 {
+    color: #ffffff;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.easyway-footer p {
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 8px;
+}
+
+.easyway-footer a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+}
+
+.easyway-footer a:hover {
+    color: #ffffff;
+}
+
+.easyway-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.easyway-footer li {
+    margin-bottom: 8px;
+}
+
+.easyway-footer .footer-logo {
+    max-width: 190px;
+    margin-bottom: 15px;
+}
+
+.easyway-footer .social-links {
+    display: flex;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.easyway-footer .social-links a {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.easyway-footer .social-links a:hover {
+    background: var(--easyway-primary);
+    border-color: var(--easyway-primary);
+}
+
+.easyway-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 35px;
+    padding-top: 18px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   9. GLOBAL RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    .easyway-topbar {
+        font-size: 0.78rem;
+    }
+
+    .easyway-topbar-content {
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        padding: 7px 0;
+    }
+
+    .easyway-topbar-left,
+    .easyway-topbar-right {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .easyway-footer {
+        padding-top: 45px;
+        padding-bottom: 20px;
+    }
+
+}

@@ -1,0 +1,519 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+IB Courses | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     IB COURSES HERO
+========================================================= -->
+
+<section class="easyway-program-hero">
+
+    <div class="container text-center">
+
+        <span class="easyway-program-label">
+            INTERNATIONAL BACCALAUREATE
+        </span>
+
+        <h1>
+            IB Courses
+        </h1>
+
+        <p>
+            Explore our International Baccalaureate courses
+            across different subjects and learning levels,
+            from the Middle Years Programme to the Diploma
+            Programme.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     IB COURSES
+========================================================= -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                OUR IB COURSES
+            </span>
+
+            <h2>
+                Explore IB Learning
+            </h2>
+
+            <p class="easyway-section-intro">
+                Choose a subject and explore available IB courses
+                organized by programme level.
+            </p>
+
+        </div>
+
+
+        {% if courses %}
+
+            {% regroup courses by subject as subject_groups %}
+
+            {% for subject_group in subject_groups %}
+
+                <!-- SUBJECT HEADING -->
+
+                <div class="easyway-subject-group">
+
+                    <div class="easyway-subject-heading">
+
+                        <h2>
+                            {{ subject_group.grouper.name }}
+                        </h2>
+
+                    </div>
+
+
+                    <!-- COURSE CARDS -->
+
+                    <div class="row g-4">
+
+                        {% for course in subject_group.list %}
+
+                            <div class="col-md-6 col-lg-4">
+
+                                <div class="easyway-course-card h-100">
+
+
+                                    <!-- COURSE ICON -->
+
+                                    <div class="easyway-course-icon">
+
+                                        {% if course.subject.name|lower == "mathematics" %}
+
+                                            <i class="fa-solid fa-calculator"></i>
+
+                                        {% elif course.subject.name|lower == "english" %}
+
+                                            <i class="fa-solid fa-book"></i>
+
+                                        {% elif course.subject.name|lower == "physics" %}
+
+                                            <i class="fa-solid fa-atom"></i>
+
+                                        {% elif course.subject.name|lower == "chemistry" %}
+
+                                            <i class="fa-solid fa-flask"></i>
+
+                                        {% elif course.subject.name|lower == "biology" %}
+
+                                            <i class="fa-solid fa-dna"></i>
+
+                                        {% elif course.subject.name|lower == "computer science & ict" %}
+
+                                            <i class="fa-solid fa-laptop-code"></i>
+
+                                        {% else %}
+
+                                            <i class="fa-solid fa-graduation-cap"></i>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <!-- COURSE BODY -->
+
+                                    <div class="easyway-course-card-body">
+
+
+                                        <span class="easyway-course-subject">
+                                            {{ course.subject.name }}
+                                        </span>
+
+
+                                        <h3>
+                                            {{ course.title }}
+                                        </h3>
+
+
+                                        {% if course.curriculum_level %}
+
+                                            <div class="easyway-course-meta">
+
+                                                <i class="fa-solid fa-layer-group"></i>
+
+                                                <span>
+                                                    {{ course.curriculum_level.name }}
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        {% if course.grade %}
+
+                                            <div class="easyway-course-meta">
+
+                                                <i class="fa-solid fa-school"></i>
+
+                                                <span>
+                                                    {{ course.grade.name }}
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        <div class="easyway-course-meta">
+
+                                            <i class="fa-regular fa-clock"></i>
+
+                                            <span>
+                                                {{ course.duration_weeks }}
+                                                week{{ course.duration_weeks|pluralize }}
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- PRICE -->
+
+                                        <div class="easyway-course-price">
+
+                                            {% if course.price > 0 %}
+
+                                                {{ course.price|floatformat:2 }} ETB
+
+                                            {% else %}
+
+                                                Contact us
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <!-- VIEW COURSE -->
+
+                                        <div class="mt-4">
+
+                                            <a
+                                                href="{% url 'public_course_detail' course.id %}"
+                                                class="easyway-program-btn w-100 text-center"
+                                            >
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                                View Course
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <!-- NO COURSES -->
+
+            <div class="text-center py-5">
+
+                <div class="easyway-program-icon mb-3">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <h3>
+                    IB Courses Coming Soon
+                </h3>
+
+                <p class="text-muted">
+                    We are currently preparing IB courses.
+                    Please check back soon for available
+                    subjects and learning levels.
+                </p>
+
+                <a
+                    href="{% url 'contact' %}"
+                    class="easyway-program-btn"
+                >
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    Contact Us
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     IB LEARNING LEVELS
+========================================================= -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                IB PATHWAY
+            </span>
+
+            <h2>
+                IB Learning Levels
+            </h2>
+
+            <p class="easyway-section-intro">
+                Our IB learning pathway can support students
+                through different stages of the International
+                Baccalaureate programme.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- MYP 1 -->
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-1"></i>
+                    </div>
+
+                    <h3>
+                        MYP 1
+                    </h3>
+
+                    <p>
+                        Early Middle Years Programme learning
+                        and subject development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MYP 2 -->
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-2"></i>
+                    </div>
+
+                    <h3>
+                        MYP 2
+                    </h3>
+
+                    <p>
+                        Continued academic development
+                        across IB subject areas.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MYP 3 -->
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-3"></i>
+                    </div>
+
+                    <h3>
+                        MYP 3
+                    </h3>
+
+                    <p>
+                        Developing academic knowledge,
+                        skills and independent learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MYP 4 -->
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-4"></i>
+                    </div>
+
+                    <h3>
+                        MYP 4
+                    </h3>
+
+                    <p>
+                        Advanced Middle Years learning
+                        and subject preparation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MYP 5 -->
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-5"></i>
+                    </div>
+
+                    <h3>
+                        MYP 5
+                    </h3>
+
+                    <p>
+                        Completion of the Middle Years
+                        Programme pathway.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DP YEAR 1 -->
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-1"></i>
+                    </div>
+
+                    <h3>
+                        DP Year 1
+                    </h3>
+
+                    <p>
+                        Diploma Programme preparation
+                        and advanced subject learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DP YEAR 2 -->
+
+            <div class="col-sm-6 col-md-4 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-2"></i>
+                    </div>
+
+                    <h3>
+                        DP Year 2
+                    </h3>
+
+                    <p>
+                        Advanced IB study and preparation
+                        for final Diploma Programme assessment.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="easyway-program-cta">
+
+    <div class="container text-center">
+
+        <h2>
+            Start Your IB Learning Journey
+        </h2>
+
+        <p>
+            Explore our IB courses and choose the subject
+            and programme level that matches your academic needs.
+        </p>
+
+        <a
+            href="{% url 'contact' %}"
+            class="easyway-program-btn"
+        >
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+            Contact Easy Way
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

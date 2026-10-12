@@ -1,0 +1,161 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+    Available Courses | Easy Way Education Center
+{% endblock %}
+
+{% block content %}
+
+<section class="available-courses-section">
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="available-courses-header">
+
+            <span class="available-courses-label">
+                LEARNING PROGRAMS
+            </span>
+
+            <h1>
+                Available Courses
+            </h1>
+
+            <p>
+                Explore the courses offered by Easy Way Education Center.
+                Select a course to view its details.
+            </p>
+
+        </div>
+
+
+        <!-- COURSES -->
+
+        {% if courses %}
+
+            <div class="row g-4">
+
+                {% for course in courses %}
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="available-course-card">
+
+                            <div class="available-course-card-body">
+
+                                <!-- SUBJECT -->
+
+                                <span class="available-course-subject">
+                                    {{ course.subject.name }}
+                                </span>
+
+
+                                <!-- TITLE -->
+
+                                <h2>
+                                    {{ course.title }}
+                                </h2>
+
+
+                                <!-- GRADE -->
+
+                                <div class="available-course-info">
+
+                                    <i class="fa-solid fa-graduation-cap"></i>
+
+                                    <span>
+                                        {{ course.grade.name }}
+                                    </span>
+
+                                </div>
+
+
+                                <!-- DURATION -->
+
+                                <div class="available-course-info">
+
+                                    <i class="fa-regular fa-clock"></i>
+
+                                    <span>
+                                        {{ course.duration_weeks }} weeks
+                                    </span>
+
+                                </div>
+
+
+                                <!-- PRICE -->
+
+                                <div class="available-course-price">
+
+                                    <span>
+                                        Course Fee
+                                    </span>
+
+                                    <strong>
+                                        {{ course.price }} ETB
+                                    </strong>
+
+                                </div>
+
+
+                                <!-- DESCRIPTION -->
+
+                                {% if course.description %}
+
+                                    <p class="available-course-description">
+
+                                        {{ course.description|truncatewords:25 }}
+
+                                    </p>
+
+                                {% endif %}
+
+
+                                <!-- VIEW -->
+
+                                <a
+                                    href="{% url 'course_detail' course.id %}"
+                                    class="available-course-button"
+                                >
+
+                                    View Course
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="available-courses-empty">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <h3>
+                    No Courses Available
+                </h3>
+
+                <p>
+                    There are currently no active courses available.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,695 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ course.title }} | Easy Way Education Center
+{% endblock %}
+
+
+{% block extra_css %}
+
+<!-- Student Course Learning / Detail CSS -->
+<link
+    rel="stylesheet"
+    href="{% static 'css/student-course-learning.css' %}"
+>
+
+<!-- Attendance CSS -->
+<link
+    rel="stylesheet"
+    href="{% static 'css/attendance.css' %}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-course-detail-section">
+
+    <div class="container">
+
+
+        <!-- =====================================================
+             COURSE HEADER
+        ====================================================== -->
+
+        <div class="student-course-header">
+
+            <div class="student-course-header-content">
+
+                <span class="student-course-subject">
+                    {{ course.subject.name }}
+                </span>
+
+                <h1>
+                    {{ course.title }}
+                </h1>
+
+                <p class="student-course-description">
+                    {{ course.description }}
+                </p>
+
+                <div class="student-course-meta">
+
+                    <span>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        {{ course.grade.name }}
+                    </span>
+
+                    <span>
+                        <i class="fa-regular fa-clock"></i>
+                        {{ course.duration_weeks }} weeks
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             LEARNING MATERIALS & COURSE CONTENT
+        ====================================================== -->
+
+        <div class="student-course-content-section">
+
+            <div class="student-course-content-header">
+
+                <span class="student-course-section-label">
+                    LEARNING MATERIALS
+                </span>
+
+                <h2>
+                    <i class="fa-solid fa-book-open"></i>
+                    Learning Materials & Course Content
+                </h2>
+
+                <p>
+                    Study the lessons and access all learning materials
+                    for this course.
+                </p>
+
+            </div>
+
+
+            {% if units %}
+
+                <div class="student-course-units">
+
+                    {% for unit in units %}
+
+                        <div class="student-course-unit">
+
+
+                            <!-- =================================================
+                                 UNIT HEADER
+                            ================================================== -->
+
+                            <div class="student-course-unit-header">
+
+                                <div class="student-course-unit-number">
+                                    {{ forloop.counter }}
+                                </div>
+
+                                <div class="student-course-unit-info">
+
+                                    <h3>
+                                        {{ unit.title }}
+                                    </h3>
+
+                                    {% if unit.description %}
+
+                                        <p>
+                                            {{ unit.description }}
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 LESSONS
+                            ================================================== -->
+
+                            {% if unit.lessons.all %}
+
+                                <div class="student-course-lessons">
+
+                                    {% for lesson in unit.lessons.all %}
+
+
+                                        <!-- =================================================
+                                             LESSON
+                                        ================================================== -->
+
+                                        <div class="student-course-lesson-wrapper">
+
+
+                                            <!-- LESSON LINK -->
+
+                                            <a
+                                                href="{% url 'student_lesson_detail' lesson.id %}"
+                                                class="student-course-lesson"
+                                            >
+
+                                                <div class="student-course-lesson-icon">
+
+                                                    {% if lesson.id in completed_lesson_ids %}
+
+                                                        <i class="fa-solid fa-circle-check"></i>
+
+                                                    {% else %}
+
+                                                        <i class="fa-solid fa-play"></i>
+
+                                                    {% endif %}
+
+                                                </div>
+
+
+                                                <div class="student-course-lesson-info">
+
+                                                    <strong>
+                                                        {{ lesson.title }}
+                                                    </strong>
+
+                                                    {% if lesson.duration_minutes %}
+
+                                                        <span>
+                                                            <i class="fa-regular fa-clock"></i>
+                                                            {{ lesson.duration_minutes }} min
+                                                        </span>
+
+                                                    {% endif %}
+
+                                                </div>
+
+
+                                                <div class="student-course-lesson-status">
+
+                                                    {% if lesson.id in completed_lesson_ids %}
+
+                                                        <span class="completed">
+                                                            Completed
+                                                        </span>
+
+                                                    {% else %}
+
+                                                        <i class="fa-solid fa-chevron-right"></i>
+
+                                                    {% endif %}
+
+                                                </div>
+
+                                            </a>
+
+
+                                            <!-- =================================================
+                                                 LESSON MATERIALS
+                                            ================================================== -->
+
+                                            {% if lesson.resources.all %}
+
+                                                <div class="student-course-lesson-resources">
+
+                                                    <div class="student-course-lesson-resources-header">
+
+                                                        <i class="fa-solid fa-paperclip"></i>
+
+                                                        <strong>
+                                                            Lesson Materials
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    {% for resource in lesson.resources.all %}
+
+                                                        <div class="student-course-resource">
+
+                                                            <div class="student-course-resource-info">
+
+
+                                                                <!-- FILE ICON -->
+
+                                                                {% if resource.file %}
+
+                                                                    {% if ".pdf" in resource.file.name|lower %}
+
+                                                                        <i class="fa-solid fa-file-pdf"></i>
+
+                                                                    {% elif ".doc" in resource.file.name|lower or ".docx" in resource.file.name|lower %}
+
+                                                                        <i class="fa-solid fa-file-word"></i>
+
+                                                                    {% elif ".xls" in resource.file.name|lower or ".xlsx" in resource.file.name|lower %}
+
+                                                                        <i class="fa-solid fa-file-excel"></i>
+
+                                                                    {% elif ".ppt" in resource.file.name|lower or ".pptx" in resource.file.name|lower %}
+
+                                                                        <i class="fa-solid fa-file-powerpoint"></i>
+
+                                                                    {% else %}
+
+                                                                        <i class="fa-solid fa-file"></i>
+
+                                                                    {% endif %}
+
+                                                                {% else %}
+
+                                                                    <i class="fa-solid fa-link"></i>
+
+                                                                {% endif %}
+
+
+                                                                <div>
+
+                                                                    <strong>
+                                                                        {{ resource.title }}
+                                                                    </strong>
+
+                                                                    {% if resource.description %}
+
+                                                                        <p>
+                                                                            {{ resource.description }}
+                                                                        </p>
+
+                                                                    {% endif %}
+
+                                                                </div>
+
+                                                            </div>
+
+
+                                                            <!-- RESOURCE BUTTON -->
+
+                                                            <div class="student-course-resource-action">
+
+                                                                {% if resource.file %}
+
+                                                                    <a
+                                                                        href="{{ resource.file.url }}"
+                                                                        target="_blank"
+                                                                        rel="noopener"
+                                                                    >
+
+                                                                        <i class="fa-solid fa-eye"></i>
+
+                                                                        Open File
+
+                                                                    </a>
+
+                                                                {% elif resource.url %}
+
+                                                                    <a
+                                                                        href="{{ resource.url }}"
+                                                                        target="_blank"
+                                                                        rel="noopener"
+                                                                    >
+
+                                                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                                                                        Open Link
+
+                                                                    </a>
+
+                                                                {% endif %}
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    {% endfor %}
+
+                                                </div>
+
+                                            {% endif %}
+
+
+                                        </div>
+
+
+                                    {% endfor %}
+
+                                </div>
+
+
+                            {% else %}
+
+                                <div class="student-course-no-lessons">
+
+                                    <i class="fa-solid fa-book-open"></i>
+
+                                    <p>
+                                        Lessons will be available soon.
+                                    </p>
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+            {% else %}
+
+                <div class="student-course-empty">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    <h3>
+                        Course Content Coming Soon
+                    </h3>
+
+                    <p>
+                        Lessons will be available soon.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- =====================================================
+             LIVE CLASSES
+        ====================================================== -->
+
+        <div class="student-course-live-section">
+
+            <div class="student-course-live-header">
+
+                <div>
+
+                    <span class="student-course-section-label">
+                        LIVE CLASSES
+                    </span>
+
+                    <h2>
+                        Live Classes
+                    </h2>
+
+                    <p>
+                        View upcoming, live, and completed classes
+                        for this course.
+                    </p>
+
+                </div>
+
+                <div class="student-course-live-icon">
+
+                    <i class="fa-solid fa-video"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="student-course-live-action">
+
+                <a
+                    href="{% url 'student_live_classes' course.id %}"
+                    class="student-course-live-button"
+                >
+
+                    <i class="fa-solid fa-video"></i>
+
+                    View Live Classes
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =====================================================
+             COURSE PROGRESS
+        ====================================================== -->
+
+        <div class="student-course-progress-card">
+
+
+            <div class="student-course-progress-header">
+
+                <div>
+
+                    <h2>
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Course Progress
+
+                    </h2>
+
+                    <p>
+
+                        {{ completed_lessons }} of {{ total_lessons }}
+                        lessons completed
+
+                    </p>
+
+                </div>
+
+                <strong>
+
+                    {{ course_progress }}%
+
+                </strong>
+
+            </div>
+
+
+            <div class="student-course-progress-bar">
+
+                <div
+                    class="student-course-progress-fill"
+                    style="width: {{ course_progress }}%;"
+                ></div>
+
+            </div>
+
+
+            {% if course_progress == 100 %}
+
+                <div class="student-course-completed">
+
+                    <div class="student-course-completed-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Course Completed!
+                        </strong>
+
+                        <p>
+                            Congratulations! You have completed
+                            all lessons in this course.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- =====================================================
+             ATTENDANCE
+        ====================================================== -->
+
+        <div class="student-course-attendance-section">
+
+
+            <div class="student-course-attendance-header">
+
+                <div>
+
+                    <span class="student-course-section-label">
+                        ATTENDANCE
+                    </span>
+
+                    <h2>
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                        Attendance
+
+                    </h2>
+
+                </div>
+
+                <div class="student-course-attendance-rate">
+
+                    <strong>
+                        {{ attendance_percentage }}%
+                    </strong>
+
+                    <span>
+                        Attendance
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="student-course-attendance-stats">
+
+
+                <!-- TOTAL LIVE CLASSES -->
+
+                <div class="student-course-attendance-stat">
+
+                    <i class="fa-solid fa-video"></i>
+
+                    <div>
+
+                        <strong>
+                            {{ total_live_classes }}
+                        </strong>
+
+                        <span>
+                            Live Classes
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ATTENDED -->
+
+                <div class="student-course-attendance-stat">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>
+                            {{ attended_live_classes }}
+                        </strong>
+
+                        <span>
+                            Attended
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MISSED -->
+
+                <div class="student-course-attendance-stat">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    <div>
+
+                        <strong>
+                            {{ missed_live_classes }}
+                        </strong>
+
+                        <span>
+                            Missed
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ATTENDANCE RATE -->
+
+                <div class="student-course-attendance-stat">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <div>
+
+                        <strong>
+                            {{ attendance_percentage }}%
+                        </strong>
+
+                        <span>
+                            Attendance Rate
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="student-course-attendance-action">
+
+                <a
+                    href="{% url 'student_attendance' %}"
+                    class="student-course-attendance-button"
+                >
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    View Full Attendance
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =====================================================
+             BACK TO MY COURSES
+        ====================================================== -->
+
+        <div class="student-course-navigation">
+
+            <a
+                href="{% url 'student_courses' %}"
+                class="student-course-back-button"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to My Courses
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+{% endblock %}

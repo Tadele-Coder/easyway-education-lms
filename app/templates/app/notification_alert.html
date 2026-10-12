@@ -1,0 +1,178 @@
+{% load static %}
+
+<!-- =========================================================
+     PUBLIC NOTIFICATIONS
+     Visible to everyone
+========================================================= -->
+
+{% if public_notifications %}
+
+{% for notification in public_notifications %}
+
+    <div
+        id="public-notification-{{ notification.id }}"
+        class="notification-alert"
+    >
+
+        <!-- =================================================
+             PUBLIC NOTIFICATION ICON
+        ================================================== -->
+
+        <div class="notification-icon">
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+        </div>
+
+
+        <!-- =================================================
+             PUBLIC NOTIFICATION CONTENT
+        ================================================== -->
+
+        <div class="notification-content">
+
+            <div class="notification-title">
+
+                {{ notification.title }}
+
+            </div>
+
+
+            <div class="notification-message">
+
+                {{ notification.message }}
+
+            </div>
+
+
+            {% if notification.link %}
+
+                <a
+                    href="{{ notification.link }}"
+                    class="notification-link"
+                >
+
+                    View Details
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =================================================
+             PUBLIC NOTIFICATION CLOSE BUTTON
+        ================================================== -->
+
+        <button
+            type="button"
+            class="notification-close"
+            onclick="closePublicNotification('{{ notification.id }}')"
+            aria-label="Close notification"
+            title="Close notification"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+{% endfor %}
+
+
+{% endif %}
+
+<!-- =========================================================
+     LMS NOTIFICATIONS
+     Only authenticated users
+========================================================= -->
+
+{% if user.is_authenticated %}
+
+
+{% with notifications=user.notifications.all %}
+
+    {% for notification in notifications %}
+
+        {% if not notification.is_read %}
+
+            <div
+                id="notification-{{ notification.id }}"
+                class="notification-alert"
+            >
+
+                <!-- =================================================
+                     LMS NOTIFICATION ICON
+                ================================================== -->
+
+                <div class="notification-icon">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </div>
+
+
+                <!-- =================================================
+                     LMS NOTIFICATION CONTENT
+                ================================================== -->
+
+                <div class="notification-content">
+
+                    <div class="notification-title">
+
+                        {{ notification.title }}
+
+                    </div>
+
+
+                    <div class="notification-message">
+
+                        {{ notification.message }}
+
+                    </div>
+
+
+                    {% if notification.link %}
+
+                        <a
+                            href="{{ notification.link }}"
+                            class="notification-link"
+                        >
+
+                            View Details
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- =================================================
+                     LMS NOTIFICATION CLOSE BUTTON
+                ================================================== -->
+
+                <button
+                    type="button"
+                    class="notification-close"
+                    onclick="closeNotification('{{ notification.id }}')"
+                    aria-label="Close notification"
+                    title="Close notification"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+{% endwith %}
+
+
+{% endif %}

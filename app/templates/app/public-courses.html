@@ -1,0 +1,682 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+Courses | Easy Way Education Center
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    /* =========================================================
+       PUBLIC COURSES SECTION
+    ========================================================= */
+
+    .public-courses-section {
+        padding: 75px 0;
+        background: #f7f9fb;
+        min-height: 70vh;
+    }
+
+
+    /* =========================================================
+       PAGE HEADER
+    ========================================================= */
+
+    .public-courses-header {
+        max-width: 800px;
+        margin: 0 auto 60px;
+        text-align: center;
+    }
+
+    .public-courses-label {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: #159a96;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .public-courses-header h1 {
+        margin: 0 0 15px;
+        color: #17324d;
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .public-courses-header p {
+        max-width: 750px;
+        margin: 0 auto;
+        color: #6c757d;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+
+    /* =========================================================
+       CURRICULUM SECTION
+    ========================================================= */
+
+    .public-curriculum-section {
+        margin-bottom: 70px;
+    }
+
+    .public-curriculum-section:last-child {
+        margin-bottom: 0;
+    }
+
+
+    /* =========================================================
+       CURRICULUM HEADER
+       Centered name with divider lines
+    ========================================================= */
+
+    .public-curriculum-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        width: 100%;
+        margin-bottom: 35px;
+        text-align: center;
+    }
+
+    .public-curriculum-header::before,
+    .public-curriculum-header::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #d9e3e6;
+    }
+
+    .public-curriculum-header span {
+        display: inline-block;
+        color: #159a96;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+       COURSE CARD
+    ========================================================= */
+
+    .public-course-card {
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid #e6ecef;
+        border-radius: 14px;
+        box-shadow: 0 5px 18px rgba(23, 50, 77, 0.06);
+
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease;
+    }
+
+    .public-course-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(21, 154, 150, 0.35);
+        box-shadow: 0 12px 28px rgba(23, 50, 77, 0.11);
+    }
+
+
+    /* =========================================================
+       COURSE CARD BODY
+    ========================================================= */
+
+    .public-course-card-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 28px;
+    }
+
+
+    /* =========================================================
+       COURSE GRADE BADGE
+    ========================================================= */
+
+    .public-course-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 17px;
+    }
+
+    .public-course-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+        border-radius: 20px;
+        background: #e9f7f6;
+        color: #117d7a;
+        font-size: 0.78rem;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+
+    /* =========================================================
+       SUBJECT
+    ========================================================= */
+
+    .public-course-subject {
+        margin-bottom: 9px;
+        color: #159a96;
+        font-size: 0.94rem;
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+       COURSE TITLE
+    ========================================================= */
+
+    .public-course-title {
+        margin: 0 0 12px;
+        color: #17324d;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+
+    /* =========================================================
+       COURSE DESCRIPTION
+    ========================================================= */
+
+    .public-course-description {
+        margin: 0 0 22px;
+        color: #6c757d;
+        font-size: 0.92rem;
+        line-height: 1.65;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+
+    /* =========================================================
+       COURSE FOOTER
+    ========================================================= */
+
+    .public-course-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid #edf1f3;
+    }
+
+
+    /* =========================================================
+       PRICE
+    ========================================================= */
+
+    .public-course-price-label {
+        display: block;
+        margin-bottom: 3px;
+        color: #8a959d;
+        font-size: 0.75rem;
+    }
+
+    .public-course-price {
+        color: #17324d;
+        font-size: 1.15rem;
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+       VIEW COURSE BUTTON
+    ========================================================= */
+
+    .public-course-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        padding: 10px 18px;
+
+        border: none;
+        border-radius: 8px;
+
+        background: #159a96;
+        color: #ffffff;
+
+        font-size: 0.88rem;
+        font-weight: 600;
+
+        text-decoration: none;
+
+        transition:
+            background 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .public-course-btn:hover {
+        background: #117d7a;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+
+    /* =========================================================
+       EMPTY STATE
+    ========================================================= */
+
+    .public-courses-empty {
+        padding: 55px 25px;
+        background: #ffffff;
+        border: 1px solid #e6ecef;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 5px 18px rgba(23, 50, 77, 0.05);
+    }
+
+    .public-courses-empty i {
+        display: block;
+        margin-bottom: 15px;
+        color: #159a96;
+        font-size: 2.5rem;
+    }
+
+    .public-courses-empty h4 {
+        margin-bottom: 8px;
+        color: #17324d;
+        font-weight: 700;
+    }
+
+    .public-courses-empty p {
+        margin: 0;
+        color: #6c757d;
+    }
+
+
+    /* =========================================================
+       LARGE DESKTOP
+    ========================================================= */
+
+    @media (min-width: 1200px) {
+
+        .public-courses-section {
+            padding: 85px 0;
+        }
+
+        .public-courses-header h1 {
+            font-size: 2.6rem;
+        }
+
+        .public-course-card-body {
+            padding: 30px;
+        }
+
+    }
+
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media (max-width: 991.98px) {
+
+        .public-courses-section {
+            padding: 60px 0;
+        }
+
+        .public-courses-header {
+            margin-bottom: 50px;
+        }
+
+        .public-courses-header h1 {
+            font-size: 2.2rem;
+        }
+
+        .public-curriculum-section {
+            margin-bottom: 55px;
+        }
+
+        .public-curriculum-header {
+            margin-bottom: 30px;
+        }
+
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 767.98px) {
+
+        .public-courses-section {
+            padding: 50px 0;
+        }
+
+        .public-courses-header {
+            margin-bottom: 40px;
+        }
+
+        .public-courses-header h1 {
+            font-size: 2rem;
+        }
+
+        .public-courses-header p {
+            font-size: 0.94rem;
+        }
+
+        .public-curriculum-section {
+            margin-bottom: 50px;
+        }
+
+        .public-curriculum-header {
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .public-curriculum-header span {
+            font-size: 0.88rem;
+            letter-spacing: 1.2px;
+        }
+
+        .public-course-card-body {
+            padding: 24px;
+        }
+
+    }
+
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 575.98px) {
+
+        .public-courses-section {
+            padding: 45px 0;
+        }
+
+        .public-courses-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .public-courses-header p {
+            font-size: 0.9rem;
+        }
+
+        .public-curriculum-header {
+            gap: 10px;
+        }
+
+        .public-curriculum-header span {
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+        }
+
+        .public-course-footer {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .public-course-btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="public-courses-section">
+
+    <div class="container">
+
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+        <div class="public-courses-header">
+
+            <span class="public-courses-label">
+                OUR COURSES
+            </span>
+
+            <h1>
+                Explore Our Courses
+            </h1>
+
+            <p>
+                Explore our academic programs across different
+                curricula and choose the course that best fits
+                your learning goals.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================================
+             GROUP COURSES BY CURRICULUM
+        ====================================================== -->
+
+        {% regroup courses by curriculum_level.curriculum as curriculum_groups %}
+
+
+        {% for curriculum_group in curriculum_groups %}
+
+
+        <!-- =====================================================
+             CURRICULUM SECTION
+        ====================================================== -->
+
+        <section class="public-curriculum-section">
+
+
+            <!-- Curriculum heading -->
+
+            <div class="public-curriculum-header">
+
+                <span>
+                    {{ curriculum_group.grouper.name }}
+                </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 COURSE CARDS
+            ================================================== -->
+
+            <div class="row g-4">
+
+
+                {% for course in curriculum_group.list %}
+
+
+                <!-- =================================================
+                     COURSE CARD
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="public-course-card">
+
+                        <div class="public-course-card-body">
+
+
+                            <!-- =====================================
+                                 GRADE
+                            ====================================== -->
+
+                            <div class="public-course-meta">
+
+                                {% if course.grade %}
+
+                                <span class="public-course-badge">
+
+                                    <i class="fa-solid fa-graduation-cap me-1"></i>
+
+                                    {{ course.grade.name }}
+
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- =====================================
+                                 SUBJECT
+                            ====================================== -->
+
+                            <div class="public-course-subject">
+
+                                <i class="fa-solid fa-book-open me-1"></i>
+
+                                {{ course.subject.name }}
+
+                            </div>
+
+
+                            <!-- =====================================
+                                 COURSE TITLE
+                            ====================================== -->
+
+                            <h3 class="public-course-title">
+
+                                {{ course.title }}
+
+                            </h3>
+
+
+                            <!-- =====================================
+                                 DESCRIPTION
+                            ====================================== -->
+
+                            {% if course.description %}
+
+                            <p class="public-course-description">
+
+                                {{ course.description }}
+
+                            </p>
+
+                            {% else %}
+
+                            <p class="public-course-description">
+
+                                Learn with Easy Way Education Center
+                                through structured lessons and quality
+                                learning materials.
+
+                            </p>
+
+                            {% endif %}
+
+
+                            <!-- =====================================
+                                 FOOTER
+                            ====================================== -->
+
+                            <div class="public-course-footer">
+
+
+                                <!-- Course Fee -->
+
+                                <div>
+
+                                    <span class="public-course-price-label">
+                                        Course Fee
+                                    </span>
+
+                                    <div class="public-course-price">
+
+                                        {{ course.price }}
+                                        ETB
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- View Course -->
+
+                                <a
+                                    href="{% url 'public_course_detail' course.id %}"
+                                    class="public-course-btn"
+                                >
+
+                                    View Course
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+        </section>
+
+
+        {% empty %}
+
+
+        <!-- =====================================================
+             NO COURSES
+        ====================================================== -->
+
+        <div class="public-courses-empty">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <h4>
+                No Courses Available
+            </h4>
+
+            <p>
+                No courses are currently available.
+                Please check back soon.
+            </p>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,552 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+Pearson Curriculum | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     PEARSON CURRICULUM HERO
+========================================================= -->
+
+<section class="easyway-program-hero">
+
+
+<div class="container">
+
+    <div class="row align-items-center g-5">
+
+        <!-- TEXT -->
+
+        <div class="col-lg-7">
+
+            <span class="easyway-program-label">
+                INTERNATIONAL CURRICULUM
+            </span>
+
+            <h1>
+                Pearson Curriculum
+            </h1>
+
+            <p class="lead">
+                Build strong academic foundations and prepare for
+                internationally recognized Pearson qualifications with
+                structured, student-focused learning at Easy Way Education Center.
+            </p>
+
+            <p>
+                Our Pearson-focused programs support students through
+                clear instruction, guided practice, revision, and examination
+                preparation designed to develop both knowledge and confidence.
+            </p>
+
+            <div class="mt-4">
+
+                <a href="{% url 'public_pearson_courses' %}" class="easyway-program-btn">
+                    <i class="fa-solid fa-book-open"></i>
+                    Explore Pearson Courses
+                </a>
+
+                <a href="{% url 'student_register' %}"
+                   class="btn btn-outline-primary easyway-program-btn">
+
+                    Learn More
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- VISUAL -->
+
+        <div class="col-lg-5">
+
+            <div class="easyway-program-card">
+
+                <div class="easyway-program-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <h3>
+                    Pearson Qualifications
+                </h3>
+
+                <p>
+                    Internationally oriented learning with focused
+                    academic support and examination preparation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- =========================================================
+     INTRODUCTION
+========================================================= -->
+
+<section class="easyway-program-section"
+         id="pearson-program">
+
+
+<div class="container">
+
+    <div class="text-center mb-5">
+
+        <span class="easyway-section-label">
+            PEARSON EDUCATION
+        </span>
+
+        <h2>
+            Learning for International Academic Success
+        </h2>
+
+        <p class="easyway-section-intro">
+            Easy Way Education Center provides structured academic
+            support for students following Pearson-based international
+            qualifications and preparing for their examinations.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- CARD 1 -->
+
+        <div class="col-md-4">
+
+            <div class="easyway-feature-card">
+
+                <i class="fa-solid fa-chalkboard-user"></i>
+
+                <h3>
+                    Expert Instruction
+                </h3>
+
+                <p>
+                    Lessons are designed to help students understand
+                    concepts clearly and apply their knowledge to
+                    academic and examination questions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+
+        <div class="col-md-4">
+
+            <div class="easyway-feature-card">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+                <h3>
+                    Exam Preparation
+                </h3>
+
+                <p>
+                    Students receive focused revision, practice
+                    questions, examination techniques, and guidance
+                    to improve their readiness.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+
+        <div class="col-md-4">
+
+            <div class="easyway-feature-card">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h3>
+                    Academic Progress
+                </h3>
+
+                <p>
+                    Our learning approach encourages consistent study,
+                    regular practice, and continuous improvement.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- =========================================================
+     WHAT WE OFFER
+========================================================= -->
+
+<section class="easyway-program-section easyway-program-light">
+
+
+<div class="container">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+
+            <span class="easyway-section-label">
+                WHAT WE OFFER
+            </span>
+
+            <h2>
+                Pearson Curriculum Support
+            </h2>
+
+            <p>
+                Our Pearson curriculum support is designed to help
+                students develop strong subject knowledge while becoming
+                confident and independent learners.
+            </p>
+
+            <p>
+                Depending on the student's academic level and selected
+                qualification, learning may include classroom instruction,
+                online learning resources, revision sessions, practice
+                activities, and examination preparation.
+            </p>
+
+        </div>
+
+
+        <div class="col-lg-6">
+
+            <div class="easyway-offer-list">
+
+                <div class="easyway-offer-item">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <span>
+                        Mathematics and related quantitative subjects
+                    </span>
+
+                </div>
+
+
+                <div class="easyway-offer-item">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <span>
+                        Science and academic subjects
+                    </span>
+
+                </div>
+
+
+                <div class="easyway-offer-item">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <span>
+                        English and language development
+                    </span>
+
+                </div>
+
+
+                <div class="easyway-offer-item">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <span>
+                        Computer Science and ICT
+                    </span>
+
+                </div>
+
+
+                <div class="easyway-offer-item">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <span>
+                        Examination-focused revision
+                    </span>
+
+                </div>
+
+
+                <div class="easyway-offer-item">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <span>
+                        Practice questions and academic guidance
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- =========================================================
+     WHO IS IT FOR?
+========================================================= -->
+
+<section class="easyway-program-section">
+
+
+<div class="container">
+
+    <div class="text-center mb-5">
+
+        <span class="easyway-section-label">
+            WHO IS IT FOR?
+        </span>
+
+        <h2>
+            Designed for Ambitious Learners
+        </h2>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="easyway-audience-card">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <h3>
+                    School Students
+                </h3>
+
+                <p>
+                    Students following or preparing to follow
+                    Pearson international qualifications.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="easyway-audience-card">
+
+                <i class="fa-solid fa-book"></i>
+
+                <h3>
+                    Exam Candidates
+                </h3>
+
+                <p>
+                    Students who need additional revision and
+                    examination-focused academic support.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="easyway-audience-card">
+
+                <i class="fa-solid fa-laptop"></i>
+
+                <h3>
+                    Online Learners
+                </h3>
+
+                <p>
+                    Students who prefer flexible access to digital
+                    learning materials and recorded lessons.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- =========================================================
+     WHY EASY WAY
+========================================================= -->
+
+<section class="easyway-program-section easyway-program-light">
+
+
+<div class="container">
+
+    <div class="text-center mb-5">
+
+        <span class="easyway-section-label">
+            WHY EASY WAY?
+        </span>
+
+        <h2>
+            A Complete Learning Environment
+        </h2>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="easyway-benefit-card">
+
+                <i class="fa-solid fa-person-chalkboard"></i>
+
+                <h4>
+                    Experienced Teachers
+                </h4>
+
+                <p>
+                    Clear explanations and student-centered instruction.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="easyway-benefit-card">
+
+                <i class="fa-solid fa-file-pen"></i>
+
+                <h4>
+                    Practice
+                </h4>
+
+                <p>
+                    Regular practice helps students strengthen their
+                    understanding and examination skills.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="easyway-benefit-card">
+
+                <i class="fa-solid fa-video"></i>
+
+                <h4>
+                    Digital Learning
+                </h4>
+
+                <p>
+                    Access learning resources and recorded lessons
+                    through our online learning environment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="easyway-benefit-card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h4>
+                    Student Support
+                </h4>
+
+                <p>
+                    Continuous academic guidance throughout the
+                    learning journey.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- =========================================================
+     CALL TO ACTION
+========================================================= -->
+
+<section class="easyway-program-cta">
+
+
+<div class="container text-center">
+
+    <h2>
+        Ready to Start Your Pearson Learning Journey?
+    </h2>
+
+    <p>
+        Explore our available courses and find the right academic
+        program for your learning goals.
+    </p>
+
+    <a href="{% url 'public_courses' %}"
+       class="btn btn-light btn-lg">
+
+        <i class="fa-solid fa-arrow-right me-2"></i>
+        Explore Pearson Courses
+
+    </a>
+
+</div>
+
+
+</section>
+
+{% endblock %}

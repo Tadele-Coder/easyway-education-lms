@@ -1,0 +1,446 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+    Payment Status | Easy Way Education Center
+{% endblock %}
+
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/student-payment-status.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="ew-payment-page">
+
+    <div class="container">
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+        <div class="ew-payment-header">
+
+            <span class="ew-payment-label">
+                PAYMENT CENTER
+            </span>
+
+            <h1>
+                Payment Status
+            </h1>
+
+            <p>
+                Welcome, {{ student.user.first_name }}.
+                Here you can view your course payment history
+                and verification status.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================================
+             PAYMENT HISTORY
+        ====================================================== -->
+
+        {% if payments %}
+
+            <div class="ew-payment-list">
+
+                {% for payment in payments %}
+
+                    <div class="ew-payment-card">
+
+                        <!-- =================================================
+                             COURSE + PAYMENT STATUS
+                        ================================================== -->
+
+                        <div class="ew-payment-top">
+
+                            <div class="ew-payment-course">
+
+                                <span>
+                                    {{ payment.course.subject.name }}
+                                    •
+                                    {{ payment.course.grade.name }}
+                                </span>
+
+                                <h2>
+                                    {{ payment.course.title }}
+                                </h2>
+
+                            </div>
+
+
+                            <!-- PAYMENT STATUS -->
+
+                            <div>
+
+                                {% if payment.status == 'Paid' %}
+
+                                    <span class="ew-status ew-status-paid">
+
+                                        <i class="fa-solid fa-circle-check"></i>
+
+                                        Paid
+
+                                    </span>
+
+                                {% elif payment.status == 'Pending' %}
+
+                                    <span class="ew-status ew-status-pending">
+
+                                        <i class="fa-solid fa-clock"></i>
+
+                                        Pending
+
+                                    </span>
+
+                                {% elif payment.status == 'Cancelled' %}
+
+                                    <span class="ew-status ew-status-cancelled">
+
+                                        <i class="fa-solid fa-circle-xmark"></i>
+
+                                        Cancelled
+
+                                    </span>
+
+                                {% elif payment.status == 'Failed' %}
+
+                                    <span class="ew-status ew-status-failed">
+
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                        Failed
+
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             PAYMENT INFORMATION
+                        ================================================== -->
+
+                        <div class="ew-payment-info">
+
+                            <!-- AMOUNT -->
+
+                            <div class="ew-payment-item">
+
+                                <span>
+                                    Amount
+                                </span>
+
+                                <strong>
+                                    {{ payment.amount }} ETB
+                                </strong>
+
+                            </div>
+
+
+                            <!-- TRANSACTION ID -->
+
+                            <div class="ew-payment-item">
+
+                                <span>
+                                    Transaction ID
+                                </span>
+
+                                <strong>
+                                    {{ payment.transaction_id|default:"—" }}
+                                </strong>
+
+                            </div>
+
+
+                            <!-- SUBMITTED -->
+
+                            <div class="ew-payment-item">
+
+                                <span>
+                                    Submitted
+                                </span>
+
+                                <strong>
+                                    {{ payment.created_at|date:"M d, Y" }}
+                                </strong>
+
+                                <small>
+                                    {{ payment.created_at|date:"g:i A" }}
+                                </small>
+
+                            </div>
+
+
+                            <!-- PAID AT -->
+
+                            <div class="ew-payment-item">
+
+                                <span>
+                                    Paid At
+                                </span>
+
+                                {% if payment.paid_at %}
+
+                                    <strong>
+                                        {{ payment.paid_at|date:"M d, Y" }}
+                                    </strong>
+
+                                    <small>
+                                        {{ payment.paid_at|date:"g:i A" }}
+                                    </small>
+
+                                {% else %}
+
+                                    <strong>
+                                        —
+                                    </strong>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             PAYMENT STATUS MESSAGE
+                        ================================================== -->
+
+                        <div class="ew-payment-message">
+
+                            {% if payment.status == 'Paid' %}
+
+                                <div class="ew-message ew-message-success">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    <div>
+
+                                        <strong>
+                                            Payment approved
+                                        </strong>
+
+                                        <p>
+                                            Your payment has been verified.
+                                            You have access to this course.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                            {% elif payment.status == 'Pending' %}
+
+                                <div class="ew-message ew-message-pending">
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    <div>
+
+                                        <strong>
+                                            Payment verification in progress
+                                        </strong>
+
+                                        <p>
+                                            Your payment has been submitted
+                                            and is waiting for verification.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                            {% elif payment.status == 'Cancelled' %}
+
+                                <div class="ew-message ew-message-cancelled">
+
+                                    <i class="fa-solid fa-circle-xmark"></i>
+
+                                    <div>
+
+                                        <strong>
+                                            Payment cancelled
+                                        </strong>
+
+                                        <p>
+                                            This payment was cancelled.
+                                            You do not currently have access
+                                            to this course.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                            {% elif payment.status == 'Failed' %}
+
+                                <div class="ew-message ew-message-failed">
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                    <div>
+
+                                        <strong>
+                                            Payment failed
+                                        </strong>
+
+                                        <p>
+                                            This payment was unsuccessful.
+                                            Please submit a new payment.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- =================================================
+                             COURSE ACCESS / ACTION
+                        ================================================== -->
+
+                        <div class="ew-payment-action">
+
+                            {% if payment.course.id in active_course_ids %}
+
+                                <!-- ACTIVE COURSE ACCESS -->
+
+                                {% if payment.status == 'Paid' %}
+
+                                    <a
+                                        href="{% url 'student_course_detail' payment.course.id %}"
+                                        class="ew-payment-button"
+                                    >
+
+                                        Go to Course
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="ew-access-active">
+
+                                        <i class="fa-solid fa-circle-check"></i>
+
+                                        Course Access Active
+
+                                    </span>
+
+                                {% endif %}
+
+
+                            {% else %}
+
+                                <!-- NO ACTIVE COURSE ACCESS -->
+
+                                {% if payment.status == 'Cancelled' or payment.status == 'Failed' %}
+
+                                    <a
+                                        href="{% url 'course_payment' payment.course.id %}"
+                                        class="ew-payment-button"
+                                    >
+
+                                        Pay Again
+
+                                        <i class="fa-solid fa-credit-card"></i>
+
+                                    </a>
+
+
+                                {% elif payment.status == 'Pending' %}
+
+                                    <span class="ew-access-waiting">
+
+                                        <i class="fa-solid fa-hourglass-half"></i>
+
+                                        Waiting for verification
+
+                                    </span>
+
+
+                                {% elif payment.status == 'Paid' %}
+
+                                    <span class="ew-access-warning">
+
+                                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                                        Access is being updated
+
+                                    </span>
+
+                                {% endif %}
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            <!-- =====================================================
+                 NO PAYMENT HISTORY
+            ====================================================== -->
+
+            <div class="ew-payment-empty">
+
+                <i class="fa-solid fa-receipt"></i>
+
+                <h3>
+                    No Payment History
+                </h3>
+
+                <p>
+                    You have not submitted any course payments yet.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             BACK TO LEARNING AREA
+        ====================================================== -->
+
+        <div class="ew-payment-back">
+
+            <a
+                href="{% url 'student_home' %}"
+                class="ew-payment-back-button"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Learning Area
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,783 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+Student Learning Area | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/student.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="student-home-section">
+
+<div class="container">
+
+
+<!-- =====================================================
+     STUDENT HEADER
+====================================================== -->
+
+<div class="student-home-top">
+
+    <div class="student-home-header">
+
+        <span class="student-home-label">
+            STUDENT LEARNING AREA
+        </span>
+
+        <h1>
+            Welcome, {{ student.user.first_name }}!
+        </h1>
+
+        <p>
+            Continue your courses and keep progressing
+            with Easy Way Education Center.
+        </p>
+
+        {% if student.grade %}
+
+            <div class="student-home-grade">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                <span>
+                    {{ student.grade.name }}
+                </span>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <div class="student-home-logout">
+
+        <form
+            method="POST"
+            action="{% url 'student_logout' %}"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="student-logout-button"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MY COURSES
+====================================================== -->
+
+<div class="student-home-card">
+
+    <div class="student-home-card-icon">
+
+        <i class="fa-solid fa-book-open"></i>
+
+    </div>
+
+
+    <div class="student-home-card-content">
+
+        <span class="student-card-label">
+            LEARNING
+        </span>
+
+        <h2>
+            My Courses
+        </h2>
+
+        {% if courses %}
+
+            <p>
+                You currently have
+                <strong>{{ courses.count }}</strong>
+                active course{{ courses.count|pluralize }}.
+            </p>
+
+        {% else %}
+
+            <p>
+                You don't have any active courses yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="student-home-card-action">
+
+        <a
+            href="{% url 'student_courses' %}"
+            class="student-home-button"
+        >
+
+            View My Courses
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     AVAILABLE COURSES
+====================================================== -->
+
+<div class="student-home-courses">
+
+    <div class="student-home-courses-header">
+
+        <span class="student-home-label">
+            AVAILABLE COURSES
+        </span>
+
+        <h2>
+            Continue Your Academic Journey
+        </h2>
+
+        {% if student.grade %}
+
+            <p>
+                Courses available for
+                <strong>{{ student.grade.name }}</strong>
+            </p>
+
+        {% else %}
+
+            <p>
+                Your grade has not been assigned yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    {% if available_courses %}
+
+        <div class="row">
+
+            {% for course in available_courses %}
+
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="student-course-card">
+
+                        <!-- ICON -->
+
+                        <div class="student-course-card-icon">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+
+                        <!-- CONTENT -->
+
+                        <div class="student-course-card-content">
+
+                            <span class="student-course-card-subject">
+                                {{ course.subject.name }}
+                            </span>
+
+                            <h3>
+                                {{ course.title }}
+                            </h3>
+
+                            <p>
+                                {{ course.description|truncatewords:18 }}
+                            </p>
+
+
+                            <div class="student-course-card-meta">
+
+                                <span>
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    {{ course.duration_weeks }}
+                                    week{{ course.duration_weeks|pluralize }}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="student-course-card-price">
+
+                                <small>
+                                    Course Fee
+                                </small>
+
+                                <strong>
+                                    {{ course.price }} ETB
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTON -->
+
+                        <div class="student-course-card-action">
+
+                            <a
+                                href="{% url 'course_detail' course.id %}"
+                                class="student-home-button"
+                            >
+
+                                View Course
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="student-home-info">
+
+            <div class="student-home-info-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    No Courses Available
+                </h3>
+
+                {% if student.grade %}
+
+                    <p>
+                        There are currently no active courses
+                        available for {{ student.grade.name }}.
+                        Please check again later.
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        Please contact Easy Way Education Center
+                        to have your grade assigned to your account.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     UPCOMING / LIVE CLASSES
+====================================================== -->
+
+{% if upcoming_live_classes %}
+
+    <div class="student-home-courses student-live-classes-section">
+
+        <div class="student-home-courses-header">
+
+            <span class="student-home-label">
+                LIVE CLASSES
+            </span>
+
+            <h2>
+                Upcoming & Live Classes
+            </h2>
+
+            <p>
+                Join your scheduled live classes and keep learning
+                with your teachers.
+            </p>
+
+        </div>
+
+
+        <div class="row">
+
+            {% for live_class in upcoming_live_classes %}
+
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="student-course-card">
+
+                        <!-- =================================================
+                             LIVE CLASS ICON
+                        ================================================== -->
+
+                        <div class="student-course-card-icon">
+
+                            {% if live_class.scheduled_start <= now and live_class.scheduled_end >= now %}
+
+                                <i class="fa-solid fa-video"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-calendar-days"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- =================================================
+                             LIVE CLASS CONTENT
+                        ================================================== -->
+
+                        <div class="student-course-card-content">
+
+                            <span class="student-course-card-subject">
+
+                                {{ live_class.course.title }}
+
+                            </span>
+
+
+                            <h3>
+                                {{ live_class.title }}
+                            </h3>
+
+
+                            {% if live_class.lesson %}
+
+                                <p>
+
+                                    <i class="fa-solid fa-book-open me-1"></i>
+
+                                    {{ live_class.lesson.title }}
+
+                                </p>
+
+                            {% endif %}
+
+
+                            <!-- DATE -->
+
+                            <div class="student-course-card-meta">
+
+                                <span>
+
+                                    <i class="fa-solid fa-calendar"></i>
+
+                                    {{ live_class.scheduled_start|date:"M d, Y" }}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- TIME -->
+
+                            <div class="student-course-card-meta">
+
+                                <span>
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    {{ live_class.scheduled_start|date:"g:i A" }}
+
+                                    -
+
+                                    {{ live_class.scheduled_end|date:"g:i A" }}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- STATUS -->
+
+                            {% if live_class.scheduled_start <= now and live_class.scheduled_end >= now %}
+
+                                <div class="mt-3">
+
+                                    <span class="badge bg-danger">
+
+                                        <i class="fa-solid fa-circle me-1"></i>
+
+                                        LIVE NOW
+
+                                    </span>
+
+                                </div>
+
+                            {% else %}
+
+                                <div class="mt-3">
+
+                                    <span class="badge bg-primary">
+
+                                        <i class="fa-solid fa-calendar-check me-1"></i>
+
+                                        UPCOMING
+
+                                    </span>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- =================================================
+                             VIEW LIVE CLASS BUTTON
+                        ================================================== -->
+
+                        <div class="student-course-card-action">
+
+                            <a
+                                href="{% url 'student_live_class_detail' live_class.id %}"
+                                class="student-home-button"
+                            >
+
+                                View Live Class
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     TEACHER CONTRIBUTIONS
+====================================================== -->
+
+{% if teacher_contributions %}
+
+    <div class="student-home-courses student-teacher-contributions">
+
+        <div class="student-home-courses-header">
+
+            <span class="student-home-label">
+                TEACHER SUPPORT
+            </span>
+
+            <h2>
+                Notes & Recommendations From Your Teachers
+            </h2>
+
+            <p>
+                Helpful notes, practice questions, recommended
+                books, and teaching recommendations from your teachers.
+            </p>
+
+        </div>
+
+
+        <div class="teacher-contributions-list">
+
+            {% for contribution in teacher_contributions %}
+
+                <div class="teacher-contribution-card">
+
+                    <!-- =================================================
+                         CONTRIBUTION HEADER
+                    ================================================== -->
+
+                    <div class="teacher-contribution-header">
+
+                        <div class="teacher-contribution-icon">
+
+                            {% if contribution.contribution_type == 'Note' %}
+
+                                <i class="fa-solid fa-note-sticky"></i>
+
+                            {% elif contribution.contribution_type == 'Question' %}
+
+                                <i class="fa-solid fa-circle-question"></i>
+
+                            {% elif contribution.contribution_type == 'Book' %}
+
+                                <i class="fa-solid fa-book"></i>
+
+                            {% elif contribution.contribution_type == 'Tip' %}
+
+                                <i class="fa-solid fa-lightbulb"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-chalkboard-user"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="teacher-contribution-heading">
+
+                            <span class="teacher-contribution-type">
+
+                                {{ contribution.get_contribution_type_display }}
+
+                            </span>
+
+                            <h3>
+                                {{ contribution.title }}
+                            </h3>
+
+                            <p>
+
+                                <i class="fa-solid fa-book-open"></i>
+
+                                {{ contribution.lesson.title }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         COURSE / UNIT INFORMATION
+                    ================================================== -->
+
+                    <div class="teacher-contribution-course">
+
+                        <span>
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                            {{ contribution.lesson.unit.title }}
+
+                        </span>
+
+                        <span>
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            {{ contribution.lesson.unit.course.title }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CONTRIBUTION CONTENT
+                    ================================================== -->
+
+                    <div class="teacher-contribution-content">
+
+                        {{ contribution.content|linebreaks }}
+
+                    </div>
+
+
+                    <!-- =================================================
+                         RESOURCE LINK
+                    ================================================== -->
+
+                    {% if contribution.resource_url %}
+
+                        <div class="teacher-contribution-resource">
+
+                            <a
+                                href="{{ contribution.resource_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="teacher-resource-button"
+                            >
+
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                                View Resource
+
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- =================================================
+                         TEACHER INFORMATION
+                    ================================================== -->
+
+                    <div class="teacher-contribution-footer">
+
+                        <div class="teacher-contribution-teacher">
+
+                            <i class="fa-solid fa-user-tie"></i>
+
+                            <span>
+
+                                By
+
+                                <strong>
+                                    {{ contribution.teacher.user.get_full_name|default:contribution.teacher.user.username }}
+                                </strong>
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="teacher-contribution-date">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            {{ contribution.created_at|date:"M d, Y" }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     PAYMENT STATUS
+====================================================== -->
+
+<div class="student-home-card student-payment-home-card">
+
+    <div class="student-home-card-icon">
+
+        <i class="fa-solid fa-credit-card"></i>
+
+    </div>
+
+
+    <div class="student-home-card-content">
+
+        <span class="student-card-label">
+            PAYMENTS
+        </span>
+
+        <h2>
+            Payment Status
+        </h2>
+
+        <p>
+            View your payment history and check
+            verification status.
+        </p>
+
+    </div>
+
+
+    <div class="student-home-card-action">
+
+        <a
+            href="{% url 'student_payment_status' %}"
+            class="student-home-button"
+        >
+
+            View Payments
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LEARNING ACCESS INFORMATION
+====================================================== -->
+
+<div class="student-home-info student-learning-info">
+
+    <div class="student-home-info-icon">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+    </div>
+
+    <div>
+
+        <h3>
+            Your Learning Access
+        </h3>
+
+        <p>
+            Courses become available after the required
+            payment has been completed and your course
+            access has been activated.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     BOTTOM SPACE
+====================================================== -->
+
+<div class="student-home-bottom-space"></div>
+
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,420 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+{{ live_class.title }} | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/liveclass.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="student-live-class-detail-section">
+
+```
+<div class="container">
+
+    <!-- =====================================================
+         BREADCRUMB
+    ====================================================== -->
+
+    <div class="student-live-class-breadcrumb">
+
+        <a href="{% url 'student_course_detail' course.id %}">
+            {{ course.title }}
+        </a>
+
+        <span>/</span>
+
+        <a href="{% url 'student_live_classes' course.id %}">
+            Live Classes
+        </a>
+
+        <span>/</span>
+
+        <span>
+            {{ live_class.title }}
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         LIVE CLASS HEADER
+    ====================================================== -->
+
+    <div class="student-live-class-header">
+
+        <span class="student-live-class-label">
+            LIVE LEARNING
+        </span>
+
+        <h1>
+            {{ live_class.title }}
+        </h1>
+
+        <p>
+            {{ course.subject.name }}
+            •
+            {{ course.grade.name }}
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         LIVE CLASS CARD
+    ====================================================== -->
+
+    <div class="student-live-class-card">
+
+
+        <!-- =================================================
+             STATUS
+        ================================================== -->
+
+        <div class="student-live-class-status">
+
+            {% if display_status == 'Scheduled' %}
+
+                <span class="live-class-status scheduled">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    Scheduled
+
+                </span>
+
+            {% elif display_status == 'Live' %}
+
+                <span class="live-class-status live">
+
+                    <i class="fa-solid fa-circle"></i>
+
+                    Live Now
+
+                </span>
+
+            {% elif display_status == 'Completed' %}
+
+                <span class="live-class-status completed">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Completed
+
+                </span>
+
+            {% elif display_status == 'Cancelled' %}
+
+                <span class="live-class-status cancelled">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    Cancelled
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =================================================
+             DATE / TIME / LESSON
+        ================================================== -->
+
+        <div class="student-live-class-info">
+
+
+            <!-- DATE -->
+
+            <div class="student-live-class-info-item">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <div>
+
+                    <span>
+                        Date
+                    </span>
+
+                    <strong>
+                        {{ live_class.scheduled_start|date:"M d, Y" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div class="student-live-class-info-item">
+
+                <i class="fa-regular fa-clock"></i>
+
+                <div>
+
+                    <span>
+                        Time
+                    </span>
+
+                    <strong>
+
+                        {{ live_class.scheduled_start|date:"g:i A" }}
+
+                        –
+
+                        {{ live_class.scheduled_end|date:"g:i A" }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- LESSON -->
+
+            {% if live_class.lesson %}
+
+                <div class="student-live-class-info-item">
+
+                    <i class="fa-solid fa-book"></i>
+
+                    <div>
+
+                        <span>
+                            Lesson
+                        </span>
+
+                        <strong>
+                            {{ live_class.lesson.title }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- =================================================
+             CLASS DESCRIPTION
+        ================================================== -->
+
+        <div class="student-live-class-description">
+
+            <h2>
+                About This Live Class
+            </h2>
+
+            <p>
+                Join your teacher for this scheduled live
+                learning session.
+            </p>
+
+            <p>
+                Please make sure you join on time and have
+                a stable internet connection.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             JOIN CLASS / STATUS MESSAGE
+        ================================================== -->
+
+        <div class="student-live-class-action">
+
+
+            <!-- =================================================
+                 CANCELLED
+            ================================================== -->
+
+            {% if display_status == 'Cancelled' %}
+
+                <div class="student-live-class-message cancelled">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                    <div>
+
+                        <strong>
+                            This class has been cancelled.
+                        </strong>
+
+                        <p>
+                            Please check the Live Classes page
+                            for other scheduled classes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            <!-- =================================================
+                 COMPLETED
+            ================================================== -->
+
+            {% elif display_status == 'Completed' %}
+
+                <div class="student-live-class-message completed">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <div>
+
+                        <strong>
+                            This class has ended.
+                        </strong>
+
+                        <p>
+                            This live class is no longer available
+                            to join.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            <!-- =================================================
+                 SCHEDULED
+            ================================================== -->
+
+            {% elif display_status == 'Scheduled' %}
+
+                <div class="student-live-class-message waiting">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <div>
+
+                        <strong>
+                            This class has not started yet.
+                        </strong>
+
+                        <p>
+                            Please return when the class is live
+                            to join the class.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            <!-- =================================================
+                 LIVE BUT NO MEETING LINK
+            ================================================== -->
+
+            {% elif display_status == 'Live' and not live_class.meeting_url %}
+
+                <div class="student-live-class-message waiting">
+
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                    <div>
+
+                        <strong>
+                            Meeting link not available yet.
+                        </strong>
+
+                        <p>
+                            The meeting link has not been provided
+                            yet. Please check again shortly.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            <!-- =================================================
+                 LIVE AND READY TO JOIN
+            ================================================== -->
+
+            {% elif can_join %}
+
+                <a
+                    href="{% url 'join_live_class' live_class.id %}"
+                    class="student-live-class-join-button"
+                >
+
+                    <i class="fa-solid fa-video"></i>
+
+                    Join Live Class
+
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+
+                <p class="student-live-class-join-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Clicking this button will record your
+                    attendance and open the online class.
+
+                </p>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <div class="student-live-class-navigation">
+
+
+        <!-- BACK TO LIVE CLASSES -->
+
+        <a
+            href="{% url 'student_live_classes' course.id %}"
+            class="student-live-class-back-button"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Live Classes
+
+        </a>
+
+
+        <!-- BACK TO COURSE -->
+
+        <a
+            href="{% url 'student_course_detail' course.id %}"
+            class="student-live-class-course-button"
+        >
+
+            <i class="fa-solid fa-book"></i>
+
+            Back to Course
+
+        </a>
+
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,567 @@
+{% load static %}
+
+<!-- =========================================================
+     TOP CONTACT BAR
+========================================================= -->
+
+<div class="easyway-topbar">
+
+<div class="container">
+
+    <div class="easyway-topbar-content">
+
+        <!-- CONTACT -->
+        <div class="easyway-contact-section">
+
+            <span class="easyway-contact-title">
+                Contact
+            </span>
+
+            <a href="tel:+251911168881">
+                <i class="fa-solid fa-phone"></i>
+                <span>+251 911 168 881</span>
+            </a>
+
+            <a href="mailto:info@easywayeducation.com">
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@easywayeducation.com</span>
+            </a>
+
+        </div>
+
+
+        <!-- SOCIAL MEDIA -->
+        <div class="easyway-social-links">
+
+            <a href="https://t.me/easywayeducationcenter"
+               target="_blank"
+               rel="noopener"
+               aria-label="Telegram">
+
+                <i class="fa-brands fa-telegram"></i>
+                <span>Telegram</span>
+
+            </a>
+
+
+            <a href="https://wa.me/251911168881"
+               target="_blank"
+               rel="noopener"
+               aria-label="WhatsApp">
+
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>WhatsApp</span>
+
+            </a>
+
+
+            <a href="#"
+               target="_blank"
+               rel="noopener"
+               aria-label="TikTok">
+
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- =========================================================
+     EASY WAY EDUCATION CENTER NAVBAR
+========================================================= -->
+
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm easyway-navbar">
+
+
+<div class="container">
+
+
+    <!-- =====================================================
+         BRAND / LOGO
+    ====================================================== -->
+
+    <a class="navbar-brand d-flex align-items-center easyway-brand"
+       href="{% url 'home' %}">
+
+        <img src="{% static 'images/logo.png' %}"
+             alt="Easy Way Education Center"
+             class="easyway-logo">
+
+    </a>
+
+
+    <!-- =====================================================
+         MOBILE MENU BUTTON
+    ====================================================== -->
+
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+
+    <!-- =====================================================
+         NAVBAR COLLAPSE
+    ====================================================== -->
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+
+        <!-- =================================================
+             SEARCH COURSES
+        ================================================== -->
+
+        <form class="easyway-search"
+              method="GET"
+              action="{% url 'course_search' %}"
+              role="search">
+
+            <div class="input-group">
+
+                <input
+                    class="form-control"
+                    type="search"
+                    name="q"
+                    value="{{ request.GET.q|default:'' }}"
+                    placeholder="Search courses..."
+                    aria-label="Search courses">
+
+                <button
+                    class="btn btn-primary"
+                    type="submit"
+                    aria-label="Search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- =================================================
+             MAIN NAVIGATION
+        ================================================== -->
+
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+
+
+            <!-- =================================================
+                 HOME
+            ================================================== -->
+
+            <li class="nav-item">
+
+                <a class="nav-link"
+                   href="{% url 'home' %}">
+
+                    <i class="fa-solid fa-house me-1"></i>
+                    Home
+
+                </a>
+
+            </li>
+
+
+            <!-- =================================================
+                 COURSES DROPDOWN
+            ================================================== -->
+
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                   href="#"
+                   id="coursesDropdown"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+
+                    <i class="fa-solid fa-book-open me-1"></i>
+                    Courses
+
+                </a>
+
+
+                <ul class="dropdown-menu shadow-sm"
+                    aria-labelledby="coursesDropdown">
+
+
+                    <!-- =========================================
+                         SUBJECTS
+                    ========================================== -->
+
+                    {% for subject in public_nav_subjects %}
+
+                        <li>
+
+                            <a class="dropdown-item"
+                               href="{% url 'public_subject_courses' subject.id %}">
+
+                                {% if subject.name == 'Mathematics' %}
+
+                                    <i class="fa-solid fa-calculator me-2 text-primary"></i>
+
+                                {% elif subject.name == 'English' %}
+
+                                    <i class="fa-solid fa-language me-2 text-primary"></i>
+
+                                {% elif subject.name == 'Physics' %}
+
+                                    <i class="fa-solid fa-atom me-2 text-primary"></i>
+
+                                {% elif subject.name == 'Chemistry' %}
+
+                                    <i class="fa-solid fa-flask me-2 text-primary"></i>
+
+                                {% elif subject.name == 'Biology' %}
+
+                                    <i class="fa-solid fa-dna me-2 text-primary"></i>
+
+                                {% elif subject.name == 'Computer Science & ICT' %}
+
+                                    <i class="fa-solid fa-laptop-code me-2 text-primary"></i>
+
+                                {% else %}
+
+                                    <i class="fa-solid fa-book me-2 text-primary"></i>
+
+                                {% endif %}
+
+                                {{ subject.name }}
+
+                            </a>
+
+                        </li>
+
+                    {% empty %}
+
+                        <li>
+
+                            <span class="dropdown-item-text text-muted">
+
+                                No courses available.
+
+                            </span>
+
+                        </li>
+
+                    {% endfor %}
+
+
+                                      
+
+
+                </ul>
+
+            </li>
+
+
+            <!-- =================================================
+                 PROGRAMS DROPDOWN
+            ================================================== -->
+
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                   href="#"
+                   id="programsDropdown"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+
+                    <i class="fa-solid fa-layer-group me-1"></i>
+                    Programs
+
+                </a>
+
+
+                <ul class="dropdown-menu shadow-sm"
+                    aria-labelledby="programsDropdown">
+
+
+                    <!-- =========================================
+                         NATIONAL CURRICULUM
+                    ========================================== -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'national' %}">
+
+                            <i class="fa-solid fa-school me-2 text-primary"></i>
+
+                            Ethiopia National Curriculum
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- =========================================
+                         PEARSON
+                    ========================================== -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'pearson' %}">
+
+                            <i class="fa-solid fa-graduation-cap me-2 text-primary"></i>
+
+                            Pearson Curriculum
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- =========================================
+                         CAMBRIDGE
+                    ========================================== -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'cambridge' %}">
+
+                            <i class="fa-solid fa-globe me-2 text-primary"></i>
+
+                            Cambridge Curriculum
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- =========================================
+                         IB
+                    ========================================== -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'ib' %}">
+
+                            <i class="fa-solid fa-book-open-reader me-2 text-primary"></i>
+
+                            IB Curriculum
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- =========================================
+                         DIVIDER
+                    ========================================== -->
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+
+                    <!-- =========================================
+                         NATIONAL EXAM PREPARATION
+                    ========================================== -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'national_exam' %}">
+
+                            <i class="fa-solid fa-file-circle-check me-2 text-primary"></i>
+
+                            National Exam Preparation
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- =========================================
+                         INTERNATIONAL EXAM PREPARATION
+                    ========================================== -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'international_exam' %}">
+
+                            <i class="fa-solid fa-earth-americas me-2 text-primary"></i>
+
+                            International Exam Preparation
+
+                        </a>
+
+                    </li>
+
+
+                </ul>
+
+            </li>
+
+
+            <!-- =================================================
+                 ABOUT
+            ================================================== -->
+
+            <li class="nav-item">
+
+                <a class="nav-link"
+                   href="{% url 'about' %}">
+
+                    <i class="fa-solid fa-circle-info me-1"></i>
+                    About
+
+                </a>
+
+            </li>
+
+
+            <!-- =================================================
+                 CONTACT
+            ================================================== -->
+
+            <li class="nav-item">
+
+                <a class="nav-link"
+                   href="{% url 'contact' %}">
+
+                    <i class="fa-solid fa-envelope me-1"></i>
+                    Contact
+
+                </a>
+
+            </li>
+
+
+            <!-- =================================================
+                 LOGIN DROPDOWN
+            ================================================== -->
+
+            <li class="nav-item dropdown ms-xl-2">
+
+                <a class="btn btn-outline-primary easyway-nav-btn dropdown-toggle"
+                   href="#"
+                   id="loginDropdown"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+
+                    <i class="fa-solid fa-right-to-bracket me-1"></i>
+
+                    Login
+
+                </a>
+
+
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm"
+                    aria-labelledby="loginDropdown">
+
+
+                    <!-- Student Login -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'student_login' %}">
+
+                            <i class="fa-solid fa-user-graduate me-2 text-primary"></i>
+
+                            Student Login
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- Teacher Login -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'teacher_login' %}">
+
+                            <i class="fa-solid fa-person-chalkboard me-2 text-primary"></i>
+
+                            Teacher Login
+
+                        </a>
+
+                    </li>
+
+
+                </ul>
+
+            </li>
+
+
+            <!-- =================================================
+                 REGISTER DROPDOWN
+            ================================================== -->
+
+            <li class="nav-item dropdown ms-xl-2 mt-2 mt-xl-0">
+
+                <a class="btn btn-primary easyway-nav-btn dropdown-toggle"
+                   href="#"
+                   id="registerDropdown"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+
+                    <i class="fa-solid fa-user-plus me-1"></i>
+
+                    Register
+
+                </a>
+
+
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm"
+                    aria-labelledby="registerDropdown">
+
+
+                    <!-- Student Registration -->
+
+                    <li>
+
+                        <a class="dropdown-item"
+                           href="{% url 'student_register' %}">
+
+                            <i class="fa-solid fa-user-graduate me-2 text-primary"></i>
+
+                            Student Registration
+
+                        </a>
+
+                    </li>
+
+
+                </ul>
+
+            </li>
+
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+</nav>

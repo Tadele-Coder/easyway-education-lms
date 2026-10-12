@@ -1,0 +1,390 @@
+/* =========================================================
+TEACHER LOGIN PAGE
+Easy Way Education Center
+========================================================= */
+
+.teacher-login-page {
+min-height: calc(100vh - 80px);
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+padding: 50px 20px;
+
+background: #f5f8f8;
+
+}
+
+/* =========================================================
+LOGIN CARD
+========================================================= */
+
+.teacher-login-card {
+width: 100%;
+max-width: 450px;
+
+background: #ffffff;
+
+padding: 42px;
+
+border-radius: 16px;
+
+box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+
+border: 1px solid #e8eeee;
+
+}
+
+/* =========================================================
+HEADER
+========================================================= */
+
+.teacher-login-header {
+text-align: center;
+
+margin-bottom: 30px;
+
+}
+
+.teacher-login-icon {
+width: 72px;
+height: 72px;
+
+margin: 0 auto 18px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+border-radius: 50%;
+
+background: #159a96;
+
+color: #ffffff;
+
+font-size: 30px;
+
+box-shadow: 0 6px 18px rgba(21, 154, 150, 0.25);
+
+}
+
+.teacher-login-header h2 {
+margin: 0;
+
+font-size: 28px;
+
+font-weight: 700;
+
+color: #222222;
+
+}
+
+.teacher-login-header p {
+margin: 8px 0 0;
+
+color: #6c757d;
+
+font-size: 15px;
+
+}
+
+/* =========================================================
+FORM
+========================================================= */
+
+.teacher-login-form {
+width: 100%;
+}
+
+.form-group {
+margin-bottom: 20px;
+}
+
+.form-group label {
+display: block;
+
+margin-bottom: 8px;
+
+font-weight: 600;
+
+color: #343a40;
+
+font-size: 14px;
+
+}
+
+/* =========================================================
+INPUTS
+========================================================= */
+
+.teacher-login-form input {
+width: 100%;
+
+padding: 13px 14px;
+
+border: 1px solid #ced4da;
+
+border-radius: 8px;
+
+font-size: 15px;
+
+color: #212529;
+
+background: #ffffff;
+
+box-sizing: border-box;
+
+transition: all 0.2s ease;
+
+}
+
+.teacher-login-form input {
+border-color: #159a96;
+}
+
+.teacher-login-form input {
+outline: none;
+
+border-color: #159a96;
+
+box-shadow: 0 0 0 3px rgba(21, 154, 150, 0.12);
+
+}
+
+/* =========================================================
+ERROR MESSAGE
+========================================================= */
+
+.login-error {
+padding: 12px 15px;
+
+margin-bottom: 20px;
+
+border-radius: 8px;
+
+background: #f8d7da;
+
+color: #842029;
+
+border: 1px solid #f5c2c7;
+
+font-size: 14px;
+
+}
+
+.field-error {
+margin-top: 6px;
+
+color: #dc3545;
+
+font-size: 13px;
+
+}
+
+.field-error ul {
+margin: 0;
+
+padding-left: 18px;
+
+}
+
+/* =========================================================
+LOGIN BUTTON
+========================================================= */
+
+.teacher-login-btn {
+width: 100%;
+
+padding: 13px 20px;
+
+border: none;
+
+border-radius: 8px;
+
+background: #159a96;
+
+color: #ffffff;
+
+font-size: 16px;
+
+font-weight: 600;
+
+cursor: pointer;
+
+transition: all 0.2s ease;
+
+}
+
+.teacher-login-btn {
+background: #117d7a;
+
+transform: translateY(-1px);
+
+box-shadow: 0 5px 15px rgba(21, 154, 150, 0.25);
+
+}
+
+.teacher-login-btn {
+transform: translateY(0);
+}
+
+.teacher-login-btn i {
+margin-right: 7px;
+}
+
+/* =========================================================
+FOOTER
+========================================================= */
+
+.teacher-login-footer {
+text-align: center;
+
+margin-top: 25px;
+
+padding-top: 20px;
+
+border-top: 1px solid #e9eeee;
+
+}
+
+.teacher-login-footer a {
+color: #159a96;
+
+text-decoration: none;
+
+font-size: 14px;
+
+font-weight: 600;
+
+}
+
+.teacher-login-footer a {
+color: #117d7a;
+
+text-decoration: underline;
+
+}
+
+.teacher-login-footer i {
+margin-right: 5px;
+}
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+.teacher-login-page {
+    padding: 30px 15px;
+}
+
+.teacher-login-card {
+    padding: 30px 22px;
+}
+
+.teacher-login-header h2 {
+    font-size: 24px;
+}
+
+}
+
+
+/* =========================================================
+   TEACHER PASSWORD SHOW / HIDE
+========================================================= */
+
+.teacher-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.teacher-password-wrapper .teacher-password-input {
+    padding-right: 48px;
+}
+
+.teacher-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #7a858e;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.teacher-password-toggle:hover {
+    color: #159a96;
+}
+
+.teacher-password-toggle:focus {
+    outline: none;
+    color: #159a96;
+}
+
+.teacher-password-toggle i {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   PASSWORD INPUT
+========================================================= */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper .teacher-password-input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    color: #7a858e;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #159a96;
+}
+
+.password-toggle-btn:focus {
+    outline: none;
+    color: #159a96;
+}

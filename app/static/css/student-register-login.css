@@ -1,0 +1,1320 @@
+
+/* =========================================================
+   STUDENT REGISTRATION PAGE
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   PAGE
+--------------------------------------------------------- */
+
+.student-register-section {
+    min-height: calc(100vh - 80px);
+    padding: 60px 20px;
+    background: #f5f8fa;
+}
+
+
+/* ---------------------------------------------------------
+   CARD
+--------------------------------------------------------- */
+
+.student-register-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e5e9ec;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.student-register-card-body {
+    padding: 45px;
+}
+
+
+/* ---------------------------------------------------------
+   HEADER
+--------------------------------------------------------- */
+
+.student-register-header {
+    margin-bottom: 35px;
+}
+
+.student-register-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #159a96;
+    color: #ffffff;
+
+    font-size: 24px;
+}
+
+.student-register-header h2 {
+    margin-bottom: 8px;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #1f2d3d;
+}
+
+.student-register-header p {
+    margin: 0;
+
+    color: #6c757d;
+    font-size: 15px;
+}
+
+
+/* ---------------------------------------------------------
+   FORM
+--------------------------------------------------------- */
+
+.student-register-form {
+    width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   REGISTRATION GROUP
+--------------------------------------------------------- */
+
+.registration-group {
+    margin-bottom: 30px;
+}
+
+.registration-group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e5e9ec;
+
+    color: #1f2d3d;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.registration-group-title i {
+    color: #159a96;
+}
+
+
+/* ---------------------------------------------------------
+   FORM FIELD
+--------------------------------------------------------- */
+
+.student-form-field {
+    margin-bottom: 20px;
+}
+
+.student-form-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #1f2d3d;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------
+   INPUTS
+--------------------------------------------------------- */
+
+.student-form-field input,
+.student-form-field select {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #d8dee3;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #1f2d3d;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.2s ease;
+}
+
+.student-form-field input:focus,
+.student-form-field select:focus {
+    border-color: #159a96;
+
+    box-shadow: 0 0 0 3px rgba(21, 154, 150, 0.12);
+}
+
+
+/* ---------------------------------------------------------
+   PASSWORD
+--------------------------------------------------------- */
+
+.student-form-field input[type="password"] {
+    letter-spacing: 1px;
+}
+
+
+/* ---------------------------------------------------------
+   ERRORS
+--------------------------------------------------------- */
+
+.student-form-error {
+    margin-top: 6px;
+
+    color: #dc3545;
+
+    font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   FORM ALERT
+--------------------------------------------------------- */
+
+.student-form-alert {
+    margin-bottom: 25px;
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    background: #fff1f1;
+
+    color: #dc3545;
+
+    font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------
+   SUBMIT BUTTON
+--------------------------------------------------------- */
+
+.student-register-submit {
+    margin-top: 10px;
+}
+
+.student-register-button {
+    width: 100%;
+
+    min-height: 52px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #159a96;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.student-register-button i {
+    margin-right: 8px;
+}
+
+.student-register-button:hover {
+    background: #117d7a;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 18px rgba(17, 125, 122, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   LOGIN
+--------------------------------------------------------- */
+
+.student-register-login {
+    margin-top: 28px;
+
+    text-align: center;
+
+    color: #6c757d;
+
+    font-size: 14px;
+}
+
+.student-register-login a {
+    margin-left: 5px;
+
+    color: #159a96;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.student-register-login a:hover {
+    color: #117d7a;
+
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    .student-register-section {
+        padding: 35px 15px;
+    }
+
+    .student-register-card-body {
+        padding: 30px 22px;
+    }
+
+    .student-register-header h2 {
+        font-size: 25px;
+    }
+
+    .registration-group-title {
+        font-size: 16px;
+    }
+
+}
+
+
+/* =========================================================
+   STUDENT LOGIN PAGE
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   PAGE
+--------------------------------------------------------- */
+
+.student-login-section {
+    min-height: calc(100vh - 80px);
+
+    padding: 70px 20px;
+
+    background: #f5f8fa;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* ---------------------------------------------------------
+   CARD
+--------------------------------------------------------- */
+
+.student-login-card {
+    background: #ffffff;
+
+    border: 1px solid #e5e9ec;
+
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+}
+
+.student-login-card-body {
+    padding: 45px;
+}
+
+
+/* ---------------------------------------------------------
+   HEADER
+--------------------------------------------------------- */
+
+.student-login-header {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.student-login-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #159a96;
+
+    color: #ffffff;
+
+    font-size: 24px;
+}
+
+.student-login-header h2 {
+    margin-bottom: 8px;
+
+    color: #1f2d3d;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.student-login-header p {
+    margin: 0;
+
+    color: #6c757d;
+
+    font-size: 15px;
+}
+
+
+/* ---------------------------------------------------------
+   FORM
+--------------------------------------------------------- */
+
+.student-login-form {
+    width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   FORM FIELD
+--------------------------------------------------------- */
+
+.student-login-field {
+    margin-bottom: 22px;
+}
+
+.student-login-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #1f2d3d;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------
+   INPUTS
+--------------------------------------------------------- */
+
+.student-login-field input {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #d8dee3;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #1f2d3d;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.2s ease;
+}
+
+.student-login-field input:focus {
+    border-color: #159a96;
+
+    box-shadow: 0 0 0 3px rgba(21, 154, 150, 0.12);
+}
+
+
+/* ---------------------------------------------------------
+   ERROR
+--------------------------------------------------------- */
+
+.student-login-error {
+    margin-bottom: 20px;
+
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    background: #fff1f1;
+
+    color: #dc3545;
+
+    font-size: 14px;
+}
+
+.student-login-field-error {
+    margin-top: 6px;
+
+    color: #dc3545;
+
+    font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   SUCCESS MESSAGE
+--------------------------------------------------------- */
+
+.student-login-message {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    background: #eaf8f7;
+
+    color: #117d7a;
+
+    font-size: 14px;
+}
+
+.student-login-message i {
+    font-size: 16px;
+}
+
+
+/* ---------------------------------------------------------
+   LOGIN BUTTON
+--------------------------------------------------------- */
+
+.student-login-submit {
+    margin-top: 10px;
+}
+
+.student-login-button {
+    width: 100%;
+
+    min-height: 52px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #159a96;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.student-login-button i {
+    margin-right: 8px;
+}
+
+.student-login-button:hover {
+    background: #117d7a;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 18px rgba(17, 125, 122, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   REGISTER LINK
+--------------------------------------------------------- */
+
+.student-login-register {
+    margin-top: 28px;
+
+    text-align: center;
+
+    color: #6c757d;
+
+    font-size: 14px;
+}
+
+.student-login-register a {
+    margin-left: 5px;
+
+    color: #159a96;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.student-login-register a:hover {
+    color: #117d7a;
+
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    .student-login-section {
+        padding: 40px 15px;
+    }
+
+    .student-login-card-body {
+        padding: 30px 22px;
+    }
+
+    .student-login-header h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+
+/* =========================================================
+   PASSWORD SHOW / HIDE
+========================================================= */
+
+.student-password-wrapper {
+    position: relative;
+}
+
+.student-password-wrapper input {
+    padding-right: 48px;
+}
+
+.student-password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    color: #6c757d;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+.student-password-toggle:hover {
+    color: #159a96;
+}
+
+.student-password-toggle:focus {
+    outline: none;
+}
+
+/* =========================================================
+   FORGOT PASSWORD
+========================================================= */
+
+.student-login-forgot {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 20px;
+}
+
+.student-login-forgot a {
+    color: #159a96;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.student-login-forgot a:hover {
+    color: #117d7a;
+    text-decoration: underline;
+}
+
+
+
+
+/* =========================================================
+   STUDENT PASSWORD RESET PAGE
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   PAGE
+--------------------------------------------------------- */
+
+.student-password-reset-section {
+    min-height: calc(100vh - 80px);
+
+    padding: 70px 20px;
+
+    background: #f5f8fa;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* ---------------------------------------------------------
+   CARD
+--------------------------------------------------------- */
+
+.student-password-reset-card {
+    background: #ffffff;
+
+    border: 1px solid #e5e9ec;
+
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+}
+
+.student-password-reset-card-body {
+    padding: 45px;
+}
+
+
+/* ---------------------------------------------------------
+   HEADER
+--------------------------------------------------------- */
+
+.student-password-reset-header {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.student-password-reset-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #159a96;
+
+    color: #ffffff;
+
+    font-size: 24px;
+}
+
+.student-password-reset-header h2 {
+    margin-bottom: 8px;
+
+    color: #1f2d3d;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.student-password-reset-header p {
+    margin: 0;
+
+    color: #6c757d;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+
+/* ---------------------------------------------------------
+   FORM
+--------------------------------------------------------- */
+
+.student-password-reset-form {
+    width: 100%;
+}
+
+
+/* ---------------------------------------------------------
+   FIELD
+--------------------------------------------------------- */
+
+.student-password-reset-field {
+    margin-bottom: 22px;
+}
+
+.student-password-reset-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #1f2d3d;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------
+   INPUT
+--------------------------------------------------------- */
+
+.student-password-reset-field input {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #d8dee3;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #1f2d3d;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.2s ease;
+}
+
+.student-password-reset-field input:focus {
+    border-color: #159a96;
+
+    box-shadow: 0 0 0 3px rgba(21, 154, 150, 0.12);
+}
+
+
+/* ---------------------------------------------------------
+   FIELD ERROR
+--------------------------------------------------------- */
+
+.student-password-reset-field-error {
+    margin-top: 6px;
+
+    color: #dc3545;
+
+    font-size: 13px;
+}
+
+
+/* ---------------------------------------------------------
+   FORM ERROR
+--------------------------------------------------------- */
+
+.student-password-reset-error {
+    margin-bottom: 20px;
+
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    background: #fff1f1;
+
+    color: #dc3545;
+
+    font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------
+   SUBMIT
+--------------------------------------------------------- */
+
+.student-password-reset-submit {
+    margin-top: 10px;
+}
+
+.student-password-reset-button {
+    width: 100%;
+
+    min-height: 52px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #159a96;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.student-password-reset-button i {
+    margin-right: 8px;
+}
+
+.student-password-reset-button:hover {
+    background: #117d7a;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 18px rgba(17, 125, 122, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   BACK TO LOGIN
+--------------------------------------------------------- */
+
+.student-password-reset-login {
+    margin-top: 28px;
+
+    text-align: center;
+
+    color: #6c757d;
+
+    font-size: 14px;
+}
+
+.student-password-reset-login a {
+    color: #159a96;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.student-password-reset-login a:hover {
+    color: #117d7a;
+
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    .student-password-reset-section {
+        padding: 40px 15px;
+    }
+
+    .student-password-reset-card-body {
+        padding: 30px 22px;
+    }
+
+    .student-password-reset-header h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* =========================================================
+   PASSWORD RESET - CHECK YOUR EMAIL
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   PAGE
+--------------------------------------------------------- */
+
+.student-login-section {
+    min-height: calc(100vh - 80px);
+
+    padding: 70px 20px;
+
+    background: #f5f8fa;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* ---------------------------------------------------------
+   CARD
+--------------------------------------------------------- */
+
+.student-login-card {
+    background: #ffffff;
+
+    border: 1px solid #e5e9ec;
+
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+}
+
+.student-login-card-body {
+    padding: 45px;
+}
+
+
+/* ---------------------------------------------------------
+   ICON
+--------------------------------------------------------- */
+
+.student-login-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #159a96;
+
+    color: #ffffff;
+
+    font-size: 24px;
+}
+
+
+/* ---------------------------------------------------------
+   HEADING
+--------------------------------------------------------- */
+
+.student-login-card-body h2 {
+    margin-bottom: 12px;
+
+    color: #1f2d3d;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   MESSAGE
+--------------------------------------------------------- */
+
+.student-login-card-body p.text-muted {
+    margin-bottom: 15px;
+
+    color: #6c757d !important;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+.student-login-card-body p.text-muted:last-of-type {
+    margin-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   BACK TO LOGIN
+--------------------------------------------------------- */
+
+.student-login-register {
+    margin-top: 30px;
+
+    text-align: center;
+
+    color: #6c757d;
+
+    font-size: 14px;
+}
+
+.student-login-register a {
+    color: #159a96;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.student-login-register a:hover {
+    color: #117d7a;
+
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    .student-login-section {
+        padding: 40px 15px;
+    }
+
+    .student-login-card-body {
+        padding: 30px 22px;
+    }
+
+    .student-login-card-body h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =========================================================
+   PASSWORD RESET - COMPLETE
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   HEADING
+--------------------------------------------------------- */
+
+.student-login-card-body.text-center h2 {
+    margin-bottom: 12px;
+
+    color: #1f2d3d;
+
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   MESSAGE
+--------------------------------------------------------- */
+
+.student-login-card-body.text-center p.text-muted {
+    margin-bottom: 15px;
+
+    color: #6c757d !important;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+.student-login-card-body.text-center p.text-muted:last-of-type {
+    margin-bottom: 0;
+}
+
+
+/* ---------------------------------------------------------
+   LOGIN BUTTON
+--------------------------------------------------------- */
+
+.student-login-submit {
+    margin-top: 30px;
+}
+
+.student-login-submit .student-login-button {
+    width: 100%;
+
+    min-height: 52px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #159a96;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.student-login-submit .student-login-button:hover {
+    background: #117d7a;
+
+    color: #ffffff;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 6px 18px rgba(17, 125, 122, 0.25);
+}
+
+.student-login-submit .student-login-button i {
+    margin-right: 8px;
+}
+
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    .student-login-card-body.text-center h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* =========================================================
+   PASSWORD RESET - SET NEW PASSWORD
+========================================================= */
+
+.student-login-card-body .student-login-header h2 {
+    margin-bottom: 10px;
+}
+
+.student-login-card-body .student-login-header p {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   PASSWORD RESET FORM
+========================================================= */
+
+.student-login-card-body form {
+    margin-top: 10px;
+}
+
+
+/* =========================================================
+   PASSWORD RESET FIELD
+========================================================= */
+
+.student-login-card-body .student-login-field {
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   PASSWORD RESET INPUT
+========================================================= */
+
+.student-login-card-body .student-login-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8dee3;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #1f2d3d;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+.student-login-card-body .student-login-field input:focus {
+    border-color: #159a96;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(21, 154, 150, 0.10);
+}
+
+
+/* =========================================================
+   PASSWORD RESET FIELD ERROR
+========================================================= */
+
+.student-login-card-body .student-login-field-error {
+    margin-top: 7px;
+    color: #dc3545;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   PASSWORD RESET SUBMIT
+========================================================= */
+
+.student-login-card-body .student-login-submit {
+    margin-top: 28px;
+}
+
+.student-login-card-body .student-login-submit .student-login-button {
+    width: 100%;
+}
+
+
+/* =========================================================
+   INVALID RESET LINK
+========================================================= */
+
+.student-login-card-body .student-login-register {
+    margin-top: 25px;
+}
+
+.student-login-card-body .student-login-register a {
+    color: #159a96;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.student-login-card-body .student-login-register a:hover {
+    color: #117d7a;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .student-login-card-body .student-login-header h2 {
+        font-size: 25px;
+    }
+
+    .student-login-card-body .student-login-header p {
+        font-size: 14px;
+    }
+
+    .student-login-card-body .student-login-field {
+        margin-bottom: 18px;
+    }
+
+}

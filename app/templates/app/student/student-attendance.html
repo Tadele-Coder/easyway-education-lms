@@ -1,0 +1,254 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+    My Attendance | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/attendance.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-attendance-section">
+
+    <div class="container">
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+        <div class="student-attendance-header">
+
+            <span class="student-attendance-label">
+                ATTENDANCE
+            </span>
+
+            <h1>
+                My Attendance
+            </h1>
+
+            <p>
+                Track your attendance in live classes.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================================
+             ATTENDANCE RECORDS
+        ====================================================== -->
+
+        {% if attendance_records %}
+
+            <div class="student-attendance-list">
+
+                {% for record in attendance_records %}
+
+                    <div class="student-attendance-card">
+
+                        <!-- =================================================
+                             CLASS INFORMATION
+                        ================================================== -->
+
+                        <div class="student-attendance-main">
+
+                            <div class="student-attendance-icon">
+
+                                <i class="fa-solid fa-video"></i>
+
+                            </div>
+
+
+                            <div class="student-attendance-info">
+
+                                <span class="student-attendance-course">
+
+                                    {{ record.live_class.course.title }}
+
+                                </span>
+
+                                <h3>
+
+                                    {{ record.live_class.title }}
+
+                                </h3>
+
+
+                                {% if record.live_class.lesson %}
+
+                                    <span class="student-attendance-lesson">
+
+                                        <i class="fa-solid fa-book-open"></i>
+
+                                        {{ record.live_class.lesson.title }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             ATTENDANCE DETAILS
+                        ================================================== -->
+
+                        <div class="student-attendance-details">
+
+                            <!-- Scheduled -->
+
+                            <div class="student-attendance-detail">
+
+                                <span class="student-attendance-detail-label">
+                                    Scheduled
+                                </span>
+
+                                <strong>
+
+                                    {{ record.live_class.scheduled_start|date:"M d, Y" }}
+
+                                </strong>
+
+                                <span>
+
+                                    {{ record.live_class.scheduled_start|date:"g:i A" }}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Joined -->
+
+                            <div class="student-attendance-detail">
+
+                                <span class="student-attendance-detail-label">
+                                    Joined
+                                </span>
+
+                                <strong>
+
+                                    {{ record.joined_at|date:"g:i A" }}
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Left -->
+
+                            <div class="student-attendance-detail">
+
+                                <span class="student-attendance-detail-label">
+                                    Left
+                                </span>
+
+                                {% if record.left_at %}
+
+                                    <strong>
+
+                                        {{ record.left_at|date:"g:i A" }}
+
+                                    </strong>
+
+                                {% else %}
+
+                                    <strong class="student-attendance-not-recorded">
+
+                                        Not recorded
+
+                                    </strong>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             STATUS
+                        ================================================== -->
+
+                        <div class="student-attendance-status">
+
+                            {% if record.attended %}
+
+                                <span class="student-attendance-badge attended">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    Attended
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="student-attendance-badge not-attended">
+
+                                    <i class="fa-solid fa-circle-xmark"></i>
+
+                                    Not Attended
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            <!-- =====================================================
+                 NO ATTENDANCE RECORDS
+            ====================================================== -->
+
+            <div class="student-attendance-empty">
+
+                <div class="student-attendance-empty-icon">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+                <h3>
+                    No Attendance Records
+                </h3>
+
+                <p>
+                    You have not attended any live classes yet.
+                    Your attendance will appear here after you join
+                    a live class.
+                </p>
+
+                <a
+                    href="{% url 'student_courses' %}"
+                    class="student-attendance-button"
+                >
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    My Courses
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

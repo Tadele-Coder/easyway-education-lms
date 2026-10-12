@@ -1,0 +1,1021 @@
+/* =========================================================
+   EASY WAY - STUDENT LIVE CLASSES
+========================================================= */
+
+.student-live-classes-section {
+    min-height: 70vh;
+    padding: 55px 0 75px;
+    background: #f7f9fb;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.student-live-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.student-live-breadcrumb a {
+    color: #159a96;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.student-live-breadcrumb a:hover {
+    color: #117d7a;
+}
+
+.student-live-breadcrumb span {
+    color: #6c757d;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.student-live-header {
+    max-width: 750px;
+    margin-bottom: 35px;
+}
+
+.student-live-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #159a96;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.student-live-header h1 {
+    margin-bottom: 10px;
+    color: #1f2d3d;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.student-live-header p {
+    margin: 0;
+    color: #6c757d;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   LIVE CLASS LIST
+========================================================= */
+
+.student-live-class-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* =========================================================
+   LIVE CLASS CARD
+========================================================= */
+
+.student-live-class-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+}
+
+
+/* =========================================================
+   CLASS INFORMATION
+========================================================= */
+
+.student-live-class-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.student-live-class-status {
+    margin-bottom: 10px;
+}
+
+.student-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.student-live-status-live {
+    background: #fff0f0;
+    color: #c82333;
+}
+
+.student-live-status-live i {
+    font-size: 7px;
+}
+
+.student-live-status-scheduled {
+    background: #fff8e6;
+    color: #946200;
+}
+
+.student-live-status-completed {
+    background: #e8f7f6;
+    color: #117d7a;
+}
+
+.student-live-status-cancelled {
+    background: #f1f3f5;
+    color: #66717b;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.student-live-class-info h2 {
+    margin: 0 0 8px;
+    color: #1f2d3d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   LESSON
+========================================================= */
+
+.student-live-class-lesson {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 14px;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.student-live-class-lesson i {
+    color: #159a96;
+}
+
+
+/* =========================================================
+   META
+========================================================= */
+
+.student-live-class-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.student-live-class-meta span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.student-live-class-meta i {
+    color: #159a96;
+}
+
+
+/* =========================================================
+   ACTION
+========================================================= */
+
+.student-live-class-action {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.student-live-class-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 145px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #159a96;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.student-live-class-button:hover {
+    background: #117d7a;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   OUTLINE BUTTON
+========================================================= */
+
+.student-live-class-button-outline {
+    background: #ffffff;
+    border: 1px solid #159a96;
+    color: #159a96;
+}
+
+.student-live-class-button-outline:hover {
+    background: #159a96;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   UNAVAILABLE
+========================================================= */
+
+.student-live-class-unavailable {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #7a858e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.student-live-empty {
+    padding: 55px 30px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 14px;
+}
+
+.student-live-empty > i {
+    margin-bottom: 15px;
+    color: #159a96;
+    font-size: 42px;
+}
+
+.student-live-empty h3 {
+    margin-bottom: 8px;
+    color: #1f2d3d;
+    font-size: 20px;
+}
+
+.student-live-empty p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.student-live-back {
+    margin-top: 25px;
+}
+
+.student-live-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid #dfe5e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2d3d;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.student-live-back-button:hover {
+    background: #159a96;
+    border-color: #159a96;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .student-live-classes-section {
+        padding: 35px 0 55px;
+    }
+
+    .student-live-header h1 {
+        font-size: 28px;
+    }
+
+    .student-live-class-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .student-live-class-action {
+        width: 100%;
+    }
+
+    .student-live-class-button {
+        width: 100%;
+    }
+
+    .student-live-class-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
+
+/* =========================================================
+   LIVE CLASS DETAIL PAGE
+========================================================= */
+
+.student-live-class-detail-section {
+    min-height: 70vh;
+    padding: 55px 0 75px;
+    background: #f7f9fb;
+}
+
+
+/* =========================================================
+   DETAIL BREADCRUMB
+========================================================= */
+
+.student-live-class-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.student-live-class-breadcrumb a {
+    color: #159a96;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.student-live-class-breadcrumb a:hover {
+    color: #117d7a;
+}
+
+.student-live-class-breadcrumb span {
+    color: #6c757d;
+}
+
+
+/* =========================================================
+   DETAIL HEADER
+========================================================= */
+
+.student-live-class-header {
+    max-width: 800px;
+    margin-bottom: 30px;
+}
+
+.student-live-class-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #159a96;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.student-live-class-header h1 {
+    margin: 0 0 10px;
+    color: #1f2d3d;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.student-live-class-header p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   DETAIL CARD
+========================================================= */
+
+.student-live-class-detail-section
+.student-live-class-card {
+    display: block;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+}
+
+
+/* =========================================================
+   DETAIL STATUS
+========================================================= */
+
+.student-live-class-detail-section
+.student-live-class-status {
+    margin-bottom: 25px;
+}
+
+.live-class-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.live-class-status.scheduled {
+    background: #fff8e6;
+    color: #946200;
+}
+
+.live-class-status.live {
+    background: #fff0f0;
+    color: #c82333;
+}
+
+.live-class-status.completed {
+    background: #e8f7f6;
+    color: #117d7a;
+}
+
+.live-class-status.cancelled {
+    background: #f1f3f5;
+    color: #66717b;
+}
+
+
+/* =========================================================
+   DATE / TIME / LESSON INFORMATION
+========================================================= */
+
+.student-live-class-detail-section
+.student-live-class-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 0;
+}
+
+.student-live-class-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    background: #f7f9fb;
+    border: 1px solid #edf0f2;
+    border-radius: 10px;
+}
+
+.student-live-class-info-item > i {
+    margin-top: 3px;
+    color: #159a96;
+    font-size: 19px;
+}
+
+.student-live-class-info-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.student-live-class-info-item span {
+    color: #7a858e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.student-live-class-info-item strong {
+    color: #1f2d3d;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.student-live-class-description {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e8ecef;
+}
+
+.student-live-class-description h2 {
+    margin-bottom: 12px;
+    color: #1f2d3d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.student-live-class-description p {
+    margin-bottom: 8px;
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.student-live-class-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   DETAIL ACTION AREA
+========================================================= */
+
+.student-live-class-detail-section
+.student-live-class-action {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e8ecef;
+    text-align: center;
+}
+
+
+/* =========================================================
+   JOIN BUTTON
+========================================================= */
+
+.student-live-class-join-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 210px;
+    padding: 13px 22px;
+    border-radius: 9px;
+    background: #159a96;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.student-live-class-join-button:hover {
+    background: #117d7a;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(21, 154, 150, 0.20);
+}
+
+
+/* =========================================================
+   JOIN NOTE
+========================================================= */
+
+.student-live-class-join-note {
+    margin: 12px 0 0;
+    color: #7a858e;
+    font-size: 12px;
+}
+
+.student-live-class-join-note i {
+    margin-right: 4px;
+    color: #159a96;
+}
+
+
+/* =========================================================
+   DETAIL MESSAGE
+========================================================= */
+
+.student-live-class-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.student-live-class-message > i {
+    margin-top: 2px;
+    font-size: 20px;
+}
+
+.student-live-class-message strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.student-live-class-message p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* CANCELLED */
+
+.student-live-class-message.cancelled {
+    background: #f1f3f5;
+    color: #66717b;
+}
+
+
+/* COMPLETED */
+
+.student-live-class-message.completed {
+    background: #e8f7f6;
+    color: #117d7a;
+}
+
+
+/* WAITING */
+
+.student-live-class-message.waiting {
+    background: #fff8e6;
+    color: #946200;
+}
+
+
+/* =========================================================
+   DETAIL NAVIGATION
+========================================================= */
+
+.student-live-class-navigation {
+    max-width: 900px;
+    margin: 22px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.student-live-class-back-button,
+.student-live-class-course-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+
+/* BACK TO LIVE CLASSES */
+
+.student-live-class-back-button {
+    background: #ffffff;
+    border: 1px solid #dfe5e8;
+    color: #1f2d3d;
+}
+
+.student-live-class-back-button:hover {
+    background: #159a96;
+    border-color: #159a96;
+    color: #ffffff;
+}
+
+
+/* BACK TO COURSE */
+
+.student-live-class-course-button {
+    background: #159a96;
+    border: 1px solid #159a96;
+    color: #ffffff;
+}
+
+.student-live-class-course-button:hover {
+    background: #117d7a;
+    border-color: #117d7a;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   DETAIL PAGE MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .student-live-class-detail-section {
+        padding: 35px 0 55px;
+    }
+
+    .student-live-class-header h1 {
+        font-size: 28px;
+    }
+
+    .student-live-class-detail-section
+    .student-live-class-card {
+        padding: 20px;
+    }
+
+    .student-live-class-detail-section
+    .student-live-class-info {
+        grid-template-columns: 1fr;
+    }
+
+    .student-live-class-navigation {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .student-live-class-back-button,
+    .student-live-class-course-button {
+        justify-content: center;
+    }
+
+    .student-live-class-join-button {
+        width: 100%;
+    }
+
+}
+
+/* =========================================================
+   LIVE CLASS STATUS - MY COURSES
+========================================================= */
+
+.student-course-live-status {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   LIVE NOW
+========================================================= */
+
+.student-course-live-now {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
+
+    background: #fff1f1;
+
+    border: 1px solid #f3c4c4;
+}
+
+
+.student-course-live-dot {
+    width: 10px;
+    height: 10px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #dc3545;
+
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.12);
+
+    animation: livePulse 1.5s infinite;
+}
+
+
+.student-course-live-now > div {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.student-course-live-now strong {
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    color: #dc3545;
+
+    letter-spacing: 0.04em;
+}
+
+
+.student-course-live-now span:not(
+    .student-course-live-dot
+) {
+    margin-top: 2px;
+
+    font-size: 0.9rem;
+
+    color: #333;
+}
+
+
+/* =========================================================
+   JOIN BUTTON
+========================================================= */
+
+.student-course-live-join {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    background: #dc3545;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.student-course-live-join:hover {
+    color: #ffffff;
+
+    opacity: 0.9;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   UPCOMING LIVE CLASS
+========================================================= */
+
+.student-course-live-upcoming {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
+
+    background: #f4f7fb;
+
+    border: 1px solid #dce4ee;
+}
+
+
+.student-course-live-upcoming > i {
+    font-size: 1.15rem;
+
+    color: #6c757d;
+
+    flex-shrink: 0;
+}
+
+
+.student-course-live-upcoming > div {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.student-course-live-upcoming strong {
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    color: #495057;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.04em;
+}
+
+
+.student-course-live-upcoming span {
+    margin-top: 2px;
+
+    font-size: 0.9rem;
+
+    color: #343a40;
+}
+
+
+.student-course-live-upcoming small {
+    margin-top: 3px;
+
+    font-size: 0.78rem;
+
+    color: #6c757d;
+}
+
+
+/* =========================================================
+   LIVE PULSE ANIMATION
+========================================================= */
+
+@keyframes livePulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.35);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba(220, 53, 69, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .student-course-live-now {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+
+    .student-course-live-now > div {
+        flex: 1;
+    }
+
+
+    .student-course-live-join {
+        width: 100%;
+
+        margin-top: 4px;
+    }
+
+
+    .student-course-live-upcoming {
+        align-items: flex-start;
+    }
+
+}

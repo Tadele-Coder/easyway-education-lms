@@ -1,0 +1,264 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/teacher-course-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container teacher-course-page">
+
+    <!-- ================================================= -->
+    <!-- BACK TO MY COURSES -->
+    <!-- ================================================= -->
+
+    <div class="teacher-course-back">
+
+        <a href="{% url 'teacher_home' %}">
+            ← My Courses
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- COURSE HEADER -->
+    <!-- ================================================= -->
+
+    <div class="teacher-course-header">
+
+        <h1>
+            {{ course.title }}
+        </h1>
+
+        <p>
+            Teacher Course Area
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- COURSE INFORMATION -->
+    <!-- ================================================= -->
+
+    <div class="teacher-course-section">
+
+        <h2>
+            Course Information
+        </h2>
+
+        <p class="teacher-course-section-subtitle">
+            Basic information about this course
+        </p>
+
+        <div class="teacher-course-info">
+
+            <div class="teacher-course-info-item">
+
+                <span class="teacher-course-info-label">
+                    Subject
+                </span>
+
+                <span class="teacher-course-info-value">
+                    {{ course.subject.name }}
+                </span>
+
+            </div>
+
+
+            <div class="teacher-course-info-item">
+
+                <span class="teacher-course-info-label">
+                    Grade
+                </span>
+
+                <span class="teacher-course-info-value">
+                    {{ course.grade.name }}
+                </span>
+
+            </div>
+
+
+            <div class="teacher-course-info-item">
+
+                <span class="teacher-course-info-label">
+                    Duration
+                </span>
+
+                <span class="teacher-course-info-value">
+                    {{ course.duration_weeks }} weeks
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- COURSE CONTENT -->
+    <!-- ================================================= -->
+
+    <div class="teacher-course-section">
+
+        <h2>
+            Course Content
+        </h2>
+
+        <p class="teacher-course-section-subtitle">
+            Units and lessons in this course
+        </p>
+
+
+        {% if units %}
+
+            {% for unit in units %}
+
+                <div class="teacher-unit">
+
+                    <!-- UNIT HEADER -->
+
+                    <div class="teacher-unit-header">
+
+                        <div>
+
+                            <span class="teacher-unit-number">
+                                {{ forloop.counter }}
+                            </span>
+
+                            <span class="teacher-unit-title">
+                                {{ unit.title }}
+                            </span>
+
+                        </div>
+
+                        <span class="teacher-unit-lessons-count">
+
+                            {{ unit.lessons.count }}
+
+                            lesson{{ unit.lessons.count|pluralize }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- LESSONS -->
+
+                    {% if unit.lessons.all %}
+
+                        <div class="teacher-lessons">
+
+                            {% for lesson in unit.lessons.all %}
+
+                                <div class="teacher-lesson">
+
+                                    <div class="teacher-lesson-main">
+
+                                        <span class="teacher-lesson-title">
+                                            {{ lesson.title }}
+                                        </span>
+
+                                        <span class="teacher-lesson-duration">
+                                            {{ lesson.duration_minutes }} minutes
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="teacher-lesson-actions">
+
+                                        <a
+                                            href="{% url 'teacher_add_note' lesson.id %}"
+                                            class="teacher-note-button" >
+                                            📝 Add Contribution
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="teacher-lessons">
+
+                            <div class="teacher-empty-content">
+                                No lessons have been added to this unit yet.
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="teacher-empty-content">
+                No units have been added to this course yet.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- LIVE CLASSES -->
+    <!-- ================================================= -->
+
+    <div class="teacher-course-section">
+
+        <h2>
+            Live Classes
+        </h2>
+
+        <p class="teacher-course-section-subtitle">
+            Scheduled live classes for this course
+        </p>
+
+
+        {% if live_classes %}
+
+            {% for live_class in live_classes %}
+
+                <div class="teacher-live-class">
+
+                    <div class="teacher-live-class-title">
+                        {{ live_class.title }}
+                    </div>
+
+                    <div class="teacher-live-class-date">
+                        {{ live_class.scheduled_start }}
+                    </div>
+
+                    <span class="teacher-live-class-status">
+                        {{ live_class.status }}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="teacher-empty-content">
+                No live classes have been scheduled for this course yet.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

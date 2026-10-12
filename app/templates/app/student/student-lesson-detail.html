@@ -1,0 +1,662 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+{{ lesson.title }} | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %} <link rel="stylesheet" href="{% static 'css/lesson.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="student-lesson-detail-section">
+
+
+<div class="container">
+
+    <!-- =====================================================
+         BREADCRUMB
+    ====================================================== -->
+
+    <div class="student-lesson-breadcrumb">
+
+        <a href="{% url 'student_course_detail' course.id %}">
+            {{ course.title }}
+        </a>
+
+        <span>/</span>
+
+        <span>
+            {{ unit.title }}
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         LESSON HEADER
+    ====================================================== -->
+
+    <div class="student-lesson-header">
+
+        <span class="student-lesson-subject">
+            {{ course.subject.name }}
+        </span>
+
+        <h1>
+            {{ lesson.title }}
+        </h1>
+
+        <div class="student-lesson-meta">
+
+            <span>
+                <i class="fa-solid fa-book"></i>
+                {{ unit.title }}
+            </span>
+
+            <span>
+                <i class="fa-regular fa-clock"></i>
+                {{ lesson.duration_minutes }} minutes
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RECORDED LESSON
+    ====================================================== -->
+
+    {% if lesson.video_url %}
+
+        <div class="student-lesson-video">
+
+            <h2>
+                <i class="fa-solid fa-circle-play"></i>
+                Recorded Lesson
+            </h2>
+
+
+            <div class="student-lesson-video-card">
+
+                <!-- =================================================
+                     VIDEO THUMBNAIL
+                ================================================== -->
+
+                <div class="student-lesson-thumbnail">
+
+                    {% if lesson.video_thumbnail_url %}
+
+                        <!-- CUSTOM THUMBNAIL -->
+
+                        <img
+                            src="{{ lesson.video_thumbnail_url }}"
+                            alt="{{ lesson.title }}"
+                        >
+
+                    {% else %}
+
+                        <!-- DEFAULT YOUTUBE THUMBNAIL -->
+
+                        {% if 'youtube.com/watch?v=' in lesson.video_url %}
+
+                            <img
+                                src="https://img.youtube.com/vi/{{ lesson.video_url|cut:'https://www.youtube.com/watch?v=' }}/hqdefault.jpg"
+                                alt="{{ lesson.title }}"
+                            >
+
+                        {% elif 'youtu.be/' in lesson.video_url %}
+
+                            <img
+                                src="https://img.youtube.com/vi/{{ lesson.video_url|cut:'https://youtu.be/' }}/hqdefault.jpg"
+                                alt="{{ lesson.title }}"
+                            >
+
+                        {% else %}
+
+                            <div class="student-lesson-thumbnail-placeholder">
+
+                                <i class="fa-brands fa-youtube"></i>
+
+                                <span>
+                                    Recorded Lesson
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endif %}
+
+
+                    <!-- PLAY BUTTON -->
+
+                    <a
+                        href="{{ lesson.video_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="student-lesson-play-button"
+                        aria-label="Watch {{ lesson.title }}"
+                    >
+
+                        <i class="fa-solid fa-play"></i>
+
+                    </a>
+
+                </div>
+
+
+                <!-- =================================================
+                     VIDEO INFORMATION
+                ================================================== -->
+
+                <div class="student-lesson-video-info">
+
+                    <div>
+
+                        <span class="student-lesson-video-label">
+                            RECORDED VIDEO
+                        </span>
+
+                        <h3>
+                            {{ lesson.title }}
+                        </h3>
+
+                        <p>
+                            Watch this recorded lesson on YouTube.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{{ lesson.video_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="student-lesson-watch-button"
+                    >
+
+                        <i class="fa-brands fa-youtube"></i>
+
+                        Watch Lesson
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         LESSON CONTENT
+    ====================================================== -->
+
+    <div class="student-lesson-content">
+
+        <h2>
+            Lesson Overview
+        </h2>
+
+        {% if lesson.description %}
+
+            <div class="student-lesson-description">
+
+                {{ lesson.description|linebreaks }}
+
+            </div>
+
+        {% else %}
+
+            <p>
+                Lesson content will be available soon.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         RESOURCES
+    ====================================================== -->
+
+    <div class="student-lesson-resources">
+
+        <h2>
+            <i class="fa-solid fa-paperclip"></i>
+            Lesson Resources
+        </h2>
+
+        {% for resource in lesson.resources.all %}
+
+            <div class="student-lesson-resource">
+
+                <div>
+
+                    <strong>
+                        {{ resource.title }}
+                    </strong>
+
+                    {% if resource.description %}
+
+                        <p>
+                            {{ resource.description }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div>
+
+                    {% if resource.file %}
+
+                        <a
+                            href="{{ resource.file.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <i class="fa-solid fa-download"></i>
+
+                            Download
+
+                        </a>
+
+                    {% endif %}
+
+
+                    {% if resource.url %}
+
+                        <a
+                            href="{{ resource.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            Open
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                No resources available for this lesson.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- =====================================================
+         TEACHER CONTRIBUTIONS
+    ====================================================== -->
+
+    {% if teacher_contributions %}
+
+        <div class="student-lesson-contributions">
+
+            <div class="student-lesson-contributions-header">
+
+                <span class="student-lesson-section-label">
+                    TEACHER CONTRIBUTIONS
+                </span>
+
+                <h2>
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    Additional Learning Support
+                </h2>
+
+                <p>
+                    Helpful notes, practice questions, recommended
+                    books, and teaching tips from your teachers.
+                </p>
+
+            </div>
+
+
+            <div class="student-lesson-contributions-list">
+
+                {% for contribution in teacher_contributions %}
+
+                    <div class="student-lesson-contribution-card">
+
+                        <!-- =================================================
+                             CONTRIBUTION ICON
+                        ================================================== -->
+
+                        <div class="student-lesson-contribution-icon">
+
+                            {% if contribution.contribution_type == 'Note' %}
+
+                                <i class="fa-solid fa-note-sticky"></i>
+
+                            {% elif contribution.contribution_type == 'Question' %}
+
+                                <i class="fa-solid fa-circle-question"></i>
+
+                            {% elif contribution.contribution_type == 'Book' %}
+
+                                <i class="fa-solid fa-book"></i>
+
+                            {% elif contribution.contribution_type == 'Tip' %}
+
+                                <i class="fa-solid fa-lightbulb"></i>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- =================================================
+                             CONTRIBUTION CONTENT
+                        ================================================== -->
+
+                        <div class="student-lesson-contribution-content">
+
+                            <div class="student-lesson-contribution-type">
+
+                                {% if contribution.contribution_type == 'Note' %}
+
+                                    Extra Note
+
+                                {% elif contribution.contribution_type == 'Question' %}
+
+                                    Practice Question
+
+                                {% elif contribution.contribution_type == 'Book' %}
+
+                                    Recommended Book
+
+                                {% elif contribution.contribution_type == 'Tip' %}
+
+                                    Teaching Tip
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <h3>
+                                {{ contribution.title }}
+                            </h3>
+
+
+                            <div class="student-lesson-contribution-text">
+
+                                {{ contribution.content|linebreaks }}
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 TEACHER
+                            ================================================== -->
+
+                            <div class="student-lesson-contribution-teacher">
+
+                                <i class="fa-solid fa-user-tie"></i>
+
+                                <span>
+
+                                    From
+
+                                    <strong>
+                                        {{ contribution.teacher.user.get_full_name|default:contribution.teacher.user.username }}
+                                    </strong>
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 OPTIONAL RESOURCE LINK
+                            ================================================== -->
+
+                            {% if contribution.resource_url %}
+
+                                <div class="student-lesson-contribution-resource">
+
+                                    <a
+                                        href="{{ contribution.resource_url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                                        Open Recommended Resource
+
+                                    </a>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         LESSON PROGRESS
+    ====================================================== -->
+
+    <div class="student-lesson-progress">
+
+        <h2>
+            Lesson Progress
+        </h2>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                role="progressbar"
+                style="width: {{ progress.progress_percent }}%;"
+                aria-valuenow="{{ progress.progress_percent }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+            >
+
+                {{ progress.progress_percent }}%
+
+            </div>
+
+        </div>
+
+
+        {% if progress.completed %}
+
+            <p class="student-lesson-completed">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Lesson completed
+
+            </p>
+
+        {% else %}
+
+            <p>
+                You have not completed this lesson yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         MARK AS COMPLETE
+    ====================================================== -->
+
+    {% if progress.completed %}
+
+        <div class="student-lesson-complete-message">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <div>
+
+                <strong>
+                    Lesson Completed!
+                </strong>
+
+                <p>
+                    You have completed this lesson.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <form
+            method="post"
+            action="{% url 'mark_lesson_complete' lesson.id %}"
+            class="student-lesson-complete-form"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="student-lesson-complete-button"
+            >
+
+                <i class="fa-solid fa-check"></i>
+
+                Mark as Complete
+
+            </button>
+
+        </form>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         PREVIOUS / NEXT LESSON
+    ====================================================== -->
+
+    <div class="student-lesson-navigation">
+
+        <!-- PREVIOUS -->
+
+        <div class="student-lesson-navigation-item">
+
+            {% if previous_lesson %}
+
+                <a
+                    href="{% url 'student_lesson_detail' previous_lesson.id %}"
+                    class="student-lesson-navigation-button"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    <span>
+
+                        <small>
+                            Previous Lesson
+                        </small>
+
+                        <strong>
+                            {{ previous_lesson.title }}
+                        </strong>
+
+                    </span>
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- COURSE -->
+
+        <div class="student-lesson-navigation-center">
+
+            <a
+                href="{% url 'student_course_detail' course.id %}"
+                class="student-lesson-course-button"
+            >
+
+                <i class="fa-solid fa-book"></i>
+
+                Back to Course
+
+            </a>
+
+        </div>
+
+
+        <!-- NEXT -->
+
+        <div class="student-lesson-navigation-item student-lesson-navigation-next">
+
+            {% if next_lesson %}
+
+                <a
+                    href="{% url 'student_lesson_detail' next_lesson.id %}"
+                    class="student-lesson-navigation-button"
+                >
+
+                    <span>
+
+                        <small>
+                            Next Lesson
+                        </small>
+
+                        <strong>
+                            {{ next_lesson.title }}
+                        </strong>
+
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% endblock %}

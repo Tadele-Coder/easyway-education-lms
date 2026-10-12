@@ -1,0 +1,533 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+Cambridge Courses | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     CAMBRIDGE COURSES HERO
+===================================================== -->
+
+<section class="easyway-program-hero">
+
+    <div class="container text-center">
+
+        <span class="easyway-program-label">
+            CAMBRIDGE INTERNATIONAL
+        </span>
+
+        <h1>
+            Cambridge Courses
+        </h1>
+
+        <p>
+            Explore our Cambridge courses and find structured
+            academic support across different subjects and
+            learning levels.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CAMBRIDGE COURSES
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                OUR CAMBRIDGE COURSES
+            </span>
+
+            <h2>
+                Explore Cambridge Learning
+            </h2>
+
+            <p class="easyway-section-intro">
+                Choose a subject and explore available Cambridge
+                courses from Stage 6 through advanced Cambridge
+                qualifications.
+            </p>
+
+        </div>
+
+
+        {% if courses %}
+
+            <!-- =================================================
+                 GROUP COURSES BY SUBJECT
+            ================================================= -->
+
+            {% regroup courses by subject as subject_groups %}
+
+
+            {% for subject_group in subject_groups %}
+
+                <div class="easyway-subject-group">
+
+                    <!-- Subject Heading -->
+
+                    <div class="easyway-subject-heading">
+
+                        <h2>
+                            {{ subject_group.grouper.name }}
+                        </h2>
+
+                    </div>
+
+
+                    <!-- Subject Divider -->
+
+                    <div class="easyway-subject-divider"></div>
+
+
+                    <!-- Courses -->
+
+                    <div class="row g-4">
+
+                        {% for course in subject_group.list %}
+
+                            <div class="col-md-6 col-lg-4">
+
+                                <div class="easyway-course-card h-100">
+
+                                    <!-- Course Icon -->
+
+                                    <div class="easyway-course-icon">
+
+                                        {% if course.subject.name|lower == "mathematics" %}
+
+                                            <i class="fa-solid fa-calculator"></i>
+
+                                        {% elif course.subject.name|lower == "english" %}
+
+                                            <i class="fa-solid fa-book"></i>
+
+                                        {% elif course.subject.name|lower == "physics" %}
+
+                                            <i class="fa-solid fa-atom"></i>
+
+                                        {% elif course.subject.name|lower == "chemistry" %}
+
+                                            <i class="fa-solid fa-flask"></i>
+
+                                        {% elif course.subject.name|lower == "biology" %}
+
+                                            <i class="fa-solid fa-dna"></i>
+
+                                        {% elif course.subject.name|lower == "computer science & ict" %}
+
+                                            <i class="fa-solid fa-laptop-code"></i>
+
+                                        {% else %}
+
+                                            <i class="fa-solid fa-graduation-cap"></i>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <!-- Course Information -->
+
+                                    <div class="easyway-course-card-body">
+
+                                        <span class="easyway-course-subject">
+                                            {{ course.subject.name }}
+                                        </span>
+
+
+                                        <h3>
+                                            {{ course.title }}
+                                        </h3>
+
+
+                                        <!-- Curriculum Level -->
+
+                                        {% if course.curriculum_level %}
+
+                                            <div class="easyway-course-meta">
+
+                                                <i class="fa-solid fa-layer-group"></i>
+
+                                                <span>
+                                                    {{ course.curriculum_level.name }}
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        <!-- Grade -->
+
+                                        {% if course.grade %}
+
+                                            <div class="easyway-course-meta">
+
+                                                <i class="fa-solid fa-school"></i>
+
+                                                <span>
+                                                    {{ course.grade.name }}
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        <!-- Duration -->
+
+                                        <div class="easyway-course-meta">
+
+                                            <i class="fa-regular fa-clock"></i>
+
+                                            <span>
+                                                {{ course.duration_weeks }}
+                                                week{{ course.duration_weeks|pluralize }}
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- Price -->
+
+                                        <div class="easyway-course-price">
+
+                                            {% if course.price > 0 %}
+
+                                                {{ course.price|floatformat:2 }} ETB
+
+                                            {% else %}
+
+                                                Contact us
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <!-- View Course -->
+
+                                        <div class="mt-4">
+
+                                            <a
+                                                href="{% url 'public_course_detail' course.id %}"
+                                                class="easyway-program-btn w-100 text-center"
+                                            >
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                                View Course
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <!-- =================================================
+                 NO COURSES
+            ================================================= -->
+
+            <div class="text-center py-5">
+
+                <div class="easyway-program-icon mb-3">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <h3>
+                    Cambridge Courses Coming Soon
+                </h3>
+
+                <p class="text-muted">
+                    We are currently preparing Cambridge courses.
+                    Please check back soon for available subjects
+                    and learning levels.
+                </p>
+
+                <a
+                    href="{% url 'contact' %}"
+                    class="easyway-program-btn"
+                >
+                    <i class="fa-solid fa-envelope"></i>
+                    Contact Us
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CAMBRIDGE LEARNING LEVELS
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                CAMBRIDGE PATHWAY
+            </span>
+
+            <h2>
+                Cambridge Learning Levels
+            </h2>
+
+            <p class="easyway-section-intro">
+                Our Cambridge learning pathway can support students
+                across different stages of their academic development.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- Stage 6 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 6
+                    </h3>
+
+                    <p>
+                        Build strong foundations in key academic
+                        subjects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stage 7 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 7
+                    </h3>
+
+                    <p>
+                        Develop subject knowledge through structured
+                        learning and practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stage 8 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 8
+                    </h3>
+
+                    <p>
+                        Strengthen understanding and develop
+                        independent learning skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stage 9 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 9
+                    </h3>
+
+                    <p>
+                        Prepare students for more advanced academic
+                        study and examination pathways.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- IGCSE -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+
+                    <h3>
+                        IGCSE
+                    </h3>
+
+                    <p>
+                        Focused subject learning, revision, and
+                        preparation for Cambridge IGCSE examinations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- AS Level -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>
+                        AS Level
+                    </h3>
+
+                    <p>
+                        Advanced subject study with structured
+                        preparation for AS Level assessments.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- A Level -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <h3>
+                        A Level
+                    </h3>
+
+                    <p>
+                        Advanced academic learning and preparation
+                        for A Level examinations and further study.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CALL TO ACTION
+===================================================== -->
+
+<section class="easyway-program-cta">
+
+    <div class="container text-center">
+
+        <h2>
+            Start Your Cambridge Learning Journey
+        </h2>
+
+        <p>
+            Explore our Cambridge courses and choose the subject
+            and learning level that matches your academic needs.
+        </p>
+
+        <a
+            href="{% url 'contact' %}"
+            class="easyway-program-btn"
+        >
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+            Contact Easy Way
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

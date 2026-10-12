@@ -1,0 +1,145 @@
+{% extends 'app/base.html' %}
+
+{% block title %}
+    Search Courses | Easy Way Education Center
+{% endblock %}
+
+{% block content %}
+
+<section class="easyway-search-results py-5">
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <div class="text-center mb-5">
+
+            <h1 class="fw-bold">
+                Search Courses
+            </h1>
+
+            {% if query %}
+
+                <p class="text-muted mb-0">
+                    Search results for:
+                    <strong>"{{ query }}"</strong>
+                </p>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    Browse our available courses.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- SEARCH RESULTS -->
+        {% if courses %}
+
+            <div class="row g-4">
+
+                {% for course in courses %}
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card h-100 shadow-sm border-0">
+
+                            <div class="card-body d-flex flex-column">
+
+                                <div class="mb-3">
+
+                                    <span class="badge bg-primary">
+                                        {{ course.subject.name }}
+                                    </span>
+
+                                </div>
+
+                                <h4 class="card-title fw-bold">
+                                    {{ course.title }}
+                                </h4>
+
+                                <p class="text-muted mb-3">
+                                    <i class="fa-solid fa-graduation-cap me-1"></i>
+                                    {{ course.grade.name }}
+                                </p>
+
+                                {% if course.description %}
+
+                                    <p class="card-text text-muted">
+                                        {{ course.description|truncatewords:25 }}
+                                    </p>
+
+                                {% endif %}
+
+                                <div class="mt-auto pt-3">
+
+                                    <a href="{% url 'public_course_detail' course.id %}"
+                                       class="btn btn-primary">
+
+                                        <i class="fa-solid fa-arrow-right me-1"></i>
+                                        View Course
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- NO RESULTS -->
+
+            <div class="text-center py-5">
+
+                <div class="mb-3">
+
+                    <i class="fa-solid fa-magnifying-glass fa-3x text-muted"></i>
+
+                </div>
+
+                <h3 class="fw-bold">
+                    No Courses Found
+                </h3>
+
+                {% if query %}
+
+                    <p class="text-muted">
+                        We couldn't find any courses matching
+                        "<strong>{{ query }}</strong>".
+                    </p>
+
+                {% else %}
+
+                    <p class="text-muted">
+                        Please enter a course name, subject, or grade to search.
+                    </p>
+
+                {% endif %}
+
+                <a href="{% url 'public_courses' %}"
+                   class="btn btn-primary mt-2">
+
+                    <i class="fa-solid fa-book-open me-1"></i>
+                    View All Courses
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

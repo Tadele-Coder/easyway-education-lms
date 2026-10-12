@@ -1,0 +1,523 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+IB Curriculum | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     IB CURRICULUM HERO
+===================================================== -->
+
+<section class="easyway-program-hero">
+    <div class="container text-center">
+
+        <span class="easyway-program-label">
+            IB Curriculum
+        </span>
+
+        <h1>
+            International Baccalaureate Support at Easy Way
+        </h1>
+
+        <p>
+            Academic support designed to help students develop
+            strong subject knowledge, independent learning skills,
+            and confidence throughout their IB learning journey.
+        </p>
+
+        <a href="{% url 'public_ib_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-book-open"></i>
+            Explore IB Courses
+        </a>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     IB INTRODUCTION
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="easyway-program-content text-center">
+
+            <span class="easyway-section-label">
+                International Baccalaureate
+            </span>
+
+            <h2>
+                Learning Beyond the Classroom
+            </h2>
+
+            <p>
+                Our IB learning support is designed to help students
+                strengthen their subject understanding while developing
+                the critical thinking, problem-solving, and independent
+                learning skills needed for academic success.
+            </p>
+
+            <p>
+                Easy Way Education Center provides structured academic
+                guidance, practice, revision, and learning resources
+                that complement students' school-based IB studies.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KEY FEATURES
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Our IB Support
+            </span>
+
+            <h2>
+                Develop Knowledge, Skills & Confidence
+            </h2>
+
+            <p class="easyway-section-intro">
+                We combine subject-focused instruction with
+                structured practice and academic guidance to
+                support students throughout their IB studies.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Subject Support -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3>
+                        Subject Support
+                    </h3>
+
+                    <p>
+                        Strengthen understanding of key concepts
+                        through clear explanations and structured
+                        subject-focused learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Critical Thinking -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <h3>
+                        Critical Thinking
+                    </h3>
+
+                    <p>
+                        Develop analytical thinking, problem-solving,
+                        and the ability to approach academic challenges
+                        with confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Preparation -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+
+                    <h3>
+                        Exam Preparation
+                    </h3>
+
+                    <p>
+                        Prepare through focused revision, practice,
+                        and guidance that supports effective
+                        examination preparation.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHAT WE OFFER
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="easyway-section-label">
+                    Our Approach
+                </span>
+
+                <h2>
+                    Supporting the IB Learning Journey
+                </h2>
+
+                <p class="text-muted">
+                    Our goal is to help students become confident,
+                    capable, and independent learners while
+                    strengthening their academic performance.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <ul class="easyway-offer-list">
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Subject-focused academic support
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Concept-based learning and explanation
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Problem-solving and analytical practice
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Structured revision and examination preparation
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Online learning resources and academic guidance
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHO IS IT FOR?
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Who We Support
+            </span>
+
+            <h2>
+                IB Students
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- School Students -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+
+                    <h3>
+                        School Students
+                    </h3>
+
+                    <p>
+                        Students seeking additional academic support
+                        alongside their regular IB school studies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Students -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+
+                    <h3>
+                        Exam Candidates
+                    </h3>
+
+                    <p>
+                        Students preparing for IB assessments who
+                        want focused revision, practice, and guidance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Online Students -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+
+                    <h3>
+                        Online Learners
+                    </h3>
+
+                    <p>
+                        Students who prefer flexible access to
+                        online lessons and digital learning resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BENEFITS
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Why Easy Way
+            </span>
+
+            <h2>
+                Building Confident Learners
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Teachers -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+
+                    <h3>
+                        Experienced Teachers
+                    </h3>
+
+                    <p>
+                        Structured guidance from teachers who
+                        support students' academic development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Practice -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+
+                    <h3>
+                        Focused Practice
+                    </h3>
+
+                    <p>
+                        Regular practice helps students reinforce
+                        concepts and improve academic confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Digital -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+
+                    <h3>
+                        Digital Learning
+                    </h3>
+
+                    <p>
+                        Flexible access to online learning materials
+                        and supporting educational resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Support -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <h3>
+                        Student Support
+                    </h3>
+
+                    <p>
+                        Academic guidance that encourages
+                        independence, confidence, and progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="easyway-program-cta">
+
+    <div class="container">
+
+        <h2>
+            Strengthen Your IB Learning Journey
+        </h2>
+
+        <p>
+            Explore our available courses and find academic
+            support that fits your learning goals.
+        </p>
+
+         <a href="{% url 'public_ib_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-book-open"></i>
+            Explore IB Courses
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

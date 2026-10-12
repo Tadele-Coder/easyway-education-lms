@@ -1,0 +1,638 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+National Exam Preparation | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     NATIONAL EXAM HERO
+===================================================== -->
+
+<section class="easyway-program-hero">
+    <div class="container text-center">
+
+        <span class="easyway-program-label">
+            National Exam Preparation
+        </span>
+
+        <h1>
+            Prepare with Confidence for National Examinations
+        </h1>
+
+        <p>
+            Focused examination preparation designed to help
+            students strengthen their subject knowledge, practise
+            effectively, and approach important national exams
+            with greater confidence.
+        </p>
+
+        <a href="{% url 'public_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-book-open"></i>
+            Explore Courses
+        </a>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     INTRODUCTION
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="easyway-program-content text-center">
+
+            <span class="easyway-section-label">
+                National Examination Preparation
+            </span>
+
+            <h2>
+                Focused Preparation for Important Exams
+            </h2>
+
+            <p>
+                Easy Way Education Center helps students prepare
+                systematically for important national examinations
+                through subject-focused learning, revision,
+                practice, and academic guidance.
+            </p>
+
+            <p>
+                Our approach is designed to help students identify
+                areas that need improvement, strengthen their
+                understanding of key concepts, and develop the
+                confidence needed to perform at their best.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KEY FEATURES
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Our Preparation
+            </span>
+
+            <h2>
+                A Structured Approach to Exam Success
+            </h2>
+
+            <p class="easyway-section-intro">
+                We combine strong subject knowledge, regular
+                practice, revision, and examination-focused
+                preparation.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Subject Mastery -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h3>
+                        Subject Mastery
+                    </h3>
+
+                    <p>
+                        Strengthen understanding of important concepts
+                        and build a solid academic foundation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Practice -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+
+                    <h3>
+                        Exam Practice
+                    </h3>
+
+                    <p>
+                        Develop confidence through regular exercises,
+                        practice questions, and examination-focused
+                        activities.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Revision -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+
+                    <h3>
+                        Focused Revision
+                    </h3>
+
+                    <p>
+                        Review key topics systematically and identify
+                        areas that require additional attention.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PREPARATION AREAS
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="easyway-section-label">
+                    Preparation Strategy
+                </span>
+
+                <h2>
+                    From Understanding to Examination Readiness
+                </h2>
+
+                <p class="text-muted">
+                    Successful examination preparation requires
+                    consistent learning and practice. We help students
+                    progress from understanding concepts to applying
+                    their knowledge effectively.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <ul class="easyway-offer-list">
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Review and strengthen core subject concepts
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Practise examination-style questions
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Identify and improve weak areas
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Develop problem-solving and examination skills
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Build confidence through regular revision
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHO IS IT FOR?
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Who We Support
+            </span>
+
+            <h2>
+                Students Preparing for National Examinations
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Secondary Students -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+
+                    <h3>
+                        Secondary Students
+                    </h3>
+
+                    <p>
+                        Students preparing for important examinations
+                        as part of their secondary school education.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Candidates -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>
+                        Exam Candidates
+                    </h3>
+
+                    <p>
+                        Students looking for focused revision,
+                        practice, and structured examination support.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Online Learners -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+
+                    <h3>
+                        Online Learners
+                    </h3>
+
+                    <p>
+                        Students who want flexible access to lessons,
+                        revision materials, and digital resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CORE SUBJECTS
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Core Academic Areas
+            </span>
+
+            <h2>
+                Strengthen Your Key Subjects
+            </h2>
+
+            <p class="easyway-section-intro">
+                Preparation is available through the subjects and
+                courses offered by Easy Way Education Center.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <h3>
+                        Mathematics
+                    </h3>
+
+                    <p>
+                        Strengthen mathematical concepts,
+                        problem-solving, and examination skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+
+                    <h3>
+                        Physics
+                    </h3>
+
+                    <p>
+                        Build confidence through concepts,
+                        calculations, and structured practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+
+                    <h3>
+                        English
+                    </h3>
+
+                    <p>
+                        Improve language understanding and
+                        examination performance.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+
+                    <h3>
+                        ICT & Computer Science
+                    </h3>
+
+                    <p>
+                        Develop subject knowledge and practical
+                        digital skills through structured learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BENEFITS
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Why Easy Way
+            </span>
+
+            <h2>
+                Prepare With Purpose
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+
+                    <h3>
+                        Expert Guidance
+                    </h3>
+
+                    <p>
+                        Receive structured academic support
+                        throughout your preparation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+
+                    <h3>
+                        Regular Practice
+                    </h3>
+
+                    <p>
+                        Reinforce knowledge through consistent
+                        exercises and practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h3>
+                        Progress Focused
+                    </h3>
+
+                    <p>
+                        Identify areas for improvement and
+                        monitor academic development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <h3>
+                        Exam Focused
+                    </h3>
+
+                    <p>
+                        Develop the knowledge and skills needed
+                        for confident examination performance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="easyway-program-cta">
+
+    <div class="container">
+
+        <h2>
+            Start Your National Exam Preparation
+        </h2>
+
+        <p>
+            Explore our available courses and begin preparing
+            for your academic goals with Easy Way Education Center.
+        </p>
+
+        <a href="{% url 'public_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-arrow-right"></i>
+            Explore Courses
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

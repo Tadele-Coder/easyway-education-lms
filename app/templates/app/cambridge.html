@@ -1,0 +1,754 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+Cambridge Curriculum | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     CAMBRIDGE CURRICULUM HERO
+===================================================== -->
+
+<section class="easyway-program-hero">
+
+    <div class="container text-center">
+
+        <span class="easyway-program-label">
+            INTERNATIONAL CURRICULUM
+        </span>
+
+        <h1>
+            Cambridge Curriculum at Easy Way Education Center
+        </h1>
+
+        <p>
+            Structured academic support designed to help students
+            build strong subject knowledge, develop confidence,
+            and prepare effectively for Cambridge examinations.
+        </p>
+
+        <a href="{% url 'public_cambridge_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-book-open"></i>
+            Explore Courses
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CAMBRIDGE INTRODUCTION
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="easyway-program-content text-center">
+
+            <span class="easyway-section-label">
+                Cambridge Education
+            </span>
+
+            <h2>
+                Strong Foundations for Academic Success
+            </h2>
+
+            <p>
+                Our Cambridge curriculum support is designed for
+                students who want to strengthen their understanding
+                of key subjects and prepare confidently for their
+                academic examinations.
+            </p>
+
+            <p>
+                At Easy Way Education Center, students receive
+                structured lessons, guided practice, revision support,
+                and access to learning resources that complement
+                their school studies.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KEY FEATURES
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                What We Provide
+            </span>
+
+            <h2>
+                Cambridge Learning Support
+            </h2>
+
+            <p class="easyway-section-intro">
+                Our approach combines subject knowledge, structured
+                practice, and examination preparation to support
+                students throughout their learning journey.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Academic Support -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>
+                        Academic Support
+                    </h3>
+
+                    <p>
+                        Clear explanations and structured lessons
+                        help students develop a strong understanding
+                        of their subjects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Preparation -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+
+                    <h3>
+                        Exam Preparation
+                    </h3>
+
+                    <p>
+                        Students develop examination skills through
+                        revision, practice questions, and guided
+                        preparation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Progress -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h3>
+                        Student Progress
+                    </h3>
+
+                    <p>
+                        Regular practice and feedback help students
+                        identify areas for improvement and build
+                        confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHAT WE OFFER
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="easyway-section-label">
+                    Our Approach
+                </span>
+
+                <h2>
+                    Learning Designed Around Student Needs
+                </h2>
+
+                <p class="text-muted">
+                    We support students with a practical and
+                    structured learning approach that connects
+                    classroom learning with independent study
+                    and examination preparation.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <ul class="easyway-offer-list">
+
+                    <li class="easyway-offer-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+                            Subject-focused lessons and academic guidance
+                        </span>
+
+                    </li>
+
+
+                    <li class="easyway-offer-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+                            Structured revision and examination preparation
+                        </span>
+
+                    </li>
+
+
+                    <li class="easyway-offer-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+                            Practice questions and learning activities
+                        </span>
+
+                    </li>
+
+
+                    <li class="easyway-offer-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+                            Access to supporting learning resources
+                        </span>
+
+                    </li>
+
+
+                    <li class="easyway-offer-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+                            Flexible support for school and online learners
+                        </span>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CAMBRIDGE LEARNING LEVELS
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Cambridge Learning Pathway
+            </span>
+
+            <h2>
+                Cambridge Learning Levels
+            </h2>
+
+            <p class="easyway-section-intro">
+                Our Cambridge courses can support students across
+                different stages of their academic journey, from
+                lower secondary learning through advanced
+                Cambridge qualifications.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- Stage 6 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 6
+                    </h3>
+
+                    <p>
+                        Build strong foundations in key subjects
+                        through structured Cambridge learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stage 7 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 7
+                    </h3>
+
+                    <p>
+                        Develop subject knowledge, problem-solving
+                        skills, and confidence through guided study.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stage 8 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 8
+                    </h3>
+
+                    <p>
+                        Strengthen understanding through deeper
+                        subject study and regular academic practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stage 9 -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <h3>
+                        Stage 9
+                    </h3>
+
+                    <p>
+                        Prepare for more advanced academic study
+                        and develop stronger examination skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- IGCSE -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+
+                    <h3>
+                        IGCSE
+                    </h3>
+
+                    <p>
+                        Subject-focused learning, revision, and
+                        examination preparation for Cambridge IGCSE
+                        studies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- AS Level -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>
+                        AS Level
+                    </h3>
+
+                    <p>
+                        Develop advanced subject knowledge and
+                        prepare effectively for AS Level assessments.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- A Level -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <h3>
+                        A Level
+                    </h3>
+
+                    <p>
+                        Build advanced academic skills and prepare
+                        for A Level examinations and further study.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHO IS IT FOR?
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Who We Support
+            </span>
+
+            <h2>
+                Cambridge Students
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- School Students -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+
+                    <h3>
+                        School Students
+                    </h3>
+
+                    <p>
+                        Students looking for additional academic
+                        support alongside their regular school studies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Candidates -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+
+                    <h3>
+                        Exam Candidates
+                    </h3>
+
+                    <p>
+                        Students preparing for Cambridge assessments
+                        who want focused revision and examination practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Online Learners -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+
+                    <h3>
+                        Online Learners
+                    </h3>
+
+                    <p>
+                        Students who prefer flexible learning through
+                        online courses and digital learning resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BENEFITS
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Why Easy Way
+            </span>
+
+            <h2>
+                Supporting Better Learning
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- Experienced Teachers -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+
+                    <h3>
+                        Experienced Teachers
+                    </h3>
+
+                    <p>
+                        Learn with structured guidance and
+                        subject-focused instruction.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Regular Practice -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+
+                    <h3>
+                        Regular Practice
+                    </h3>
+
+                    <p>
+                        Strengthen understanding through
+                        consistent practice and revision.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Digital Learning -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+
+                    <h3>
+                        Digital Learning
+                    </h3>
+
+                    <p>
+                        Access online learning materials and
+                        supporting digital resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Student Support -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <h3>
+                        Student Support
+                    </h3>
+
+                    <p>
+                        Receive guidance that helps build
+                        confidence and academic progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="easyway-program-cta">
+
+    <div class="container">
+
+        <h2>
+            Ready to Strengthen Your Cambridge Studies?
+        </h2>
+
+        <p>
+            Explore our available courses and find the right
+            learning support for your academic goals.
+        </p>
+
+        <a href="{% url 'public_cambridge_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-book-open"></i>
+            Explore Courses
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

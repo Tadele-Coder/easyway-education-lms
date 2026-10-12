@@ -1,0 +1,308 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+{{ subject.name }} Courses | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/public-subject-courses.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<section class="easyway-subject-courses-section">
+
+    <div class="container">
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <div class="easyway-subject-page-header text-center">
+
+            <span class="easyway-subject-label">
+                OUR COURSES
+            </span>
+
+            <h1>
+                {{ subject.name }}
+            </h1>
+
+            <p>
+                Explore {{ subject.name }} courses across
+                different curricula and learning levels.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             COURSES
+        ================================================== -->
+
+        {% if courses %}
+
+            {% regroup courses by curriculum_level.curriculum as curriculum_groups %}
+
+
+            {% for curriculum_group in curriculum_groups %}
+
+                <!-- =========================================
+                     CURRICULUM GROUP
+                ========================================== -->
+
+                <div class="easyway-curriculum-group">
+
+                    <!-- Curriculum heading with dividers -->
+
+                    <div class="easyway-curriculum-heading">
+
+                        <span class="easyway-curriculum-line"></span>
+
+                        <h2>
+                            {{ curriculum_group.grouper.name }}
+                        </h2>
+
+                        <span class="easyway-curriculum-line"></span>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         COURSES
+                    ====================================== -->
+
+                    <div class="row g-4">
+
+                        {% for course in curriculum_group.list %}
+
+                            <div class="col-md-6 col-lg-4">
+
+                                <div class="easyway-subject-course-card h-100">
+
+
+                                    <!-- Card top -->
+
+                                    <div class="easyway-subject-course-top">
+
+                                        <div class="easyway-subject-course-icon">
+
+                                            {% if subject.name|lower == "mathematics" %}
+
+                                                <i class="fa-solid fa-calculator"></i>
+
+                                            {% elif subject.name|lower == "english" %}
+
+                                                <i class="fa-solid fa-book"></i>
+
+                                            {% elif subject.name|lower == "physics" %}
+
+                                                <i class="fa-solid fa-atom"></i>
+
+                                            {% elif subject.name|lower == "chemistry" %}
+
+                                                <i class="fa-solid fa-flask"></i>
+
+                                            {% elif subject.name|lower == "biology" %}
+
+                                                <i class="fa-solid fa-dna"></i>
+
+                                            {% elif subject.name|lower == "computer science & ict" %}
+
+                                                <i class="fa-solid fa-laptop-code"></i>
+
+                                            {% else %}
+
+                                                <i class="fa-solid fa-graduation-cap"></i>
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <span class="easyway-subject-course-curriculum">
+
+                                            {{ curriculum_group.grouper.name }}
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <!-- Card body -->
+
+                                    <div class="easyway-subject-course-body">
+
+
+                                        <h3>
+                                            {{ course.title }}
+                                        </h3>
+
+
+                                        <!-- Level -->
+
+                                        {% if course.curriculum_level %}
+
+                                            <div class="easyway-subject-course-meta">
+
+                                                <i class="fa-solid fa-layer-group"></i>
+
+                                                <span>
+
+                                                    <strong>Level:</strong>
+
+                                                    {{ course.curriculum_level.name }}
+
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        <!-- Grade -->
+
+                                        {% if course.grade %}
+
+                                            <div class="easyway-subject-course-meta">
+
+                                                <i class="fa-solid fa-graduation-cap"></i>
+
+                                                <span>
+
+                                                    <strong>Grade:</strong>
+
+                                                    {{ course.grade.name }}
+
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        <!-- Duration -->
+
+                                        <div class="easyway-subject-course-meta">
+
+                                            <i class="fa-regular fa-clock"></i>
+
+                                            <span>
+
+                                                <strong>Duration:</strong>
+
+                                                {{ course.duration_weeks }}
+                                                week{{ course.duration_weeks|pluralize }}
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- Price -->
+
+                                        <div class="easyway-subject-course-price">
+
+                                            <span>
+                                                Price
+                                            </span>
+
+                                            {% if course.price > 0 %}
+
+                                                <strong>
+                                                    {{ course.price|floatformat:2 }} ETB
+                                                </strong>
+
+                                            {% else %}
+
+                                                <strong>
+                                                    Contact us
+                                                </strong>
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <!-- View Course -->
+
+                                        <div class="easyway-subject-course-action">
+
+                                            <a
+                                                href="{% url 'public_course_detail' course.id %}"
+                                                class="easyway-subject-course-btn"
+                                            >
+
+                                                <span>
+                                                    View Course
+                                                </span>
+
+                                                <i class="fa-solid fa-arrow-right"></i>
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <!-- =================================================
+                 NO COURSES
+            ================================================== -->
+
+            <div class="easyway-no-subject-courses text-center">
+
+                <div class="easyway-no-subject-icon">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <h4>
+                    No {{ subject.name }} courses available
+                </h4>
+
+                <p>
+                    Please check back later for available courses.
+                </p>
+
+                <a
+                    href="{% url 'public_courses' %}"
+                    class="easyway-subject-course-btn"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    <span>
+                        View All Courses
+                    </span>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

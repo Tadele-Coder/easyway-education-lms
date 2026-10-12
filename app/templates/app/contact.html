@@ -1,0 +1,521 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+Contact Us | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     CONTACT HERO
+========================================================= -->
+
+<section class="easyway-contact-hero">
+
+    <div class="container">
+
+        <div class="easyway-contact-hero-content">
+
+            <span class="easyway-contact-label">
+                GET IN TOUCH
+            </span>
+
+            <h1>
+                Contact <span>Easy Way</span>
+            </h1>
+
+            <p>
+                Whether you need information about our programs,
+                examination preparation, tutoring options, online
+                learning, or registration, we are here to help.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT OPTIONS
+========================================================= -->
+
+<section class="easyway-contact-page-section">
+
+    <div class="container">
+
+        <div class="easyway-contact-heading">
+
+            <span class="easyway-contact-section-label">
+                CONTACT US
+            </span>
+
+            <h2>
+                Choose the Way That Works Best for You
+            </h2>
+
+            <p>
+                Contact Easy Way Education Center using your preferred
+                communication method or register directly through our LMS.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- CALL -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a
+                    href="tel:+251911168881"
+                    class="easyway-contact-card"
+                >
+
+                    <div class="easyway-contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <h3>
+                        Call Us
+                    </h3>
+
+                    <p>
+                        Speak directly with Easy Way Education Center
+                        for information about our programs and services.
+                    </p>
+
+                    <strong>
+                        +251 911 168 881
+                    </strong>
+
+                    <span class="easyway-contact-card-link">
+                        Call Now
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- WHATSAPP -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a
+                    href="https://wa.me/251911168881"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="easyway-contact-card"
+                >
+
+                    <div class="easyway-contact-icon">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+
+                    <h3>
+                        WhatsApp
+                    </h3>
+
+                    <p>
+                        Send us a message on WhatsApp for quick questions,
+                        program information, and registration support.
+                    </p>
+
+                    <strong>
+                        +251 911 168 881
+                    </strong>
+
+                    <span class="easyway-contact-card-link">
+                        Message Us
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- TELEGRAM -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a
+                    href="https://t.me/easywayeducationcenter"
+                    class="easyway-contact-card"
+                >
+
+                    <div class="easyway-contact-icon">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+
+                    <h3>
+                        Telegram
+                    </h3>
+
+                    <p>
+                        Connect with Easy Way through Telegram for
+                        updates, communication, and learning information.
+                    </p>
+
+                    <strong>
+                        Telegram
+                    </strong>
+
+                    <span class="easyway-contact-card-link">
+                        Contact Us
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- REGISTER ONLINE -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a
+                    href="{% url 'student_register' %}"
+                    class="easyway-contact-card easyway-contact-register"
+                >
+
+                    <div class="easyway-contact-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <h3>
+                        Register Online
+                    </h3>
+
+                    <p>
+                        Create your student account and access our
+                        online learning system.
+                    </p>
+
+                    <strong>
+                        Student Registration
+                    </strong>
+
+                    <span class="easyway-contact-card-link">
+                        Register Now
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT INFORMATION
+========================================================= -->
+
+<section class="easyway-contact-page-section easyway-contact-light">
+
+    <div class="container">
+
+        <div class="row g-5 align-items-center">
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="col-lg-6">
+
+                <span class="easyway-contact-section-label">
+                    CONTACT INFORMATION
+                </span>
+
+                <h2>
+                    We Are Ready to Support You
+                </h2>
+
+                <p>
+                    If you have questions about international curricula,
+                    national curriculum support, examination preparation,
+                    tutoring, or online learning, please contact us.
+                </p>
+
+
+                <div class="easyway-contact-info-box">
+
+
+                    <!-- PHONE -->
+
+                    <div class="easyway-contact-info-item">
+
+                        <div class="easyway-contact-info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Phone
+                            </span>
+
+                            <a href="tel:+251911168881">
+                                +251 911 168 881
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="easyway-contact-info-item">
+
+                        <div class="easyway-contact-info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Email
+                            </span>
+
+                            <a href="mailto:info@easywayeducation.com">
+                                info@easywayeducation.com
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WHATSAPP -->
+
+                    <div class="easyway-contact-info-item">
+
+                        <div class="easyway-contact-info-icon">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                WhatsApp
+                            </span>
+
+                            <a
+                                href="https://wa.me/251911168881"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Message us on WhatsApp
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TELEGRAM -->
+
+                    <div class="easyway-contact-info-item">
+
+                        <div class="easyway-contact-info-icon">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Telegram
+                            </span>
+
+                            <a href="#">
+                                Connect with us on Telegram
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LEARNING OPTIONS -->
+
+            <div class="col-lg-6">
+
+                <div class="easyway-contact-heading text-lg-start mb-4">
+
+                    <span class="easyway-contact-section-label">
+                        LEARNING OPTIONS
+                    </span>
+
+                    <h2>
+                        Learn in the Way That Works Best for You
+                    </h2>
+
+                    <p>
+                        Easy Way Education Center provides flexible
+                        learning options designed around different
+                        student needs.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4">
+
+
+                    <!-- TRAINING CENTER -->
+
+                    <div class="col-md-4">
+
+                        <div class="easyway-contact-learning">
+
+                            <div class="easyway-contact-learning-icon">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+
+                            <h3>
+                                Training Center
+                            </h3>
+
+                            <p>
+                                Face-to-face academic support in a
+                                structured learning environment.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HOME TUTORING -->
+
+                    <div class="col-md-4">
+
+                        <div class="easyway-contact-learning">
+
+                            <div class="easyway-contact-learning-icon">
+                                <i class="fa-solid fa-house"></i>
+                            </div>
+
+                            <h3>
+                                Home Tutoring
+                            </h3>
+
+                            <p>
+                                Personalized academic support
+                                delivered at home.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ONLINE LEARNING -->
+
+                    <div class="col-md-4">
+
+                        <div class="easyway-contact-learning">
+
+                            <div class="easyway-contact-learning-icon">
+                                <i class="fa-solid fa-laptop"></i>
+                            </div>
+
+                            <h3>
+                                Online Learning
+                            </h3>
+
+                            <p>
+                                Flexible online lessons and recorded
+                                learning through our LMS.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FINAL CTA
+========================================================= -->
+
+<section class="easyway-contact-cta">
+
+    <div class="container">
+
+        <div class="easyway-contact-cta-content">
+
+            <span class="easyway-contact-section-label">
+                GET STARTED
+            </span>
+
+            <h2>
+                Ready to Take the Next Step?
+            </h2>
+
+            <p>
+                Contact Easy Way Education Center to learn more about
+                our programs, examination preparation, tutoring options,
+                and online learning. You can also register online and
+                begin your learning journey with us.
+            </p>
+
+
+            <div class="easyway-contact-cta-actions">
+
+                <a
+                    href="tel:+251911168881"
+                    class="easyway-contact-cta-phone"
+                >
+                    <i class="fa-solid fa-phone"></i>
+                    Call Us
+                </a>
+
+                <a
+                    href="{% url 'student_register' %}"
+                    class="easyway-contact-cta-register"
+                >
+                    <i class="fa-solid fa-user-plus"></i>
+                    Register Online
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+

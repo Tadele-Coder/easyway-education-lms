@@ -1,0 +1,231 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+
+{% block title %}
+    Student Login | Easy Way Education Center
+{% endblock %}
+
+
+{% block extra_css %}
+    <!-- Student Registration & Login CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/student-register-login.css' %}"
+    >
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-login-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8 col-lg-6 col-xl-5">
+
+                <div class="student-login-card">
+
+                    <div class="student-login-card-body">
+
+
+                        <!-- =================================================
+                             LOGIN HEADER
+                        ================================================== -->
+
+                        <div class="student-login-header">
+
+                            <div class="student-login-icon">
+
+                                <i class="fa-solid fa-right-to-bracket"></i>
+
+                            </div>
+
+                            <h2>
+                                Student Login
+                            </h2>
+
+                            <p>
+                                Login using your email, username, or phone
+                            </p>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             MESSAGES
+                        ================================================== -->
+
+                        {% if messages %}
+
+                            {% for message in messages %}
+
+                                <div class="student-login-message">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    <span>
+                                        {{ message }}
+                                    </span>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+
+                        <!-- =================================================
+                             LOGIN FORM
+                        ================================================== -->
+
+                        <form
+                            method="POST"
+                            class="student-login-form"
+                        >
+
+                            {% csrf_token %}
+
+
+                            <!-- FORM ERRORS -->
+
+                            {% if form.non_field_errors %}
+
+                                <div class="student-login-error">
+
+                                    {{ form.non_field_errors }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- IDENTIFIER -->
+
+                            <div class="student-login-field">
+
+                                <label
+                                    for="{{ form.identifier.id_for_label }}"
+                                >
+                                    Email, Username or Phone
+                                </label>
+
+                                {{ form.identifier }}
+
+                                {% if form.identifier.errors %}
+
+                                    <div class="student-login-field-error">
+
+                                        {% for error in form.identifier.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- PASSWORD -->
+
+                            <div class="student-login-field">
+
+                                <label
+                                    for="{{ form.password.id_for_label }}"
+                                >
+                                    Password
+                                </label>
+
+                                <div class="student-password-wrapper">
+
+                                    {{ form.password }}
+
+                                    <button
+                                        type="button"
+                                        class="student-password-toggle"
+                                        data-target="{{ form.password.id_for_label }}"
+                                        aria-label="Show password"
+                                    >
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+
+                                </div>
+
+                                {% if form.password.errors %}
+
+                                    <div class="student-login-field-error">
+
+                                        {% for error in form.password.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- FORGOT PASSWORD -->
+
+                            <div class="student-login-forgot">
+
+                                <a href="{% url 'password_reset' %}">
+                                    Forgot your password?
+                                </a>
+
+                            </div>
+
+
+                            <!-- LOGIN BUTTON -->
+
+                            <div class="student-login-submit">
+
+                                <button
+                                    type="submit"
+                                    class="student-login-button"
+                                >
+
+                                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                                    Login
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+
+                        <!-- =================================================
+                             REGISTER LINK
+                        ================================================== -->
+
+                        <div class="student-login-register">
+
+                            <span>
+                                Don't have an account?
+                            </span>
+
+                            <a href="{% url 'student_register' %}">
+                                Create an account
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

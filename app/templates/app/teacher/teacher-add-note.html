@@ -1,0 +1,142 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/teacher-course-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container teacher-course-page">
+
+    <div class="teacher-course-back">
+
+        <a href="{% url 'teacher_course_detail' course.id %}">
+            ← Back to Course
+        </a>
+
+    </div>
+
+
+    <div class="teacher-course-header">
+
+        <h1>
+            Add Teaching Contribution
+        </h1>
+
+        <p>
+            {{ lesson.title }}
+        </p>
+
+    </div>
+
+
+    <div class="teacher-course-section">
+
+        <h2>
+            Lesson Contribution
+        </h2>
+
+        <p class="teacher-course-section-subtitle">
+            Add an extra note, practice question,
+            recommended book, or teaching tip.
+        </p>
+
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+
+                <div class="alert alert-danger">
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="mb-3">
+
+                <label for="{{ form.contribution_type.id_for_label }}">
+                    Contribution Type
+                </label>
+
+                {{ form.contribution_type }}
+
+                {{ form.contribution_type.errors }}
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label for="{{ form.title.id_for_label }}">
+                    Title
+                </label>
+
+                {{ form.title }}
+
+                {{ form.title.errors }}
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label for="{{ form.content.id_for_label }}">
+                    Content
+                </label>
+
+                {{ form.content }}
+
+                {{ form.content.errors }}
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label for="{{ form.resource_url.id_for_label }}">
+                    Resource URL
+                </label>
+
+                {{ form.resource_url }}
+
+                {{ form.resource_url.errors }}
+
+                <small>
+                    Optional. Useful for recommended books
+                    or external resources.
+                </small>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success"
+                >
+                    Submit for Admin Approval
+                </button>
+
+                <a
+                    href="{% url 'teacher_course_detail' course.id %}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

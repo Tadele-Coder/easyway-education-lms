@@ -1,0 +1,372 @@
+/* =========================================================
+   STUDENT COURSES
+========================================================= */
+
+.student-courses-section {
+    padding: 70px 0;
+    background: #f7f9fb;
+    min-height: 70vh;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.student-courses-header {
+    margin-bottom: 40px;
+}
+
+.student-courses-label {
+    display: inline-block;
+    color: #159a96;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.student-courses-header h1 {
+    margin-bottom: 8px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #1f2d3d;
+}
+
+.student-courses-header p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   COURSE CARD
+========================================================= */
+
+.student-course-card {
+    height: 100%;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e8ecef;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.student-course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.student-course-card-body {
+    padding: 28px;
+}
+
+
+/* =========================================================
+   SUBJECT
+========================================================= */
+
+.student-course-subject {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e8f7f6;
+    color: #117d7a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.student-course-title {
+    margin-bottom: 20px;
+    color: #1f2d3d;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   COURSE INFO
+========================================================= */
+
+.student-course-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #5f6b76;
+    font-size: 14px;
+}
+
+.student-course-info i {
+    width: 18px;
+    color: #159a96;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.student-course-description {
+    margin-top: 20px;
+    margin-bottom: 24px;
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   COURSE ACTIONS
+========================================================= */
+
+.student-course-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   VIEW COURSE BUTTON
+========================================================= */
+
+.course-view-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    background: #159a96;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+}
+
+.course-view-button:hover {
+    background: #117d7a;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   LIVE CLASSES BUTTON
+========================================================= */
+
+.course-live-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #159a96;
+
+    border: 1px solid #159a96;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.course-live-button:hover {
+    background: #159a96;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.student-courses-empty {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 50px 30px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e8ecef;
+}
+
+.student-courses-empty-icon {
+    margin-bottom: 20px;
+    font-size: 45px;
+    color: #159a96;
+}
+
+.student-courses-empty h3 {
+    margin-bottom: 10px;
+    color: #1f2d3d;
+    font-weight: 700;
+}
+
+.student-courses-empty p {
+    margin: 0;
+    color: #6c757d;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .student-courses-section {
+        padding: 50px 0;
+    }
+
+    .student-courses-header h1 {
+        font-size: 30px;
+    }
+
+    .student-course-card-body {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================================
+BACK TO STUDENT HOME
+========================================================= */
+
+.student-courses-header-action {
+
+
+display: flex;
+
+align-items: center;
+
+justify-content: flex-end;
+
+flex-shrink: 0;
+
+
+}
+
+.student-courses-back-button {
+
+
+display: inline-flex;
+
+align-items: center;
+
+justify-content: center;
+
+gap: 8px;
+
+padding: 10px 15px;
+
+border: 1px solid #dfe5e8;
+
+border-radius: 9px;
+
+background: #ffffff;
+
+color: #1f2d3d;
+
+font-size: 13px;
+
+font-weight: 600;
+
+text-decoration: none;
+
+transition: all 0.2s ease;
+
+
+}
+
+.student-courses-back-button i {
+
+
+color: #159a96;
+
+
+}
+
+.student-courses-back-button:hover {
+
+
+border-color: #159a96;
+
+background: #e8f7f6;
+
+color: #117d7a;
+
+text-decoration: none;
+
+
+}
+
+.student-courses-back-button:hover i {
+
+
+color: #117d7a;
+
+
+}
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+
+.student-courses-header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+}
+
+
+.student-courses-header-action {
+
+    width: 100%;
+
+    justify-content: flex-start;
+
+}
+
+
+.student-courses-back-button {
+
+    width: 100%;
+
+}
+
+
+}

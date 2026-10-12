@@ -1,0 +1,783 @@
+/* =========================================================
+   EASY WAY CURRICULUM / PROGRAM PAGES
+   Pearson | Cambridge | IB | National | Exam Preparation
+========================================================= */
+
+
+/* =========================================================
+   PROGRAM HERO
+========================================================= */
+
+.easyway-program-hero {
+    padding: 90px 0;
+
+    background: linear-gradient(
+        135deg,
+        #159a96 0%,
+        #117d7a 100%
+    );
+
+    color: #ffffff;
+}
+
+.easyway-program-hero .container {
+    max-width: 900px;
+}
+
+.easyway-program-label {
+    display: inline-block;
+
+    margin-bottom: 15px;
+    padding: 7px 18px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.easyway-program-hero h1 {
+    margin-bottom: 20px;
+
+    font-size: 2.8rem;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.easyway-program-hero p {
+    max-width: 760px;
+
+    margin: 0 auto 30px;
+
+    color: rgba(255, 255, 255, 0.94);
+
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   PROGRAM BUTTON
+========================================================= */
+
+.easyway-program-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 12px 24px;
+
+    border: 2px solid #159a96;
+    border-radius: 8px;
+
+    background: #159a96;
+    color: #ffffff;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.easyway-program-btn:hover {
+    background: #117d7a;
+    border-color: #117d7a;
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(15, 76, 92, 0.16);
+}
+
+
+/* Hero Button */
+
+.easyway-program-hero .easyway-program-btn {
+    background: #ffffff;
+    border-color: #ffffff;
+
+    color: #117d7a;
+}
+
+.easyway-program-hero .easyway-program-btn:hover {
+    background: #f4fffe;
+    border-color: #f4fffe;
+
+    color: #117d7a;
+}
+
+
+/* =========================================================
+   GENERAL PROGRAM SECTIONS
+========================================================= */
+
+.easyway-program-section {
+    padding: 80px 0;
+
+    background: #ffffff;
+}
+
+.easyway-program-light {
+    background: #f6fbfb;
+}
+
+.easyway-program-content {
+    max-width: 850px;
+
+    margin: 0 auto;
+}
+
+.easyway-section-label {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    color: #159a96;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.easyway-program-section h2 {
+    margin-bottom: 18px;
+
+    color: #17324d;
+
+    font-size: 2.15rem;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.easyway-program-content p {
+    margin-bottom: 18px;
+
+    color: #5f6f7c;
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.easyway-section-intro {
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    color: #667784;
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   FEATURE CARDS
+========================================================= */
+
+.easyway-feature-card {
+    height: 100%;
+
+    padding: 32px 26px;
+
+    border: 1px solid #e3eeee;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    box-shadow: 0 5px 18px rgba(23, 50, 77, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.easyway-feature-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #b8dddd;
+
+    box-shadow: 0 12px 28px rgba(23, 50, 77, 0.10);
+}
+
+.easyway-feature-card h3 {
+    margin: 20px 0 12px;
+
+    color: #17324d;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.easyway-feature-card p {
+    margin-bottom: 0;
+
+    color: #687985;
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   PROGRAM ICON
+========================================================= */
+
+.easyway-program-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto;
+
+    border-radius: 14px;
+
+    background: #e8f7f6;
+    color: #159a96;
+
+    font-size: 1.35rem;
+}
+
+
+/* =========================================================
+   OFFER LIST
+========================================================= */
+
+.easyway-offer-list {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.easyway-offer-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    margin-bottom: 18px;
+}
+
+.easyway-offer-item:last-child {
+    margin-bottom: 0;
+}
+
+.easyway-offer-item i {
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+    color: #159a96;
+
+    font-size: 1rem;
+}
+
+.easyway-offer-item span {
+    color: #526572;
+
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   AUDIENCE CARDS
+========================================================= */
+
+.easyway-audience-card {
+    height: 100%;
+
+    padding: 30px 24px;
+
+    border: 1px solid #e2eeee;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    box-shadow: 0 4px 16px rgba(23, 50, 77, 0.05);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.easyway-audience-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #b9dedd;
+
+    box-shadow: 0 12px 26px rgba(23, 50, 77, 0.09);
+}
+
+.easyway-audience-card h3 {
+    margin: 18px 0 10px;
+
+    color: #17324d;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.easyway-audience-card p {
+    margin-bottom: 0;
+
+    color: #697b87;
+
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   BENEFIT CARDS
+========================================================= */
+
+.easyway-benefit-card {
+    height: 100%;
+
+    padding: 28px 22px;
+
+    border: 1px solid #e5eeee;
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    box-shadow: 0 4px 15px rgba(23, 50, 77, 0.04);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.easyway-benefit-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 24px rgba(23, 50, 77, 0.08);
+}
+
+.easyway-benefit-card h3 {
+    margin: 18px 0 10px;
+
+    color: #17324d;
+
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.easyway-benefit-card p {
+    margin-bottom: 0;
+
+    color: #6b7c87;
+
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   COURSE CARDS
+========================================================= */
+
+.easyway-course-card {
+    overflow: hidden;
+
+    height: 100%;
+
+    border: 1px solid #e2eeee;
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    box-shadow: 0 5px 18px rgba(23, 50, 77, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.easyway-course-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #b7dedd;
+
+    box-shadow: 0 14px 30px rgba(23, 50, 77, 0.10);
+}
+
+
+/* =========================================================
+   COURSE ICON
+========================================================= */
+
+.easyway-course-icon {
+    width: 100%;
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf8f7;
+    color: #159a96;
+
+    font-size: 2rem;
+}
+
+
+/* =========================================================
+   COURSE CARD BODY
+========================================================= */
+
+.easyway-course-card-body {
+    padding: 25px;
+}
+
+.easyway-course-subject {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: #159a96;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.easyway-course-card h3 {
+    min-height: 54px;
+
+    margin-bottom: 18px;
+
+    color: #17324d;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   COURSE META
+========================================================= */
+
+.easyway-course-meta {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    color: #657783;
+
+    font-size: 0.9rem;
+}
+
+.easyway-course-meta i {
+    width: 18px;
+
+    color: #159a96;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   COURSE PRICE
+========================================================= */
+
+.easyway-course-price {
+    margin-top: 18px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #edf2f2;
+
+    color: #117d7a;
+
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   COURSE CARD BUTTON
+========================================================= */
+
+.easyway-course-card .easyway-program-btn {
+    width: 100%;
+}
+
+
+/* =========================================================
+   SUBJECT GROUP
+========================================================= */
+
+.easyway-subject-group {
+    margin-bottom: 65px;
+}
+
+.easyway-subject-group:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   CENTERED SUBJECT HEADING
+========================================================= */
+
+.easyway-subject-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+/* Divider on both sides */
+
+.easyway-subject-heading::before,
+.easyway-subject-heading::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: #d8e8e7;
+}
+
+
+/* =========================================================
+   SUBJECT NAME
+========================================================= */
+
+.easyway-subject-heading h2 {
+    flex-shrink: 0;
+
+    margin: 0;
+
+    color: #17324d;
+
+    font-size: 1.55rem;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   PROGRAM CTA
+========================================================= */
+
+.easyway-program-cta {
+    padding: 75px 0;
+
+    background: #159a96;
+
+    color: #ffffff;
+
+    text-align: center;
+}
+
+.easyway-program-cta .container {
+    max-width: 850px;
+}
+
+.easyway-program-cta h2 {
+    margin-bottom: 15px;
+
+    color: #ffffff;
+
+    font-size: 2.05rem;
+    font-weight: 700;
+}
+
+.easyway-program-cta p {
+    max-width: 700px;
+
+    margin: 0 auto 28px;
+
+    color: rgba(255, 255, 255, 0.92);
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.easyway-program-cta .easyway-program-btn {
+    background: #ffffff;
+    border-color: #ffffff;
+
+    color: #117d7a;
+}
+
+.easyway-program-cta .easyway-program-btn:hover {
+    background: #f3fffe;
+    border-color: #f3fffe;
+
+    color: #117d7a;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .easyway-program-hero {
+        padding: 75px 0;
+    }
+
+    .easyway-program-hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .easyway-program-section {
+        padding: 65px 0;
+    }
+
+    .easyway-program-section h2 {
+        font-size: 1.9rem;
+    }
+
+    .easyway-program-cta {
+        padding: 65px 0;
+    }
+
+    .easyway-program-cta h2 {
+        font-size: 1.8rem;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .easyway-program-hero {
+        padding: 60px 20px;
+    }
+
+    .easyway-program-hero h1 {
+        font-size: 2rem;
+    }
+
+    .easyway-program-hero p {
+        font-size: 0.98rem;
+
+        line-height: 1.7;
+    }
+
+    .easyway-program-section {
+        padding: 55px 0;
+    }
+
+    .easyway-program-section h2 {
+        font-size: 1.7rem;
+    }
+
+    .easyway-section-intro {
+        font-size: 0.95rem;
+    }
+
+    .easyway-feature-card,
+    .easyway-audience-card,
+    .easyway-benefit-card {
+        padding: 26px 20px;
+    }
+
+    .easyway-course-card-body {
+        padding: 22px;
+    }
+
+    .easyway-course-card h3 {
+        min-height: auto;
+    }
+
+
+    /* Subject heading on mobile */
+
+    .easyway-subject-group {
+        margin-bottom: 50px;
+    }
+
+    .easyway-subject-heading {
+        gap: 12px;
+
+        margin-bottom: 22px;
+    }
+
+    .easyway-subject-heading h2 {
+        font-size: 1.3rem;
+    }
+
+
+    .easyway-program-cta {
+        padding: 55px 20px;
+    }
+
+    .easyway-program-cta h2 {
+        font-size: 1.65rem;
+    }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+    .easyway-program-hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .easyway-program-label {
+        font-size: 0.72rem;
+
+        padding: 6px 14px;
+    }
+
+    .easyway-program-btn {
+        width: 100%;
+    }
+
+    .easyway-program-hero .easyway-program-btn {
+        width: auto;
+    }
+
+}

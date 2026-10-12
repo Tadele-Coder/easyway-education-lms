@@ -1,0 +1,519 @@
+/* =========================================================
+   EASY WAY
+   PUBLIC SUBJECT COURSES
+========================================================= */
+
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+.easyway-subject-courses-section {
+    padding: 75px 0 90px;
+
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.easyway-subject-page-header {
+    max-width: 800px;
+
+    margin: 0 auto 65px;
+}
+
+.easyway-subject-label {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #159a96;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.easyway-subject-page-header h1 {
+    margin: 0;
+
+    color: #17324d;
+
+    font-size: 2.6rem;
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+.easyway-subject-page-header p {
+    max-width: 700px;
+
+    margin: 18px auto 0;
+
+    color: #687985;
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   CURRICULUM GROUP
+========================================================= */
+
+.easyway-curriculum-group {
+    margin-bottom: 75px;
+}
+
+.easyway-curriculum-group:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   CURRICULUM HEADING
+   Divider + Centered Curriculum Name + Divider
+========================================================= */
+
+.easyway-curriculum-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    margin-bottom: 32px;
+}
+
+
+/* Divider */
+
+.easyway-curriculum-line {
+    flex: 1;
+
+    height: 1px;
+
+    background: #d7e8e7;
+}
+
+
+/* Curriculum name */
+
+.easyway-curriculum-heading h2 {
+    flex-shrink: 0;
+
+    margin: 0;
+
+    color: #17324d;
+
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   COURSE CARD
+========================================================= */
+
+.easyway-subject-course-card {
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    border: 1px solid #e1eeee;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    box-shadow: 0 5px 18px rgba(23, 50, 77, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.easyway-subject-course-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #b5dedd;
+
+    box-shadow: 0 14px 30px rgba(23, 50, 77, 0.10);
+}
+
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.easyway-subject-course-top {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 20px 22px;
+
+    background: #eaf8f7;
+
+    border-bottom: 1px solid #e0eeee;
+}
+
+
+/* =========================================================
+   COURSE ICON
+========================================================= */
+
+.easyway-subject-course-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    color: #159a96;
+
+    font-size: 1.25rem;
+
+    box-shadow: 0 3px 10px rgba(23, 50, 77, 0.06);
+}
+
+
+/* =========================================================
+   CURRICULUM BADGE
+========================================================= */
+
+.easyway-subject-course-curriculum {
+    color: #117d7a;
+
+    font-size: 0.76rem;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   CARD BODY
+========================================================= */
+
+.easyway-subject-course-body {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 25px;
+}
+
+
+/* =========================================================
+   COURSE TITLE
+========================================================= */
+
+.easyway-subject-course-body h3 {
+    min-height: 58px;
+
+    margin: 0 0 20px;
+
+    color: #17324d;
+
+    font-size: 1.12rem;
+    font-weight: 700;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   COURSE META
+========================================================= */
+
+.easyway-subject-course-meta {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    color: #657783;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+}
+
+.easyway-subject-course-meta i {
+    width: 18px;
+
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    color: #159a96;
+
+    text-align: center;
+}
+
+.easyway-subject-course-meta strong {
+    color: #526572;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.easyway-subject-course-price {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: auto;
+    margin-bottom: 22px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #edf2f2;
+}
+
+.easyway-subject-course-price span {
+    color: #74848e;
+
+    font-size: 0.88rem;
+}
+
+.easyway-subject-course-price strong {
+    color: #117d7a;
+
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.easyway-subject-course-action {
+    margin-top: auto;
+}
+
+.easyway-subject-course-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 11px 18px;
+
+    border: 2px solid #159a96;
+
+    border-radius: 8px;
+
+    background: #159a96;
+
+    color: #ffffff;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.easyway-subject-course-btn:hover {
+    background: #117d7a;
+
+    border-color: #117d7a;
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(15, 76, 92, 0.14);
+}
+
+
+/* =========================================================
+   NO COURSES
+========================================================= */
+
+.easyway-no-subject-courses {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    padding: 60px 30px;
+
+    border: 1px solid #e2eeee;
+
+    border-radius: 15px;
+
+    background: #f8fcfc;
+}
+
+.easyway-no-subject-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 15px;
+
+    background: #e8f7f6;
+
+    color: #159a96;
+
+    font-size: 1.5rem;
+}
+
+.easyway-no-subject-courses h4 {
+    margin-bottom: 10px;
+
+    color: #17324d;
+
+    font-weight: 700;
+}
+
+.easyway-no-subject-courses p {
+    margin-bottom: 25px;
+
+    color: #6b7b85;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .easyway-subject-courses-section {
+        padding: 65px 0 75px;
+    }
+
+    .easyway-subject-page-header {
+        margin-bottom: 55px;
+    }
+
+    .easyway-subject-page-header h1 {
+        font-size: 2.3rem;
+    }
+
+    .easyway-curriculum-group {
+        margin-bottom: 60px;
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .easyway-subject-courses-section {
+        padding: 55px 0 65px;
+    }
+
+    .easyway-subject-page-header {
+        margin-bottom: 45px;
+    }
+
+    .easyway-subject-page-header h1 {
+        font-size: 2rem;
+    }
+
+    .easyway-subject-page-header p {
+        font-size: 0.95rem;
+    }
+
+
+    /* Curriculum heading */
+
+    .easyway-curriculum-heading {
+        gap: 12px;
+
+        margin-bottom: 25px;
+    }
+
+    .easyway-curriculum-heading h2 {
+        font-size: 1.25rem;
+    }
+
+
+    .easyway-curriculum-group {
+        margin-bottom: 50px;
+    }
+
+
+    .easyway-subject-course-body {
+        padding: 22px;
+    }
+
+    .easyway-subject-course-body h3 {
+        min-height: auto;
+    }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+    .easyway-subject-page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .easyway-subject-course-top {
+        padding: 18px;
+    }
+
+    .easyway-subject-course-curriculum {
+        font-size: 0.7rem;
+    }
+
+}

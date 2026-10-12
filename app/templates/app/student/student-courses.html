@@ -1,0 +1,342 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% load liveclass_tags %}
+
+{% block title %}
+My Courses | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+
+
+<!-- Course Page CSS -->
+<link
+    rel="stylesheet"
+    href="{% static 'css/course.css' %}">
+
+<!-- Live Class CSS -->
+<link
+    rel="stylesheet"
+    href="{% static 'css/liveclass.css' %}">
+
+
+{% endblock %}
+
+{% block content %}
+
+<section class="student-courses-section">
+
+
+<div class="container">
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <div class="student-courses-header">
+
+        <div>
+
+            <span class="student-courses-label">
+                LEARNING
+            </span>
+
+            <h1>
+                My Courses
+            </h1>
+
+            <p>
+                Welcome, {{ student.user.first_name }}.
+                Continue learning with your enrolled courses.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             BACK TO STUDENT HOME
+        ================================================== -->
+
+        <div class="student-courses-header-action">
+
+            <a
+                href="{% url 'student_home' %}"
+                class="student-courses-back-button"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Student Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         COURSES
+    ====================================================== -->
+
+    {% if courses %}
+
+        <div class="row g-4">
+
+            {% for course in courses %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="student-course-card">
+
+                        <div class="student-course-card-body">
+
+
+                            <!-- =================================================
+                                 SUBJECT
+                            ================================================== -->
+
+                            <div class="student-course-subject">
+
+                                {{ course.subject.name }}
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 COURSE TITLE
+                            ================================================== -->
+
+                            <h3 class="student-course-title">
+
+                                {{ course.title }}
+
+                            </h3>
+
+
+                            <!-- =================================================
+                                 GRADE
+                            ================================================== -->
+
+                            <div class="student-course-info">
+
+                                <i class="fa-solid fa-graduation-cap"></i>
+
+                                <span>
+                                    {{ course.grade.name }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 DURATION
+                            ================================================== -->
+
+                            <div class="student-course-info">
+
+                                <i class="fa-regular fa-clock"></i>
+
+                                <span>
+                                    {{ course.duration_weeks }} weeks
+                                </span>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 DESCRIPTION
+                            ================================================== -->
+
+                            {% if course.description %}
+
+                                <p class="student-course-description">
+
+                                    {{ course.description|truncatewords:20 }}
+
+                                </p>
+
+                            {% endif %}
+
+
+                            <!-- =================================================
+                                 LIVE CLASS STATUS
+                            ================================================== -->
+
+                            {% with live_info=course_live_classes|get_item:course.id %}
+
+                                {% if live_info %}
+
+                                    <div
+                                        class="student-course-live-status"
+                                        data-start="{{ live_info.live_class.scheduled_start|date:'c' }}"
+                                        data-end="{{ live_info.live_class.scheduled_end|date:'c' }}"
+                                        data-server-now="{{ now|date:'c' }}"
+                                    >
+
+
+                                        <!-- =================================
+                                             LIVE NOW
+                                        ================================== -->
+
+                                        {% if live_info.status == 'live' %}
+
+                                            <div class="student-course-live-now">
+
+                                                <!-- Live indicator -->
+
+                                                <span
+                                                    class="student-course-live-dot"
+                                                ></span>
+
+
+                                                <!-- Live class information -->
+
+                                                <div>
+
+                                                    <strong>
+                                                        LIVE NOW
+                                                    </strong>
+
+                                                    <span>
+                                                        {{ live_info.live_class.title }}
+                                                    </span>
+
+                                                </div>
+
+
+                                                <!-- Join button -->
+
+                                                {% if live_info.live_class.meeting_url %}
+
+                                                    <a
+                                                        href="{% url 'join_live_class' live_info.live_class.id %}"
+                                                        class="student-course-live-join"
+                                                    >
+
+                                                        <i
+                                                            class="fa-solid fa-video"
+                                                        ></i>
+
+                                                        Join
+
+                                                    </a>
+
+                                                {% endif %}
+
+                                            </div>
+
+
+                                        <!-- =================================
+                                             UPCOMING LIVE CLASS
+                                        ================================== -->
+
+                                        {% elif live_info.status == 'upcoming' %}
+
+                                            <div class="student-course-live-upcoming">
+
+                                                <i
+                                                    class="fa-regular fa-clock"
+                                                ></i>
+
+
+                                                <div>
+
+                                                    <strong>
+                                                        Upcoming Live Class
+                                                    </strong>
+
+                                                    <span>
+                                                        {{ live_info.live_class.title }}
+                                                    </span>
+
+                                                    <small>
+                                                        {{ live_info.live_class.scheduled_start|date:"M d, Y - g:i A" }}
+                                                    </small>
+
+                                                </div>
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                {% endif %}
+
+                            {% endwith %}
+
+
+                            <!-- =================================================
+                                 COURSE ACTION
+                            ================================================== -->
+
+                            <div class="student-course-actions">
+
+                                <a
+                                    href="{% url 'student_course_detail' course.id %}"
+                                    class="course-view-button"
+                                >
+
+                                    <i
+                                        class="fa-solid fa-book-open"
+                                    ></i>
+
+                                    View Course
+
+                                </a>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- =================================================
+             NO COURSES
+        ================================================== -->
+
+        <div class="student-courses-empty">
+
+            <div class="student-courses-empty-icon">
+
+                <i
+                    class="fa-solid fa-book-open"
+                ></i>
+
+            </div>
+
+
+            <h3>
+                No Courses Yet
+            </h3>
+
+
+            <p>
+                You don't have access to any courses yet.
+                Please contact Easy Way Education Center
+                for course enrollment.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+</div>
+
+
+</section>
+
+{% endblock %}

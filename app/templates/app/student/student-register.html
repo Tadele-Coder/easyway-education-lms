@@ -1,0 +1,472 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+
+{% block title %}
+    Student Registration | Easy Way Education Center
+{% endblock %}
+
+
+{% block extra_css %}
+    <!-- Student Registration & Login CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'css/student-register-login.css' %}"
+    >
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-register-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-10 col-lg-8 col-xl-7">
+
+                <div class="student-register-card">
+
+                    <div class="student-register-card-body">
+
+                        <!-- =================================================
+                             HEADER
+                        ================================================== -->
+
+                        <div class="student-register-header text-center">
+
+                            <div class="student-register-icon">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+
+                            <h2>
+                                Student Registration
+                            </h2>
+
+                            <p>
+                                Create your Easy Way Education Center account
+                            </p>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             REGISTRATION FORM
+                        ================================================== -->
+
+                        <form
+                            method="POST"
+                            action="{% url 'student_register' %}"
+                            class="student-register-form"
+                        >
+
+                            {% csrf_token %}
+
+
+                            <!-- =================================================
+                                 GENERAL FORM ERRORS
+                            ================================================== -->
+
+                            {% if form.non_field_errors %}
+
+                                <div class="student-form-alert">
+
+                                    {{ form.non_field_errors }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- =================================================
+                                 PERSONAL INFORMATION
+                            ================================================== -->
+
+                            <div class="registration-group">
+
+                                <div class="registration-group-title">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    <span>Personal Information</span>
+
+                                </div>
+
+
+                                <div class="row">
+
+                                    <!-- FIRST NAME -->
+
+                                    <div class="col-md-6">
+
+                                        <div class="student-form-field">
+
+                                            <label
+                                                for="{{ form.first_name.id_for_label }}"
+                                            >
+                                                First Name
+                                            </label>
+
+                                            {{ form.first_name }}
+
+                                            {% if form.first_name.errors %}
+
+                                                <div class="student-form-error">
+
+                                                    {% for error in form.first_name.errors %}
+                                                        <div>{{ error }}</div>
+                                                    {% endfor %}
+
+                                                </div>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- LAST NAME -->
+
+                                    <div class="col-md-6">
+
+                                        <div class="student-form-field">
+
+                                            <label
+                                                for="{{ form.last_name.id_for_label }}"
+                                            >
+                                                Last Name
+                                            </label>
+
+                                            {{ form.last_name }}
+
+                                            {% if form.last_name.errors %}
+
+                                                <div class="student-form-error">
+
+                                                    {% for error in form.last_name.errors %}
+                                                        <div>{{ error }}</div>
+                                                    {% endfor %}
+
+                                                </div>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 ACCOUNT INFORMATION
+                            ================================================== -->
+
+                            <div class="registration-group">
+
+                                <div class="registration-group-title">
+
+                                    <i class="fa-solid fa-id-card"></i>
+
+                                    <span>Account Information</span>
+
+                                </div>
+
+
+                                <!-- USERNAME -->
+
+                                <div class="student-form-field">
+
+                                    <label
+                                        for="{{ form.username.id_for_label }}"
+                                    >
+                                        Username
+                                    </label>
+
+                                    {{ form.username }}
+
+                                    {% if form.username.errors %}
+
+                                        <div class="student-form-error">
+
+                                            {% for error in form.username.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- EMAIL -->
+
+                                <div class="student-form-field">
+
+                                    <label
+                                        for="{{ form.email.id_for_label }}"
+                                    >
+                                        Email Address
+                                    </label>
+
+                                    {{ form.email }}
+
+                                    {% if form.email.errors %}
+
+                                        <div class="student-form-error">
+
+                                            {% for error in form.email.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 CONTACT INFORMATION
+                            ================================================== -->
+
+                            <div class="registration-group">
+
+                                <div class="registration-group-title">
+
+                                    <i class="fa-solid fa-phone"></i>
+
+                                    <span>Contact Information</span>
+
+                                </div>
+
+
+                                <!-- PHONE -->
+
+                                <div class="student-form-field">
+
+                                    <label
+                                        for="{{ form.phone.id_for_label }}"
+                                    >
+                                        Phone Number
+                                    </label>
+
+                                    {{ form.phone }}
+
+                                    {% if form.phone.errors %}
+
+                                        <div class="student-form-error">
+
+                                            {% for error in form.phone.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 ACADEMIC INFORMATION
+                            ================================================== -->
+
+                            <div class="registration-group">
+
+                                <div class="registration-group-title">
+
+                                    <i class="fa-solid fa-graduation-cap"></i>
+
+                                    <span>Academic Information</span>
+
+                                </div>
+
+
+                                <!-- GRADE -->
+
+                                <div class="student-form-field">
+
+                                    <label
+                                        for="{{ form.grade.id_for_label }}"
+                                    >
+                                        Grade
+                                    </label>
+
+                                    {{ form.grade }}
+
+                                    {% if form.grade.errors %}
+
+                                        <div class="student-form-error">
+
+                                            {% for error in form.grade.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 SECURITY
+                            ================================================== -->
+
+                            <div class="registration-group">
+
+                                <div class="registration-group-title">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                    <span>Security</span>
+
+                                </div>
+
+
+                                <!-- PASSWORD -->
+
+                                <div class="student-form-field">
+
+                                    <label
+                                        for="{{ form.password1.id_for_label }}"
+                                    >
+                                        Password
+                                    </label>
+
+                                    <div class="student-password-wrapper">
+
+                                        {{ form.password1 }}
+
+                                        <button
+                                            type="button"
+                                            class="student-password-toggle"
+                                            data-target="{{ form.password1.id_for_label }}"
+                                            aria-label="Show password"
+                                        >
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                    </div>
+
+                                    {% if form.password1.errors %}
+
+                                        <div class="student-form-error">
+
+                                            {% for error in form.password1.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- CONFIRM PASSWORD -->
+
+                                <div class="student-form-field">
+
+                                    <label
+                                        for="{{ form.password2.id_for_label }}"
+                                    >
+                                        Confirm Password
+                                    </label>
+
+                                    <div class="student-password-wrapper">
+
+                                        {{ form.password2 }}
+
+                                        <button
+                                            type="button"
+                                            class="student-password-toggle"
+                                            data-target="{{ form.password2.id_for_label }}"
+                                            aria-label="Show password"
+                                        >
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                    </div>
+
+                                    {% if form.password2.errors %}
+
+                                        <div class="student-form-error">
+
+                                            {% for error in form.password2.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =================================================
+                                 SUBMIT
+                            ================================================== -->
+
+                            <div class="student-register-submit">
+
+                                <button
+                                    type="submit"
+                                    class="student-register-button"
+                                >
+
+                                    <i class="fa-solid fa-user-plus"></i>
+
+                                    Create Student Account
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+
+                        <!-- =================================================
+                             LOGIN
+                        ================================================== -->
+
+                        <div class="student-register-login">
+
+                            <span>
+                                Already have an account?
+                            </span>
+
+                            <a href="{% url 'student_login' %}">
+                                Login
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,276 @@
+/* =========================================================
+   NOTIFICATION ALERT
+   Easy Way Education Center
+   ========================================================= */
+
+.notification-alert {
+
+    position: relative;
+
+    width: 100%;
+
+    z-index: 1050;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 16px 22px;
+
+    background: #f0f9f8;
+
+    border-bottom: 3px solid #159a96;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+    animation: notification-slide-down 0.4s ease-out;
+}
+
+
+/* =========================================================
+   NOTIFICATION ICON
+   ========================================================= */
+
+.notification-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #d9f2f0;
+
+    color: #117d7a;
+
+    font-size: 22px;
+
+    animation: notification-bell-blink 1.2s infinite;
+}
+
+
+/* =========================================================
+   NOTIFICATION CONTENT
+   ========================================================= */
+
+.notification-content {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.notification-title {
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    color: #117d7a;
+
+    margin-bottom: 4px;
+}
+
+
+.notification-message {
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #344054;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   VIEW DETAILS
+   ========================================================= */
+
+.notification-link {
+
+    display: inline-block;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #159a96;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+
+.notification-link:hover {
+
+    color: #117d7a;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.notification-close {
+
+    width: 38px;
+
+    height: 38px;
+
+    min-width: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #667085;
+
+    font-size: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.notification-close:hover {
+
+    background: #d9f2f0;
+
+    color: #117d7a;
+}
+
+
+/* =========================================================
+   SLIDE DOWN ANIMATION
+   ========================================================= */
+
+@keyframes notification-slide-down {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================================
+   BLINKING BELL
+   ========================================================= */
+
+@keyframes notification-bell-blink {
+
+    0%,
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        opacity: 0.45;
+
+        transform: scale(1.08);
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 576px) {
+
+    .notification-alert {
+
+        gap: 12px;
+
+        padding: 14px 15px;
+
+    }
+
+
+    .notification-icon {
+
+        width: 42px;
+
+        height: 42px;
+
+        min-width: 42px;
+
+        font-size: 18px;
+
+    }
+
+
+    .notification-title {
+
+        font-size: 15px;
+
+    }
+
+
+    .notification-message {
+
+        font-size: 13px;
+
+    }
+
+
+    .notification-close {
+
+        width: 34px;
+
+        height: 34px;
+
+        min-width: 34px;
+
+        font-size: 16px;
+
+    }
+
+}
+

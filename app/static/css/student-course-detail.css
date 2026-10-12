@@ -1,0 +1,316 @@
+/* =========================================================
+   EASY WAY EDUCATION CENTER
+   STUDENT COURSE DETAIL
+========================================================= */
+
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+.student-course-detail-section {
+    min-height: 70vh;
+    padding: 60px 0 80px;
+    background: #f7f9fb;
+}
+
+
+/* =========================================================
+   COURSE HEADER
+========================================================= */
+
+.student-course-detail-header {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.student-course-detail-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #e5f6f5;
+    color: #159a96;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.student-course-detail-header h1 {
+    margin: 0;
+    color: #1f2933;
+    font-size: 36px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.student-course-detail-description {
+    margin-top: 18px;
+    color: #667085;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.student-course-detail-description p {
+    margin: 0 0 10px;
+}
+
+.student-course-detail-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   COURSE INFORMATION
+========================================================= */
+
+.student-course-detail-info {
+    max-width: 900px;
+    margin: 0 auto 35px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.student-course-detail-info h2 {
+    margin: 0 0 25px;
+    color: #1f2933;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.student-course-detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.student-course-detail-info-item {
+    padding: 20px;
+    background: #f8fafb;
+    border: 1px solid #edf0f2;
+    border-radius: 10px;
+}
+
+.student-course-detail-info-item span {
+    display: block;
+    margin-bottom: 8px;
+    color: #667085;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.student-course-detail-info-item strong {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #1f2933;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.student-course-detail-info-item i {
+    color: #159a96;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   PAYMENT REQUIRED
+========================================================= */
+
+.student-course-payment-required {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    padding: 40px 30px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.student-course-payment-required-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+    background: #e8f7f6;
+    color: #159a96;
+    font-size: 25px;
+}
+
+.student-course-payment-required h2 {
+    margin: 0 0 12px;
+    color: #1f2933;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.student-course-payment-required p {
+    max-width: 560px;
+    margin: 0 auto 25px;
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   PAYMENT BUTTON
+========================================================= */
+
+.student-course-payment-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 24px;
+
+    border-radius: 7px;
+    background: #159a96;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.student-course-payment-button:hover {
+    background: #117d7a;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   BACK TO MY COURSES
+========================================================= */
+
+.student-course-back {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.student-course-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    border: 1px solid #d9e1e5;
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #475467;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.student-course-back-button:hover {
+    background: #159a96;
+    border-color: #159a96;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .student-course-detail-section {
+        padding: 45px 0 60px;
+    }
+
+    .student-course-detail-header {
+        margin-bottom: 30px;
+    }
+
+    .student-course-detail-header h1 {
+        font-size: 28px;
+    }
+
+    .student-course-detail-description {
+        font-size: 15px;
+    }
+
+    .student-course-detail-info {
+        padding: 25px 20px;
+    }
+
+    .student-course-detail-info h2 {
+        font-size: 21px;
+    }
+
+    .student-course-detail-info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .student-course-payment-required {
+        padding: 35px 20px;
+    }
+
+    .student-course-payment-required h2 {
+        font-size: 23px;
+    }
+
+    .student-course-back {
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .student-course-detail-section {
+        padding: 35px 0 50px;
+    }
+
+    .student-course-detail-header h1 {
+        font-size: 24px;
+    }
+
+    .student-course-detail-info {
+        padding: 20px 15px;
+    }
+
+    .student-course-detail-info-item {
+        padding: 16px;
+    }
+
+    .student-course-payment-required {
+        padding: 30px 18px;
+    }
+
+    .student-course-payment-button {
+        width: 100%;
+    }
+
+    .student-course-back-button {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,178 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/teacher-course-detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container teacher-course-page">
+
+
+<!-- ================================================= -->
+<!-- BACK -->
+<!-- ================================================= -->
+
+<div class="teacher-course-back">
+
+    <a href="{% url 'teacher_course_detail' course.id %}">
+        ← Back to Course
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- PAGE HEADER -->
+<!-- ================================================= -->
+
+<div class="teacher-course-header">
+
+    <h1>
+        Add New Unit
+    </h1>
+
+    <p>
+        {{ course.title }}
+    </p>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FORM SECTION -->
+<!-- ================================================= -->
+
+<div class="teacher-course-section">
+
+    <h2>
+        Unit Information
+    </h2>
+
+    <p class="teacher-course-section-subtitle">
+        Create a new unit for this course
+    </p>
+
+
+    <form method="post" class="teacher-form">
+
+        {% csrf_token %}
+
+
+        {% if form.non_field_errors %}
+
+            <div class="teacher-form-errors">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ========================================= -->
+        <!-- TITLE -->
+        <!-- ========================================= -->
+
+        <div class="teacher-form-group">
+
+            <label for="{{ form.title.id_for_label }}">
+                Unit Title
+            </label>
+
+            {{ form.title }}
+
+            {% if form.title.errors %}
+
+                <div class="teacher-field-error">
+                    {{ form.title.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- DESCRIPTION -->
+        <!-- ========================================= -->
+
+        <div class="teacher-form-group">
+
+            <label for="{{ form.description.id_for_label }}">
+                Description
+            </label>
+
+            {{ form.description }}
+
+            {% if form.description.errors %}
+
+                <div class="teacher-field-error">
+                    {{ form.description.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- ORDER -->
+        <!-- ========================================= -->
+
+        <div class="teacher-form-group">
+
+            <label for="{{ form.order.id_for_label }}">
+                Unit Number
+            </label>
+
+            {{ form.order }}
+
+            {% if form.order.errors %}
+
+                <div class="teacher-field-error">
+                    {{ form.order.errors }}
+                </div>
+
+            {% endif %}
+
+            <small class="teacher-form-help">
+                This determines the order in which units appear.
+            </small>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- BUTTONS -->
+        <!-- ========================================= -->
+
+        <div class="teacher-form-actions">
+
+            <a
+                href="{% url 'teacher_course_detail' course.id %}"
+                class="teacher-btn teacher-btn-secondary"
+            >
+                Cancel
+            </a>
+
+
+            <button
+                type="submit"
+                class="teacher-btn teacher-btn-primary"
+            >
+                Add Unit
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</div>
+
+{% endblock %}

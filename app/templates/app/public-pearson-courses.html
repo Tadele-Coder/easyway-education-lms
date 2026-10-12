@@ -1,0 +1,570 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+Pearson Courses | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     PEARSON COURSES HERO
+========================================================= -->
+
+<section class="easyway-program-hero">
+
+    <div class="container text-center">
+
+        <span class="easyway-program-label">
+            PEARSON CURRICULUM
+        </span>
+
+        <h1>
+            Pearson Courses
+        </h1>
+
+        <p>
+            Explore our Pearson courses across different subjects
+            and learning levels, from Year 6 through advanced
+            academic levels.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PEARSON COURSES
+========================================================= -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                OUR PEARSON COURSES
+            </span>
+
+            <h2>
+                Explore Pearson Learning
+            </h2>
+
+            <p class="easyway-section-intro">
+                Choose a subject and explore available Pearson
+                courses organized by learning level.
+            </p>
+
+        </div>
+
+
+        {% if courses %}
+
+            {% regroup courses by subject as subject_groups %}
+
+            {% for subject_group in subject_groups %}
+
+                <!-- SUBJECT HEADING -->
+
+                <div class="easyway-subject-group">
+
+                    <div class="easyway-subject-heading">
+
+                        <h2>
+                            {{ subject_group.grouper.name }}
+                        </h2>
+
+                    </div>
+
+
+                    <!-- COURSE CARDS -->
+
+                    <div class="row g-4">
+
+                        {% for course in subject_group.list %}
+
+                            <div class="col-md-6 col-lg-4">
+
+                                <div class="easyway-course-card h-100">
+
+
+                                    <!-- COURSE ICON -->
+
+                                    <div class="easyway-course-icon">
+
+                                        {% if course.subject.name|lower == "mathematics" %}
+
+                                            <i class="fa-solid fa-calculator"></i>
+
+                                        {% elif course.subject.name|lower == "english" %}
+
+                                            <i class="fa-solid fa-book"></i>
+
+                                        {% elif course.subject.name|lower == "physics" %}
+
+                                            <i class="fa-solid fa-atom"></i>
+
+                                        {% elif course.subject.name|lower == "chemistry" %}
+
+                                            <i class="fa-solid fa-flask"></i>
+
+                                        {% elif course.subject.name|lower == "biology" %}
+
+                                            <i class="fa-solid fa-dna"></i>
+
+                                        {% elif course.subject.name|lower == "computer science & ict" %}
+
+                                            <i class="fa-solid fa-laptop-code"></i>
+
+                                        {% else %}
+
+                                            <i class="fa-solid fa-graduation-cap"></i>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <!-- COURSE BODY -->
+
+                                    <div class="easyway-course-card-body">
+
+
+                                        <span class="easyway-course-subject">
+
+                                            {{ course.subject.name }}
+
+                                        </span>
+
+
+                                        <h3>
+
+                                            {{ course.title }}
+
+                                        </h3>
+
+
+                                        {% if course.curriculum_level %}
+
+                                            <div class="easyway-course-meta">
+
+                                                <i class="fa-solid fa-layer-group"></i>
+
+                                                <span>
+                                                    {{ course.curriculum_level.name }}
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        {% if course.grade %}
+
+                                            <div class="easyway-course-meta">
+
+                                                <i class="fa-solid fa-school"></i>
+
+                                                <span>
+                                                    {{ course.grade.name }}
+                                                </span>
+
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        <div class="easyway-course-meta">
+
+                                            <i class="fa-regular fa-clock"></i>
+
+                                            <span>
+
+                                                {{ course.duration_weeks }}
+                                                week{{ course.duration_weeks|pluralize }}
+
+                                            </span>
+
+                                        </div>
+
+
+                                        <!-- PRICE -->
+
+                                        <div class="easyway-course-price">
+
+                                            {% if course.price > 0 %}
+
+                                                {{ course.price|floatformat:2 }} ETB
+
+                                            {% else %}
+
+                                                Contact us
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <!-- VIEW COURSE -->
+
+                                        <div class="mt-4">
+
+                                            <a
+                                                href="{% url 'public_course_detail' course.id %}"
+                                                class="easyway-program-btn w-100 text-center"
+                                            >
+
+                                                <i class="fa-solid fa-eye"></i>
+
+                                                View Course
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <!-- NO COURSES -->
+
+            <div class="text-center py-5">
+
+                <div class="easyway-program-icon mb-3">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+                <h3>
+                    Pearson Courses Coming Soon
+                </h3>
+
+                <p class="text-muted">
+
+                    We are currently preparing Pearson courses.
+                    Please check back soon for available
+                    subjects and learning levels.
+
+                </p>
+
+                <a
+                    href="{% url 'contact' %}"
+                    class="easyway-program-btn"
+                >
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    Contact Us
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PEARSON LEARNING LEVELS
+========================================================= -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                PEARSON PATHWAY
+            </span>
+
+            <h2>
+                Pearson Learning Levels
+            </h2>
+
+            <p class="easyway-section-intro">
+
+                Our Pearson learning pathway supports students
+                across different academic levels.
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- YEAR 6 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-6"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 6
+                    </h3>
+
+                    <p>
+                        Foundation-level Pearson learning
+                        across core academic subjects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- YEAR 7 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-7"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 7
+                    </h3>
+
+                    <p>
+                        Structured academic learning and
+                        subject development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- YEAR 8 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-8"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 8
+                    </h3>
+
+                    <p>
+                        Developing subject knowledge,
+                        skills and academic confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- YEAR 9 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-9"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 9
+                    </h3>
+
+                    <p>
+                        Preparation for more advanced
+                        Pearson academic study.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- YEAR 10 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-1"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 10
+                    </h3>
+
+                    <p>
+                        Advanced subject learning and
+                        academic preparation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- YEAR 11 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-1"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 11
+                    </h3>
+
+                    <p>
+                        Pearson academic and examination
+                        preparation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- YEAR 12 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-1"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 12
+                    </h3>
+
+                    <p>
+                        Advanced academic study and
+                        examination preparation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- YEAR 13 -->
+
+            <div class="col-sm-6 col-lg-3">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+
+                        <i class="fa-solid fa-1"></i>
+
+                    </div>
+
+                    <h3>
+                        Year 13
+                    </h3>
+
+                    <p>
+                        Advanced Pearson study and
+                        preparation for further education.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="easyway-program-cta">
+
+    <div class="container text-center">
+
+        <h2>
+            Start Your Pearson Learning Journey
+        </h2>
+
+        <p>
+
+            Explore our Pearson courses and choose the
+            subject and learning level that matches
+            your academic needs.
+
+        </p>
+
+        <a
+            href="{% url 'contact' %}"
+            class="easyway-program-btn"
+        >
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+            Contact Easy Way
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

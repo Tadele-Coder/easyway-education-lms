@@ -1,0 +1,1116 @@
+/* =========================================================
+   EASY WAY EDUCATION CENTER
+   STUDENT LEARNING AREA
+========================================================= */
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.student-home-section {
+    min-height: 70vh;
+    padding: 60px 0 80px;
+    background: #f7f9fb;
+}
+
+
+/* =========================================================
+   STUDENT HEADER
+========================================================= */
+
+.student-home-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto 45px;
+}
+
+.student-home-header {
+    max-width: 800px;
+}
+
+.student-home-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+
+    border-radius: 20px;
+
+    background: #e5f6f5;
+    color: #159a96;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.student-home-header h1 {
+    margin: 0 0 10px;
+
+    color: #1f2933;
+    font-size: 36px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.student-home-header p {
+    max-width: 700px;
+    margin: 0 0 18px;
+
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   STUDENT GRADE
+========================================================= */
+
+.student-home-grade {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    border: 1px solid #dceeed;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #475467;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.student-home-grade i {
+    color: #159a96;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.student-home-logout {
+    flex-shrink: 0;
+}
+
+.student-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 17px;
+
+    border: 1px solid #d9e1e5;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #475467;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.student-logout-button:hover {
+    background: #159a96;
+    border-color: #159a96;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   GENERAL STUDENT HOME CARD
+========================================================= */
+
+.student-home-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto 40px;
+    padding: 30px 35px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================================
+   HOME CARD ICON
+========================================================= */
+
+.student-home-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 12px;
+
+    background: #e8f7f6;
+    color: #159a96;
+
+    font-size: 23px;
+}
+
+
+/* =========================================================
+   HOME CARD CONTENT
+========================================================= */
+
+.student-home-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-card-label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #159a96;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.student-home-card-content h2 {
+    margin: 0 0 7px;
+
+    color: #1f2933;
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.student-home-card-content p {
+    margin: 0;
+
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.student-home-card-content strong {
+    color: #1f2933;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   HOME CARD ACTION
+========================================================= */
+
+.student-home-card-action {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   MAIN BUTTON
+========================================================= */
+
+.student-home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 44px;
+    padding: 11px 20px;
+
+    border: 1px solid #159a96;
+    border-radius: 8px;
+
+    background: #159a96;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.student-home-button:hover {
+    background: #117d7a;
+    border-color: #117d7a;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(17, 125, 122, 0.15);
+}
+
+
+/* =========================================================
+   STUDENT COURSES / LIVE CLASSES SECTION
+========================================================= */
+
+.student-home-courses {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto 45px;
+}
+
+.student-home-courses-header {
+    margin-bottom: 28px;
+}
+
+.student-home-courses-header h2 {
+    margin: 0 0 8px;
+
+    color: #1f2933;
+    font-size: 28px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.student-home-courses-header p {
+    margin: 0;
+
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.student-home-courses-header strong {
+    color: #1f2933;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   STUDENT HOME COURSE CARD
+========================================================= */
+
+.student-home-courses .student-course-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    min-height: 390px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.student-home-courses .student-course-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+
+/* =========================================================
+   COURSE CARD ICON
+========================================================= */
+
+.student-home-courses .student-course-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    margin: 25px 25px 0;
+
+    border-radius: 11px;
+
+    background: #e8f7f6;
+    color: #159a96;
+
+    font-size: 21px;
+}
+
+
+/* =========================================================
+   COURSE CARD CONTENT
+========================================================= */
+
+.student-home-courses .student-course-card-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 20px 25px 0;
+}
+
+.student-course-card-subject {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #159a96;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.student-home-courses .student-course-card-content h3 {
+    margin: 0 0 10px;
+
+    color: #1f2933;
+    font-size: 19px;
+    line-height: 1.45;
+    font-weight: 700;
+}
+
+.student-home-courses .student-course-card-content p {
+    margin: 0 0 16px;
+
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   COURSE CARD META
+========================================================= */
+
+.student-home-courses .student-course-card-meta {
+    margin-bottom: 9px;
+}
+
+.student-home-courses .student-course-card-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #667085;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.student-home-courses .student-course-card-meta i {
+    color: #159a96;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   COURSE PRICE
+========================================================= */
+
+.student-course-card-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 18px;
+    padding-top: 15px;
+
+    border-top: 1px solid #edf0f2;
+}
+
+.student-course-card-price small {
+    color: #667085;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.student-course-card-price strong {
+    color: #159a96;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   COURSE CARD ACTION
+========================================================= */
+
+.student-home-courses .student-course-card-action {
+    padding: 20px 25px 25px;
+}
+
+.student-home-courses .student-course-card-action .student-home-button {
+    width: 100%;
+}
+
+
+/* =========================================================
+   LIVE CLASS SECTION
+========================================================= */
+
+.student-live-classes-section {
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   BOOTSTRAP LIVE STATUS BADGES
+========================================================= */
+
+.student-home-courses .badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   INFORMATION BOX
+========================================================= */
+
+.student-home-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto 35px;
+    padding: 24px 28px;
+
+    background: #ffffff;
+    border: 1px solid #dceeed;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.student-home-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: #e8f7f6;
+    color: #159a96;
+
+    font-size: 19px;
+}
+
+.student-home-info h3 {
+    margin: 0 0 7px;
+
+    color: #1f2933;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.student-home-info p {
+    margin: 0;
+
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.student-learning-info {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   TEACHER CONTRIBUTIONS
+========================================================= */
+
+.student-teacher-contributions {
+    margin-top: 5px;
+    margin-bottom: 45px;
+}
+
+.teacher-contributions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* =========================================================
+   CONTRIBUTION CARD
+========================================================= */
+
+.teacher-contribution-card {
+    width: 100%;
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.035);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.teacher-contribution-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================================
+   CONTRIBUTION HEADER
+========================================================= */
+
+.teacher-contribution-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+
+    padding: 25px 28px 20px;
+}
+
+.teacher-contribution-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 10px;
+
+    background: #e8f7f6;
+    color: #159a96;
+
+    font-size: 19px;
+}
+
+.teacher-contribution-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.teacher-contribution-type {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #159a96;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.teacher-contribution-heading h3 {
+    margin: 0 0 7px;
+
+    color: #1f2933;
+    font-size: 19px;
+    line-height: 1.45;
+    font-weight: 700;
+}
+
+.teacher-contribution-heading p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin: 0;
+
+    color: #667085;
+    font-size: 12px;
+}
+
+.teacher-contribution-heading p i {
+    color: #159a96;
+}
+
+
+/* =========================================================
+   COURSE / UNIT INFORMATION
+========================================================= */
+
+.teacher-contribution-course {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 25px;
+
+    padding: 14px 28px;
+
+    background: #f8fafb;
+    border-top: 1px solid #edf0f2;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.teacher-contribution-course span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #667085;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.teacher-contribution-course i {
+    color: #159a96;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   CONTRIBUTION CONTENT
+========================================================= */
+
+.teacher-contribution-content {
+    padding: 22px 28px 5px;
+
+    color: #475467;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.teacher-contribution-content p {
+    margin: 0 0 10px;
+}
+
+.teacher-contribution-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   CONTRIBUTION RESOURCE
+========================================================= */
+
+.teacher-contribution-resource {
+    padding: 16px 28px 5px;
+}
+
+.teacher-resource-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 9px 16px;
+
+    border: 1px solid #d9e1e5;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #159a96;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.teacher-resource-button:hover {
+    background: #159a96;
+    border-color: #159a96;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   CONTRIBUTION FOOTER
+========================================================= */
+
+.teacher-contribution-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-top: 18px;
+    padding: 16px 28px;
+
+    border-top: 1px solid #edf0f2;
+}
+
+.teacher-contribution-teacher,
+.teacher-contribution-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #667085;
+
+    font-size: 12px;
+}
+
+.teacher-contribution-teacher i,
+.teacher-contribution-date i {
+    color: #159a96;
+}
+
+.teacher-contribution-teacher strong {
+    color: #344054;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   PAYMENT HOME CARD
+========================================================= */
+
+.student-payment-home-card {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   BOTTOM SPACE
+========================================================= */
+
+.student-home-bottom-space {
+    height: 10px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .student-home-section {
+        padding: 50px 0 70px;
+    }
+
+    .student-home-top,
+    .student-home-card,
+    .student-home-courses,
+    .student-home-info {
+        max-width: 100%;
+    }
+
+    .student-home-card {
+        padding: 28px 30px;
+    }
+
+    .teacher-contribution-header,
+    .teacher-contribution-content,
+    .teacher-contribution-resource {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .teacher-contribution-course,
+    .teacher-contribution-footer {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .student-home-section {
+        padding: 45px 0 60px;
+    }
+
+
+    /* HEADER */
+
+    .student-home-top {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .student-home-header {
+        max-width: 100%;
+    }
+
+    .student-home-header h1 {
+        font-size: 30px;
+    }
+
+    .student-home-header p {
+        font-size: 14px;
+    }
+
+    .student-home-logout {
+        width: 100%;
+    }
+
+    .student-logout-button {
+        width: 100%;
+    }
+
+
+    /* HOME CARD */
+
+    .student-home-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 18px;
+
+        padding: 25px;
+
+        border-radius: 14px;
+    }
+
+    .student-home-card-content {
+        flex-basis: calc(100% - 80px);
+    }
+
+    .student-home-card-action {
+        width: 100%;
+    }
+
+    .student-home-card-action .student-home-button {
+        width: 100%;
+    }
+
+
+    /* SECTION HEADER */
+
+    .student-home-courses-header h2 {
+        font-size: 24px;
+    }
+
+
+    /* COURSE CARDS */
+
+    .student-home-courses .student-course-card {
+        min-height: auto;
+    }
+
+
+    /* CONTRIBUTIONS */
+
+    .teacher-contribution-card {
+        border-radius: 14px;
+    }
+
+    .teacher-contribution-header {
+        padding: 22px 22px 18px;
+    }
+
+    .teacher-contribution-course {
+        padding: 13px 22px;
+    }
+
+    .teacher-contribution-content {
+        padding: 20px 22px 5px;
+    }
+
+    .teacher-contribution-resource {
+        padding: 15px 22px 5px;
+    }
+
+    .teacher-contribution-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+
+        padding: 14px 22px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .student-home-section {
+        padding: 35px 0 50px;
+    }
+
+
+    /* HEADER */
+
+    .student-home-header h1 {
+        font-size: 26px;
+    }
+
+    .student-home-label {
+        font-size: 11px;
+        letter-spacing: 1.2px;
+    }
+
+
+    /* HOME CARD */
+
+    .student-home-card {
+        padding: 21px 18px;
+    }
+
+    .student-home-card-icon {
+        width: 50px;
+        height: 50px;
+
+        font-size: 20px;
+    }
+
+    .student-home-card-content {
+        flex-basis: calc(100% - 68px);
+    }
+
+    .student-home-card-content h2 {
+        font-size: 20px;
+    }
+
+
+    /* COURSE SECTION */
+
+    .student-home-courses-header h2 {
+        font-size: 22px;
+    }
+
+
+    /* COURSE CARD */
+
+    .student-home-courses .student-course-card {
+        min-height: auto;
+    }
+
+    .student-home-courses .student-course-card-icon {
+        margin-left: 21px;
+        margin-right: 21px;
+    }
+
+    .student-home-courses .student-course-card-content {
+        padding-left: 21px;
+        padding-right: 21px;
+    }
+
+    .student-home-courses .student-course-card-action {
+        padding-left: 21px;
+        padding-right: 21px;
+    }
+
+
+    /* INFORMATION */
+
+    .student-home-info {
+        gap: 12px;
+        padding: 20px 18px;
+    }
+
+    .student-home-info-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
+
+    /* CONTRIBUTIONS */
+
+    .teacher-contribution-header {
+        gap: 12px;
+        padding: 20px 18px 16px;
+    }
+
+    .teacher-contribution-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 17px;
+    }
+
+    .teacher-contribution-heading h3 {
+        font-size: 17px;
+    }
+
+    .teacher-contribution-course {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 12px 18px;
+    }
+
+    .teacher-contribution-content {
+        padding: 18px 18px 5px;
+        font-size: 13px;
+    }
+
+    .teacher-contribution-resource {
+        padding: 15px 18px 5px;
+    }
+
+    .teacher-contribution-footer {
+        padding: 13px 18px;
+    }
+
+    .teacher-resource-button {
+        width: 100%;
+    }
+}

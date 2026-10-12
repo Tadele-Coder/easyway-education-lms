@@ -1,0 +1,477 @@
+/* =========================================================
+   EASY WAY EDUCATION CENTER
+   STUDENT PAYMENT STATUS
+========================================================= */
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.ew-payment-page {
+    min-height: 70vh;
+    padding: 50px 0 70px;
+    background: #f7f9fb;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.ew-payment-header {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.ew-payment-label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #159a96;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ew-payment-header h1 {
+    margin: 0 0 8px;
+    color: #1f2d3d;
+    font-size: 30px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.ew-payment-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   PAYMENT LIST
+========================================================= */
+
+.ew-payment-list {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   PAYMENT CARD
+========================================================= */
+
+.ew-payment-card {
+    margin-bottom: 18px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+}
+
+
+/* =========================================================
+   PAYMENT CARD TOP
+========================================================= */
+
+.ew-payment-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.ew-payment-course {
+    min-width: 0;
+}
+
+.ew-payment-course span {
+    display: block;
+    margin-bottom: 5px;
+    color: #159a96;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ew-payment-course h2 {
+    margin: 0;
+    color: #1f2d3d;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.ew-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ew-status-paid {
+    background: #e8f7f6;
+    color: #117d7a;
+}
+
+.ew-status-pending {
+    background: #fff5dc;
+    color: #946200;
+}
+
+.ew-status-cancelled {
+    background: #f0f2f4;
+    color: #66717b;
+}
+
+.ew-status-failed {
+    background: #fff0f0;
+    color: #c82333;
+}
+
+
+/* =========================================================
+   PAYMENT INFORMATION
+========================================================= */
+
+.ew-payment-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr 1.5fr;
+    gap: 10px;
+    width: 100%;
+    margin: 18px 0;
+}
+
+.ew-payment-item {
+    min-width: 0;
+    padding: 12px 14px;
+    background: #f8fafb;
+    border-radius: 8px;
+}
+
+.ew-payment-item span {
+    display: block;
+    margin-bottom: 6px;
+    color: #7a858e;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.ew-payment-item strong {
+    display: block;
+    overflow: hidden;
+    color: #1f2d3d;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ew-payment-item small {
+    display: block;
+    margin-top: 2px;
+    color: #7a858e;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   PAYMENT MESSAGE
+========================================================= */
+
+.ew-payment-message {
+    margin-top: 5px;
+}
+
+.ew-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.ew-message > i {
+    margin-top: 2px;
+    font-size: 15px;
+}
+
+.ew-message strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+}
+
+.ew-message p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ew-message-success {
+    background: #e8f7f6;
+    color: #117d7a;
+}
+
+.ew-message-pending {
+    background: #fff8e6;
+    color: #946200;
+}
+
+.ew-message-cancelled {
+    background: #f1f3f5;
+    color: #66717b;
+}
+
+.ew-message-failed {
+    background: #fff0f0;
+    color: #c82333;
+}
+
+
+/* =========================================================
+   PAYMENT ACTION
+========================================================= */
+
+.ew-payment-action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 40px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #edf0f2;
+}
+
+.ew-payment-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 135px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: #159a96;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ew-payment-button:hover {
+    background: #117d7a;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   COURSE ACCESS STATUS
+========================================================= */
+
+.ew-access-active,
+.ew-access-waiting,
+.ew-access-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ew-access-active {
+    color: #117d7a;
+}
+
+.ew-access-waiting {
+    color: #946200;
+}
+
+.ew-access-warning {
+    color: #946200;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.ew-payment-empty {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+}
+
+.ew-payment-empty > i {
+    margin-bottom: 15px;
+    color: #159a96;
+    font-size: 40px;
+}
+
+.ew-payment-empty h3 {
+    margin: 0 0 7px;
+    color: #1f2d3d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ew-payment-empty p {
+    margin: 0 0 20px;
+    color: #6c757d;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.ew-payment-back {
+    width: 100%;
+    max-width: 950px;
+    margin: 25px auto 0;
+    text-align: left;
+}
+
+.ew-payment-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid #dfe5e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2d3d;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ew-payment-back-button:hover {
+    background: #159a96;
+    border-color: #159a96;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .ew-payment-page {
+        padding: 35px 0 50px;
+    }
+
+    .ew-payment-header {
+        margin-bottom: 28px;
+    }
+
+    .ew-payment-header h1 {
+        font-size: 27px;
+    }
+
+    .ew-payment-card {
+        padding: 20px;
+    }
+
+    .ew-payment-info {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ew-payment-top {
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .ew-payment-page {
+        padding: 30px 0 45px;
+    }
+
+    .ew-payment-header h1 {
+        font-size: 25px;
+    }
+
+    .ew-payment-header p {
+        font-size: 13px;
+    }
+
+    .ew-payment-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .ew-payment-course h2 {
+        font-size: 18px;
+    }
+
+    .ew-payment-info {
+        grid-template-columns: 1fr;
+    }
+
+    .ew-payment-action {
+        justify-content: flex-start;
+    }
+
+    .ew-payment-button {
+        width: 100%;
+    }
+
+    .ew-payment-back {
+        text-align: center;
+    }
+
+    .ew-payment-back-button {
+        width: 100%;
+    }
+
+    .ew-payment-empty {
+        padding: 38px 20px;
+    }
+}

@@ -1,0 +1,250 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+    Course Payment | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+<section class="course-payment-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <!-- =================================================
+                     HEADER
+                ================================================== -->
+
+                <div class="course-payment-header">
+
+                    <span class="course-payment-label">
+                        COURSE ENROLLMENT
+                    </span>
+
+                    <h1>
+                        Course Payment
+                    </h1>
+
+                    <p>
+                        Complete your payment information to request
+                        access to this course.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     COURSE SUMMARY
+                ================================================== -->
+
+                <div class="course-payment-card">
+
+                    <div class="course-payment-course">
+
+                        <span>
+                            {{ course.subject.name }}
+                        </span>
+
+                        <h2>
+                            {{ course.title }}
+                        </h2>
+
+                        <p>
+                            {{ course.grade.name }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="course-payment-price">
+
+                        <small>
+                            Course Fee
+                        </small>
+
+                        <strong>
+                            {{ course.price }} ETB
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     PAYMENT INSTRUCTIONS
+                ================================================== -->
+
+                <div class="course-payment-instructions">
+
+                    <div class="course-payment-instructions-icon">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Payment Instructions
+                        </h3>
+
+                        <p>
+                            Make the required payment using the payment
+                            method provided by Easy Way Education Center.
+                            After making the payment, enter your transaction
+                            ID below.
+                        </p>
+
+                        <p>
+                            Your payment will remain
+                            <strong>Pending</strong>
+                            until it is verified by the administration.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     PAYMENT FORM
+                ================================================== -->
+
+                <div class="course-payment-form-card">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <!-- STUDENT -->
+
+                        <div class="course-payment-field">
+
+                            <label>
+                                Student
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ student.user.get_full_name|default:student.user.username }}"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- COURSE -->
+
+                        <div class="course-payment-field">
+
+                            <label>
+                                Course
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ course.title }}"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- AMOUNT -->
+
+                        <div class="course-payment-field">
+
+                            <label>
+                                Amount
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="{{ course.price }} ETB"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- TRANSACTION ID -->
+
+                        <div class="course-payment-field">
+
+                            <label for="transaction_id">
+                                Transaction ID
+                            </label>
+
+                            <input
+                                type="text"
+                                id="transaction_id"
+                                name="transaction_id"
+                                class="form-control"
+                                placeholder="Enter your payment transaction ID"
+                                value="{% if payment %}{{ payment.transaction_id|default:'' }}{% endif %}"
+                                required
+                            >
+
+                            <small>
+                                Enter the transaction/reference number
+                                you received after making the payment.
+                            </small>
+
+                        </div>
+
+
+                        <!-- SUBMIT -->
+
+                        <button
+                            type="submit"
+                            class="course-payment-submit"
+                        >
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                            Submit Payment
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- BACK -->
+
+                <div class="course-payment-back">
+
+                    <a href="{% url 'course_detail' course.id %}">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Back to Course
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

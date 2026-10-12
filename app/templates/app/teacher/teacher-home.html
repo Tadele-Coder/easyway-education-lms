@@ -1,0 +1,749 @@
+{% extends 'app/base.html' %}
+
+{% load static %}
+
+{% block title %}
+Teacher Learning Area | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/teacher-home.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="teacher-home-page">
+
+<div class="container">
+
+<!-- ================================================= -->
+
+<!-- TEACHER HEADER -->
+
+<!-- ================================================= -->
+
+<div class="teacher-page-header">
+
+
+<div class="teacher-welcome">
+
+    <div class="teacher-icon">
+        <i class="fas fa-chalkboard-teacher"></i>
+    </div>
+
+    <div>
+
+        <h2>
+            Welcome,
+            {{ teacher.user.first_name|default:teacher.user.username }}
+        </h2>
+
+        <p>
+            Teacher Learning Area
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- LOGOUT -->
+
+<form
+    method="POST"
+    action="{% url 'teacher_logout' %}"
+>
+
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        class="teacher-logout-btn"
+    >
+
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+
+    </button>
+
+</form>
+
+
+</div>
+
+<!-- ================================================= -->
+
+<!-- TEACHER OVERVIEW -->
+
+<!-- ================================================= -->
+
+<div class="teacher-overview-section">
+
+
+<div class="teacher-overview-header">
+
+    <span class="teacher-section-label">
+        TEACHER OVERVIEW
+    </span>
+
+    <h3>
+        Your Teaching Summary
+    </h3>
+
+    <p>
+        A quick overview of your courses, live classes,
+        and teacher contributions.
+    </p>
+
+</div>
+
+
+<!-- =================================================
+     OVERVIEW CARDS
+================================================== -->
+
+<div class="row">
+
+
+    <!-- MY COURSES -->
+
+    <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="teacher-stat-card">
+
+            <div class="teacher-stat-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+
+            <div class="teacher-stat-content">
+
+                <span>
+                    MY COURSES
+                </span>
+
+                <strong>
+                    {{ courses|length }}
+                </strong>
+
+                <small>
+                    Active course{{ courses|length|pluralize }}
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LIVE CLASSES -->
+
+    <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="teacher-stat-card">
+
+            <div class="teacher-stat-icon">
+                <i class="fas fa-video"></i>
+            </div>
+
+            <div class="teacher-stat-content">
+
+                <span>
+                    LIVE CLASSES
+                </span>
+
+                <strong>
+                    {{ upcoming_live_classes|length }}
+                </strong>
+
+                <small>
+                    Upcoming / active
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTRIBUTIONS -->
+
+    <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="teacher-stat-card">
+
+            <div class="teacher-stat-icon">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+
+            <div class="teacher-stat-content">
+
+                <span>
+                    CONTRIBUTIONS
+                </span>
+
+                <strong>
+                    {{ total_contributions }}
+                </strong>
+
+                <small>
+                    Total submitted
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PENDING -->
+
+    <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="teacher-stat-card">
+
+            <div class="teacher-stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+
+            <div class="teacher-stat-content">
+
+                <span>
+                    PENDING
+                </span>
+
+                <strong>
+                    {{ pending_contributions }}
+                </strong>
+
+                <small>
+                    Awaiting approval
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+<!-- ================================================= -->
+
+<!-- UPCOMING LIVE CLASSES -->
+
+<!-- ================================================= -->
+
+<div class="teacher-live-section">
+
+
+<div class="teacher-section-header">
+
+    <div>
+
+        <h3>
+            Upcoming Live Classes
+        </h3>
+
+        <p>
+            Live classes scheduled for your courses
+        </p>
+
+    </div>
+
+</div>
+
+
+{% if upcoming_live_classes %}
+
+    <div class="teacher-live-list">
+
+        {% for live_class in upcoming_live_classes|slice:":5" %}
+
+            <div class="teacher-live-card">
+
+
+                <!-- LIVE CLASS ICON -->
+
+                <div class="teacher-live-icon">
+
+                    <i class="fas fa-video"></i>
+
+                </div>
+
+
+                <!-- LIVE CLASS INFORMATION -->
+
+                <div class="teacher-live-content">
+
+                    <h4>
+                        {{ live_class.lesson.title }}
+                    </h4>
+
+                    <p class="teacher-live-course">
+
+                        <i class="fas fa-book"></i>
+
+                        {{ live_class.course.title }}
+
+                    </p>
+
+                    <p class="teacher-live-time">
+
+                        <i class="fas fa-calendar"></i>
+
+                        {{ live_class.scheduled_start|date:"M d, Y" }}
+
+                        &nbsp; • &nbsp;
+
+                        {{ live_class.scheduled_start|date:"g:i A" }}
+
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     LIVE CLASS STATUS
+                ================================================== -->
+
+                <div class="teacher-live-status">
+
+
+                    {% if now >= live_class.scheduled_start and now <= live_class.scheduled_end %}
+
+
+                        <!-- LIVE NOW -->
+
+                        <span class="teacher-status-live">
+
+                            <i class="fas fa-circle"></i>
+
+                            Live Now
+
+                        </span>
+
+
+                        {% if live_class.meeting_url %}
+
+                            <a
+                                href="{% url 'teacher_join_live_class' live_class.id %}"
+                                class="teacher-join-live-btn"
+                            >
+
+                                <i class="fas fa-video"></i>
+
+                                Join Live Class
+
+                            </a>
+
+                        {% endif %}
+
+
+                    {% elif now < live_class.scheduled_start %}
+
+
+                        <!-- UPCOMING -->
+
+                        <span class="teacher-status-upcoming">
+
+                            <i class="fas fa-clock"></i>
+
+                            Upcoming
+
+                        </span>
+
+
+                        {% if live_class.meeting_url %}
+
+                           <a
+                                href="{{ live_class.meeting_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="teacher-view-meeting-btn"  >
+
+                                <i class="fas fa-link"></i>
+
+                                Class Link
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="teacher-no-meeting">
+
+                                <i class="fas fa-link-slash"></i>
+
+                                No Class Link
+
+                            </span>
+
+                        {% endif %}
+
+
+                    {% else %}
+
+
+                        <!-- COMPLETED -->
+
+                        <span class="teacher-status-completed">
+
+                            <i class="fas fa-check"></i>
+
+                            Completed
+
+                        </span>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+{% else %}
+
+
+    <!-- =================================================
+         NO LIVE CLASSES
+    ================================================== -->
+
+    <div class="teacher-info-box">
+
+        <div class="teacher-info-icon">
+
+            <i class="fas fa-calendar-check"></i>
+
+        </div>
+
+        <div>
+
+            <h4>
+                No Upcoming Live Classes
+            </h4>
+
+            <p>
+                There are currently no upcoming live classes
+                scheduled for your courses.
+            </p>
+
+        </div>
+
+    </div>
+
+
+{% endif %}
+
+
+</div>
+
+<!-- ================================================= -->
+
+<!-- MY COURSES HEADER -->
+
+<!-- ================================================= -->
+
+<div class="teacher-section-header">
+
+
+<div>
+
+    <h3>
+        My Courses
+    </h3>
+
+    <p>
+        Courses assigned to you
+    </p>
+
+</div>
+
+<span class="course-count">
+
+    {{ courses|length }}
+
+    Course{{ courses|length|pluralize }}
+
+</span>
+
+
+</div>
+
+<!-- ================================================= -->
+
+<!-- COURSES -->
+
+<!-- ================================================= -->
+
+{% if courses %}
+
+
+<div class="row">
+
+    {% for course in courses %}
+
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="teacher-course-card">
+
+                <div class="teacher-course-card-body">
+
+
+                    <!-- COURSE ICON -->
+
+                    <div class="course-icon">
+
+                        <i class="fas fa-book-open"></i>
+
+                    </div>
+
+
+                    <!-- COURSE TITLE -->
+
+                    <h5 class="course-title">
+
+                        {{ course.title }}
+
+                    </h5>
+
+
+                    <!-- COURSE INFORMATION -->
+
+                    <div class="course-info">
+
+
+                        <p>
+
+                            <i class="fas fa-book"></i>
+
+                            <span>
+
+                                <strong>
+                                    Subject:
+                                </strong>
+
+                                {{ course.subject.name }}
+
+                            </span>
+
+                        </p>
+
+
+                        <p>
+
+                            <i class="fas fa-graduation-cap"></i>
+
+                            <span>
+
+                                <strong>
+                                    Grade:
+                                </strong>
+
+                                {{ course.grade.name }}
+
+                            </span>
+
+                        </p>
+
+
+                        <p>
+
+                            <i class="fas fa-clock"></i>
+
+                            <span>
+
+                                <strong>
+                                    Duration:
+                                </strong>
+
+                                {{ course.duration_weeks }}
+
+                                weeks
+
+                            </span>
+
+                        </p>
+
+
+                    </div>
+
+
+                    <!-- VIEW COURSE -->
+
+                    <a
+                        href="{% url 'teacher_course_detail' course.id %}"
+                        class="teacher-view-course-btn"
+                    >
+
+                        View Course
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+{% else %}
+
+
+<!-- =================================================
+     NO COURSES
+================================================== -->
+
+<div class="teacher-empty-state">
+
+    <div class="empty-icon">
+
+        <i class="fas fa-book"></i>
+
+    </div>
+
+    <h4>
+        No Courses Assigned
+    </h4>
+
+    <p>
+        You have not been assigned any courses yet.
+        Please contact the administrator.
+    </p>
+
+</div>
+
+
+{% endif %}
+
+<!-- ================================================= -->
+
+<!-- TEACHER CONTRIBUTION SUMMARY -->
+
+<!-- ================================================= -->
+
+<div class="teacher-contribution-summary">
+
+
+<div class="teacher-section-header">
+
+    <div>
+
+        <h3>
+            My Contributions
+        </h3>
+
+        <p>
+            Your teaching notes, questions, books and recommendations
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="teacher-contribution-boxes">
+
+
+    <!-- TOTAL -->
+
+    <div class="teacher-contribution-box">
+
+        <i class="fas fa-layer-group"></i>
+
+        <div>
+
+            <strong>
+                {{ total_contributions }}
+            </strong>
+
+            <span>
+                Total Contributions
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- APPROVED -->
+
+    <div class="teacher-contribution-box">
+
+        <i class="fas fa-circle-check"></i>
+
+        <div>
+
+            <strong>
+                {{ approved_contributions }}
+            </strong>
+
+            <span>
+                Approved
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- PENDING -->
+
+    <div class="teacher-contribution-box">
+
+        <i class="fas fa-hourglass-half"></i>
+
+        <div>
+
+            <strong>
+                {{ pending_contributions }}
+            </strong>
+
+            <span>
+                Pending Approval
+            </span>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+<!-- ================================================= -->
+
+<!-- BOTTOM SPACE -->
+
+<!-- ================================================= -->
+
+<div class="teacher-home-bottom-space"></div>
+
+</div>
+
+</div>
+
+{% endblock %}

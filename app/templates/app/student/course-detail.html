@@ -1,0 +1,184 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+
+{% block title %}
+    {{ course.title }} | Easy Way Education Center
+{% endblock %}
+
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'css/student-course-detail.css' %}"
+>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-course-detail-section">
+
+    <div class="container">
+
+        <!-- =====================================================
+             COURSE HEADER
+        ====================================================== -->
+
+        <div class="student-course-detail-header">
+
+            <span class="student-course-detail-label">
+                COURSE
+            </span>
+
+            <h1>
+                {{ course.title }}
+            </h1>
+
+            {% if course.description %}
+                <div class="student-course-detail-description">
+                    {{ course.description|linebreaks }}
+                </div>
+            {% endif %}
+
+        </div>
+
+
+        <!-- =====================================================
+             COURSE INFORMATION
+        ====================================================== -->
+
+        <div class="student-course-detail-info">
+
+            <h2>
+                Course Information
+            </h2>
+
+            <div class="student-course-detail-info-grid">
+
+                <!-- SUBJECT -->
+
+                <div class="student-course-detail-info-item">
+
+                    <span>
+                        Subject
+                    </span>
+
+                    <strong>
+                        <i class="fa-solid fa-book"></i>
+                        {{ course.subject.name }}
+                    </strong>
+
+                </div>
+
+
+                <!-- GRADE -->
+
+                <div class="student-course-detail-info-item">
+
+                    <span>
+                        Grade
+                    </span>
+
+                    <strong>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        {{ course.grade.name }}
+                    </strong>
+
+                </div>
+
+
+                <!-- DURATION -->
+
+                <div class="student-course-detail-info-item">
+
+                    <span>
+                        Duration
+                    </span>
+
+                    <strong>
+                        <i class="fa-regular fa-clock"></i>
+                        {{ course.duration_weeks }}
+                        week{{ course.duration_weeks|pluralize }}
+                    </strong>
+
+                </div>
+
+
+                <!-- COURSE FEE -->
+
+                <div class="student-course-detail-info-item">
+
+                    <span>
+                        Course Fee
+                    </span>
+
+                    <strong>
+                        <i class="fa-solid fa-money-bill"></i>
+                        {{ course.price }} ETB
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             PAYMENT REQUIRED
+        ====================================================== -->
+
+        {% if not has_access %}
+
+            <div class="student-course-payment-required">
+
+                <div class="student-course-payment-required-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <h2>
+                    Payment Required
+                </h2>
+
+                <p>
+                    You need to complete the required payment
+                    and receive course approval before you can
+                    access the learning materials.
+                </p>
+
+                <a
+                    href="{% url 'course_payment' course.id %}"
+                    class="student-course-payment-button"
+                >
+                    <i class="fa-solid fa-credit-card"></i>
+                    Pay for Course
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             BACK TO MY COURSES
+        ====================================================== -->
+
+        <div class="student-course-back">
+
+            <a
+                href="{% url 'student_courses' %}"
+                class="student-course-back-button"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to My Courses
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

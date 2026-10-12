@@ -1,0 +1,755 @@
+/* =========================================================
+   EASY WAY EDUCATION CENTER
+   ABOUT PAGE
+========================================================= */
+
+
+/* =========================================================
+   ABOUT HERO
+========================================================= */
+
+.easyway-about-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 0 95px;
+    background:
+        linear-gradient(135deg, #117d7a 0%, #159a96 55%, #0f4c5c 100%);
+    color: #ffffff;
+}
+
+.easyway-about-hero::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    top: -190px;
+    right: -80px;
+}
+
+.easyway-about-hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    bottom: -150px;
+    left: -70px;
+}
+
+.easyway-about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.easyway-about-label {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 7px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.easyway-about-hero h1 {
+    margin-bottom: 22px;
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    line-height: 1.12;
+    font-weight: 800;
+}
+
+.easyway-about-hero h1 span {
+    color: #dff8f6;
+}
+
+.easyway-about-hero p {
+    max-width: 760px;
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+
+/* =========================================================
+   GENERAL ABOUT SECTIONS
+========================================================= */
+
+.easyway-about-section {
+    padding: 90px 0;
+    background: #ffffff;
+}
+
+.easyway-about-light {
+    background: #f7f9fc;
+}
+
+.easyway-about-section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #159a96;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.easyway-about-section h2 {
+    margin-bottom: 20px;
+    color: #17324d;
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+    line-height: 1.25;
+    font-weight: 750;
+}
+
+.easyway-about-section p {
+    color: #667085;
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+.easyway-about-heading {
+    max-width: 780px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.easyway-about-heading p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   INTERNATIONAL FOCUS CARD
+========================================================= */
+
+.easyway-about-focus-card {
+    padding: 38px;
+    background: #ffffff;
+    border: 1px solid #e7ecf2;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(23, 50, 77, 0.08);
+}
+
+.easyway-about-focus-card h3 {
+    margin: 20px 0 14px;
+    color: #17324d;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.easyway-about-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: rgba(21, 154, 150, 0.1);
+    color: #159a96;
+    font-size: 1.35rem;
+}
+
+.easyway-about-check {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 13px;
+    color: #344054;
+    font-size: 0.94rem;
+    font-weight: 500;
+}
+
+.easyway-about-check i {
+    color: #159a96;
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   NATIONAL EDUCATION CARD
+========================================================= */
+
+.easyway-about-national-card {
+    padding: 45px 35px;
+    background: linear-gradient(
+        145deg,
+        #117d7a,
+        #159a96
+    );
+    border-radius: 20px;
+    color: #ffffff;
+    box-shadow: 0 15px 35px rgba(17, 125, 122, 0.18);
+}
+
+.easyway-about-national-card .easyway-about-icon {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.easyway-about-national-card h3 {
+    margin: 22px 0 14px;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.easyway-about-national-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+
+/* =========================================================
+   PROCESS LINE
+========================================================= */
+
+.easyway-about-process-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 28px;
+    padding: 17px;
+    background: #ffffff;
+    border: 1px solid #e7ecf2;
+    border-radius: 12px;
+}
+
+.easyway-about-process-line span {
+    color: #17324d;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.easyway-about-process-line i {
+    color: #159a96;
+    font-size: 0.7rem;
+}
+
+
+/* =========================================================
+   APPROACH STEPS
+========================================================= */
+
+.easyway-about-step {
+    height: 100%;
+    padding: 30px 24px;
+    background: #ffffff;
+    border: 1px solid #e7ecf2;
+    border-radius: 16px;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.easyway-about-step:hover {
+    transform: translateY(-5px);
+    border-color: rgba(21, 154, 150, 0.35);
+    box-shadow: 0 12px 30px rgba(23, 50, 77, 0.08);
+}
+
+.easyway-about-step-number {
+    margin-bottom: 20px;
+    color: #159a96;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.easyway-about-step h3 {
+    margin-bottom: 12px;
+    color: #17324d;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.easyway-about-step p {
+    margin-bottom: 0;
+    font-size: 0.91rem;
+}
+
+
+/* =========================================================
+   PHILOSOPHY
+========================================================= */
+
+.easyway-about-philosophy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 48px;
+    padding: 25px;
+    background: #f7f9fc;
+    border: 1px solid #e7ecf2;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.easyway-about-philosophy strong {
+    width: 100%;
+    margin-bottom: 8px;
+    color: #17324d;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.easyway-about-philosophy span {
+    color: #344054;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.easyway-about-philosophy i {
+    color: #159a96;
+    font-size: 0.7rem;
+}
+
+
+/* =========================================================
+   MISSION & VISION
+========================================================= */
+
+.easyway-about-mission,
+.easyway-about-vision {
+    height: 100%;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #e7ecf2;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(23, 50, 77, 0.05);
+}
+
+.easyway-about-mission h2,
+.easyway-about-vision h2 {
+    font-size: 1.7rem;
+}
+
+.easyway-about-mission .easyway-about-icon,
+.easyway-about-vision .easyway-about-icon {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   WHY CHOOSE EASY WAY
+========================================================= */
+
+.easyway-about-benefit {
+    height: 100%;
+    padding: 30px 26px;
+    background: #ffffff;
+    border: 1px solid #e7ecf2;
+    border-radius: 16px;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.easyway-about-benefit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(23, 50, 77, 0.08);
+}
+
+.easyway-about-benefit > i {
+    margin-bottom: 20px;
+    color: #159a96;
+    font-size: 1.55rem;
+}
+
+.easyway-about-benefit h3 {
+    margin-bottom: 10px;
+    color: #17324d;
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.easyway-about-benefit p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   PROGRAM CARDS
+========================================================= */
+
+.easyway-about-program {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 30px 27px;
+    background: #ffffff;
+    border: 1px solid #e7ecf2;
+    border-radius: 17px;
+    text-decoration: none;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.easyway-about-program:hover {
+    transform: translateY(-6px);
+    border-color: rgba(21, 154, 150, 0.35);
+    box-shadow: 0 14px 32px rgba(23, 50, 77, 0.09);
+}
+
+.easyway-about-program > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    border-radius: 13px;
+    background: rgba(21, 154, 150, 0.1);
+    color: #159a96;
+    font-size: 1.2rem;
+}
+
+.easyway-about-program h3 {
+    margin-bottom: 11px;
+    color: #17324d;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.easyway-about-program p {
+    flex-grow: 1;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.easyway-about-program span {
+    color: #159a96;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.easyway-about-program span i {
+    margin-left: 6px;
+    font-size: 0.72rem;
+    transition: transform 0.2s ease;
+}
+
+.easyway-about-program:hover span i {
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   LEARNING OPTIONS
+========================================================= */
+
+.easyway-about-learning {
+    height: 100%;
+    padding: 35px 28px;
+    background: #ffffff;
+    border: 1px solid #e7ecf2;
+    border-radius: 18px;
+    text-align: center;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.easyway-about-learning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(23, 50, 77, 0.08);
+}
+
+.easyway-about-learning-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(21, 154, 150, 0.1);
+    color: #159a96;
+    font-size: 1.4rem;
+}
+
+.easyway-about-learning h3 {
+    margin-bottom: 12px;
+    color: #17324d;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.easyway-about-learning p {
+    margin-bottom: 0;
+    font-size: 0.91rem;
+}
+
+.easyway-about-learning-tagline {
+    margin-top: 42px;
+    color: #667085;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.easyway-about-learning-tagline strong {
+    color: #159a96;
+}
+
+
+/* =========================================================
+   COMMITMENT
+========================================================= */
+
+.easyway-about-commitment {
+    padding: 90px 0;
+    background:
+        linear-gradient(
+            135deg,
+            #17324d 0%,
+            #0f4c5c 55%,
+            #117d7a 100%
+        );
+    color: #ffffff;
+}
+
+.easyway-about-commitment-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.easyway-about-commitment .easyway-about-section-label {
+    color: #9ee4df;
+}
+
+.easyway-about-commitment h2 {
+    margin-bottom: 22px;
+    color: #ffffff;
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+}
+
+.easyway-about-commitment p {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1rem;
+}
+
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.easyway-about-cta {
+    padding: 85px 0;
+    background: #159a96;
+    color: #ffffff;
+}
+
+.easyway-about-cta-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.easyway-about-cta .easyway-about-section-label {
+    color: #d8f8f5;
+}
+
+.easyway-about-cta h2 {
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+}
+
+.easyway-about-cta p {
+    max-width: 760px;
+    margin: 0 auto 35px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   CONTACT ACTION BUTTONS
+========================================================= */
+
+.easyway-about-contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.easyway-about-contact-btn,
+.easyway-about-register-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 145px;
+    padding: 13px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.easyway-about-contact-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.easyway-about-contact-btn:hover {
+    background: #ffffff;
+    color: #117d7a;
+    transform: translateY(-2px);
+}
+
+.easyway-about-register-btn {
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    color: #117d7a;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.12);
+}
+
+.easyway-about-register-btn:hover {
+    background: #f7f9fc;
+    color: #0f4c5c;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .easyway-about-hero {
+        padding: 85px 0 80px;
+    }
+
+    .easyway-about-section {
+        padding: 75px 0;
+    }
+
+    .easyway-about-focus-card {
+        padding: 32px;
+    }
+
+    .easyway-about-process-line {
+        justify-content: center;
+    }
+
+    .easyway-about-mission,
+    .easyway-about-vision {
+        padding: 32px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .easyway-about-hero {
+        padding: 70px 0 65px;
+    }
+
+    .easyway-about-hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .easyway-about-hero p {
+        font-size: 1rem;
+    }
+
+    .easyway-about-section {
+        padding: 65px 0;
+    }
+
+    .easyway-about-section h2 {
+        font-size: 2rem;
+    }
+
+    .easyway-about-heading {
+        margin-bottom: 35px;
+    }
+
+    .easyway-about-focus-card {
+        padding: 28px 23px;
+    }
+
+    .easyway-about-national-card {
+        padding: 35px 27px;
+    }
+
+    .easyway-about-philosophy {
+        gap: 8px;
+    }
+
+    .easyway-about-philosophy i {
+        display: none;
+    }
+
+    .easyway-about-mission,
+    .easyway-about-vision {
+        padding: 30px 24px;
+    }
+
+    .easyway-about-commitment {
+        padding: 70px 0;
+    }
+
+    .easyway-about-cta {
+        padding: 70px 0;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .easyway-about-hero h1 {
+        font-size: 2rem;
+    }
+
+    .easyway-about-label {
+        font-size: 0.7rem;
+    }
+
+    .easyway-about-section h2 {
+        font-size: 1.75rem;
+    }
+
+    .easyway-about-process-line {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .easyway-about-contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .easyway-about-contact-btn,
+    .easyway-about-register-btn {
+        width: 100%;
+    }
+
+}
+
+

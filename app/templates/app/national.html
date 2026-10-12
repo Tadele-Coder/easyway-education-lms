@@ -1,0 +1,522 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}
+National Curriculum | Easy Way Education Center
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     NATIONAL CURRICULUM HERO
+===================================================== -->
+
+<section class="easyway-program-hero">
+    <div class="container text-center">
+
+        <span class="easyway-program-label">
+            National Curriculum
+        </span>
+
+        <h1>
+            National Curriculum Support at Easy Way Education Center
+        </h1>
+
+        <p>
+            Structured academic support that helps students strengthen
+            their subject knowledge, improve their performance, and
+            prepare confidently for important national examinations.
+        </p>
+
+        <a href="{% url 'public_national_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-book-open"></i>
+            Explore National Courses
+        </a>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     INTRODUCTION
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="easyway-program-content text-center">
+
+            <span class="easyway-section-label">
+                Ethiopian National Curriculum
+            </span>
+
+            <h2>
+                Building Strong Academic Foundations
+            </h2>
+
+            <p>
+                Easy Way Education Center provides academic support
+                for students following the national curriculum,
+                helping them understand key concepts and develop
+                strong foundations across their subjects.
+            </p>
+
+            <p>
+                Our structured learning approach combines clear
+                instruction, regular practice, revision, and
+                examination preparation to help students achieve
+                their academic goals.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     KEY FEATURES
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Our National Curriculum Support
+            </span>
+
+            <h2>
+                Learn With Structure and Confidence
+            </h2>
+
+            <p class="easyway-section-intro">
+                Our programs are designed to complement students'
+                school education and provide additional support
+                where they need it most.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Academic Support -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>
+                        Academic Support
+                    </h3>
+
+                    <p>
+                        Strengthen understanding of school subjects
+                        through clear explanations and structured
+                        learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Regular Practice -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+
+                    <h3>
+                        Regular Practice
+                    </h3>
+
+                    <p>
+                        Develop stronger academic skills through
+                        exercises, practice activities, and guided
+                        revision.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Preparation -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-feature-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+
+                    <h3>
+                        Exam Preparation
+                    </h3>
+
+                    <p>
+                        Prepare students for important examinations
+                        through focused revision and examination
+                        practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHAT WE OFFER
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="easyway-section-label">
+                    What We Offer
+                </span>
+
+                <h2>
+                    Practical Support for Students
+                </h2>
+
+                <p class="text-muted">
+                    We help students build confidence in their
+                    school subjects through consistent learning,
+                    practice, and academic guidance.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <ul class="easyway-offer-list">
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Subject-focused lessons and academic support
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Clear explanations of important concepts
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Regular exercises and practice activities
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Structured revision and exam preparation
+                        </span>
+                    </li>
+
+                    <li class="easyway-offer-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>
+                            Online learning resources and academic guidance
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHO IS IT FOR?
+===================================================== -->
+
+<section class="easyway-program-section easyway-program-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Who We Support
+            </span>
+
+            <h2>
+                Students Following the National Curriculum
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- School Students -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+
+                    <h3>
+                        School Students
+                    </h3>
+
+                    <p>
+                        Students who want additional academic support
+                        alongside their regular school education.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Exam Candidates -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+
+                    <h3>
+                        Exam Candidates
+                    </h3>
+
+                    <p>
+                        Students preparing for national examinations
+                        who need focused revision and practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Online Learners -->
+
+            <div class="col-md-4">
+
+                <div class="easyway-audience-card">
+
+                    <div class="easyway-program-icon">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+
+                    <h3>
+                        Online Learners
+                    </h3>
+
+                    <p>
+                        Students who want flexible access to online
+                        lessons and digital learning resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ACADEMIC AREAS
+===================================================== -->
+
+<section class="easyway-program-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="easyway-section-label">
+                Academic Areas
+            </span>
+
+            <h2>
+                Supporting Core Subjects
+            </h2>
+
+            <p class="easyway-section-intro">
+                Our available courses cover key academic subjects
+                according to the courses offered by Easy Way
+                Education Center.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <h3>
+                        Mathematics
+                    </h3>
+
+                    <p>
+                        Build strong mathematical understanding
+                        through concepts and practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+
+                    <h3>
+                        Physics
+                    </h3>
+
+                    <p>
+                        Strengthen understanding through concepts,
+                        problem-solving, and practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+
+                    <h3>
+                        English
+                    </h3>
+
+                    <p>
+                        Improve language skills through structured
+                        learning and regular practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="easyway-benefit-card text-center">
+
+                    <div class="easyway-program-icon mx-auto">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+
+                    <h3>
+                        ICT & Computer Science
+                    </h3>
+
+                    <p>
+                        Develop digital knowledge and practical
+                        computing skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="easyway-program-cta">
+
+    <div class="container">
+
+        <h2>
+            Build a Stronger Academic Future
+        </h2>
+
+        <p>
+            Explore our available courses and find the right
+            academic support for your learning goals.
+        </p>
+
+        <a href="{% url 'public_national_courses' %}" class="easyway-program-btn">
+            <i class="fa-solid fa-book-open"></i>
+            Explore National Courses
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
